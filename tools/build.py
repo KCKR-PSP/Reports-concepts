@@ -124,7 +124,8 @@ def tile(c: dict) -> str:
     first = c['boards'][0]['page']
     href = f"{c['id']}/" if first == 'index.html' else f"{c['id']}/{first}"
     count = len(c['boards'])
-    meta = f"{count} {plural(count)}" + (f" · {html.escape(c['updated'])}" if c.get('updated') else '')
+    kind = 'działający prototyp' if c.get('static') else f"{count} {plural(count)}"
+    meta = kind + (f" · {html.escape(c['updated'])}" if c.get('updated') else '')
     art = f'<img src="assets/tiles/{html.escape(c["art"])}" alt="" loading="lazy" decoding="async"><span class="veil" aria-hidden="true"></span>' if c.get('art') else ''
     new = '<span class="new">Nowe</span>' if c.get('new') else ''
     return (f'<li><a class="tile" href="{href}" title="{html.escape(c["description"])}">{art}'
@@ -193,6 +194,8 @@ h2{{margin:0;padding-bottom:12px;border-bottom:1px solid var(--fg);font-size:12p
 
 def main() -> None:
     for concept in CONFIG['concepts']:
+        if concept.get('static'):
+            continue  # gotowa aplikacja w <id>/, bez plansz do generowania
         out = ROOT / concept['id']
         out.mkdir(exist_ok=True)
         links = {b['source']: b['page'] for b in concept['boards']}
