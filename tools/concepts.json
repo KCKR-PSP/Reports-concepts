@@ -1,6 +1,21 @@
 {
   "concepts": [
     {
+      "id": "psp-awareness",
+      "title": "Aplikacja mobilna PSP – awareness kit",
+      "section": "Aplikacja mobilna",
+      "updated": "1 grudnia 2026 r.",
+      "new": true,
+      "static": true,
+      "description": "Działający prototyp aplikacji na telefon (iOS/Android): mapa OSM offline, menu (R), Zapotrzebuj, Zgłoś niebezpieczeństwo z podwójnym potwierdzeniem, kamera i transmisja, karta zdarzenia, osoby w zdarzeniu, karta manipulacyjna, czas pracy, mapy offline i widok SK. Dane przykładowe.",
+      "boards": [
+        {
+          "page": "index.html",
+          "title": "Prototyp"
+        }
+      ]
+    },
+    {
       "id": "igo",
       "title": "Inspekcje gotowości operacyjnej",
       "section": "Planowanie operacyjne",
