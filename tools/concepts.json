@@ -1,6 +1,22 @@
 {
   "concepts": [
     {
+      "id": "mapy",
+      "title": "Mapy",
+      "section": "Planowanie operacyjne",
+      "art": "fire_units.jpg",
+      "updated": "2 grudnia 2026 r.",
+      "new": true,
+      "static": true,
+      "description": "Działający prototyp przestrzeni Mapy (MapLibre): monochromatyczny podkład z kreskowanymi budynkami, karta budynku z parametrami, działki z ULDK, ortofotomapa i KIEG z Geoportalu, własne podkłady z linku, współrzędne WGS84/PUWG 1992/MGRS, rysowanie i znaki taktyczne, import GeoJSON/KML/GPX, czasy dojazdu, wydruk, offline. Dane przykładowe.",
+      "boards": [
+        {
+          "page": "index.html",
+          "title": "Prototyp"
+        }
+      ]
+    },
+    {
       "id": "psp-awareness",
       "title": "Aplikacja mobilna PSP – awareness kit",
       "section": "Aplikacja mobilna",
