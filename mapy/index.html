@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapy · Reports (koncepcja)</title>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+<script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+<script src="https://unpkg.com/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* Tokeny skopiowane z resources/css/app.css (motyw jasny) */
+:root{
+  --background:200 11% 93%;--foreground:200 16% 13%;--card:0 0% 100%;--muted:200 12% 95%;--muted-foreground:201 9% 36%;
+  --border:200 12% 86%;--sidebar-foreground:200 12% 24%;--sidebar-primary:200 16% 13%;--sidebar-primary-foreground:0 0% 100%;
+  --sidebar-accent:200 12% 94%;--sidebar-accent-foreground:200 16% 13%;--sidebar-ring:200 16% 24%;
+  --glass-surface:0 0% 100%;--glass-alpha:.56;--glass-strong-alpha:.9;--glass-bar-alpha:.72;--glass-pill-alpha:.32;--glass-edge-alpha:.75;
+  --glass-blur:22px;--glass-saturate:150%;--shadow-color:200 35% 12%;
+  --mist-from:200 11% 92%;--mist-to:202 10% 79%;
+  --red:#b42318;--orange:#e0803a;--ink:#141719;--ink-2:#2a3034;
+  --font-sans:'Instrument Sans',ui-sans-serif,system-ui,sans-serif;
+  --left:calc(1rem + 3.75rem + 2px + 1rem);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:var(--font-sans);color:hsl(var(--foreground));background:linear-gradient(160deg,hsl(var(--mist-from)),hsl(var(--mist-to))) fixed,hsl(var(--background));font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+#map{position:fixed;inset:0}
+.app-glass,.app-glass-strong{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));border:1px solid hsl(var(--glass-surface)/var(--glass-edge-alpha));box-shadow:inset 0 1px 0 hsl(var(--glass-surface)/.5),0 18px 40px -22px hsl(var(--shadow-color)/.45)}
+.app-glass{background:hsl(var(--glass-surface)/var(--glass-alpha))}
+.app-glass-strong{background:hsl(var(--glass-surface)/var(--glass-strong-alpha))}
+
+/* Pigułka (Z02) */
+.shell-pill{position:fixed;z-index:30;display:flex;align-items:center;gap:.25rem;padding:.5rem;border-radius:9999px;--glass-alpha:var(--glass-pill-alpha);--glass-blur:20px;--glass-saturate:180%;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+@media (min-width:768px){.shell-pill{top:50%;bottom:auto;left:1rem;flex-direction:column;transform:translateY(-50%)}}
+.shell-pill-item{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;border:0;background:none;color:hsl(var(--sidebar-foreground))}
+.shell-pill-item:hover{background:hsl(var(--sidebar-accent))}
+.shell-pill-item[aria-current=page]{background:hsl(var(--sidebar-primary));color:hsl(var(--sidebar-primary-foreground))}
+.shell-pill-item svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.r-mark{width:2.75rem;height:2.75rem;border-radius:9999px;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.avatar{width:2.25rem;height:2.25rem;border-radius:9999px;background:hsl(200 12% 80%);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin:.25rem}
+
+/* Belka (wzór .rsb: 44 px, bez zaokrągleń) */
+.bar{position:fixed;z-index:35;top:0;left:0;right:0;height:44px;display:flex;align-items:center;gap:12px;padding:0 12px 0 var(--left);background:hsl(var(--glass-surface)/var(--glass-bar-alpha));border-bottom:1px solid hsl(var(--border));-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 14px 30px -22px hsl(var(--shadow-color)/.45)}
+.bar h1{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.search{position:relative;flex:0 1 380px;display:flex}
+.search input{width:100%;height:32px;border:1px solid hsl(var(--border));background:#fff;padding:0 10px;outline:none}
+.search input:focus{border-color:hsl(var(--foreground))}
+.results{position:absolute;top:34px;left:0;right:0;background:#fff;border:1px solid hsl(var(--border));box-shadow:0 24px 48px -24px hsl(var(--shadow-color)/.5);max-height:320px;overflow:auto;display:none}
+.results button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-bottom:1px solid hsl(var(--muted))}
+.results button:hover{background:hsl(var(--muted))}
+.results small{display:block;color:hsl(var(--muted-foreground));font-size:11px;margin-top:2px}
+.results .line{padding:8px 10px;color:hsl(var(--muted-foreground))}
+.tools{display:flex;gap:2px;margin-left:auto}
+.tool{height:32px;border:0;background:none;padding:0 10px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground));border-bottom:2px solid transparent}
+.tool:hover{color:hsl(var(--foreground))}
+.tool[aria-pressed=true]{color:hsl(var(--foreground));border-bottom-color:hsl(var(--foreground))}
+.tool.dark{background:var(--ink);color:#fff;border:0}
+.tool.dark:hover{background:var(--ink-2)}
+
+/* Panele */
+.panel{position:fixed;z-index:20;top:56px;bottom:16px;width:300px;overflow:auto;padding:14px 16px}
+.panel.left{left:var(--left)}
+.panel.right{right:16px;width:370px;display:none}
+.panel.right.open{display:block}
+.sec{margin:0 0 16px}
+.sec h2{margin:0 0 6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:hsl(var(--muted-foreground))}
+.row{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer;user-select:none}
+.row input{accent-color:var(--ink);margin:0}
+.row .meta{margin-left:auto;font-size:11px;color:hsl(var(--muted-foreground))}
+.row .op{width:64px;accent-color:var(--ink)}
+.link{border:0;background:none;padding:5px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.item{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0;border-bottom:1px solid hsl(var(--border)/.7)}
+.item small{display:block;color:hsl(var(--muted-foreground));font-size:11px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+.close{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;background:none;font-size:20px;line-height:1}
+.card h3{margin:0 30px 2px 0;font-size:17px;font-weight:600}
+.card .sub{color:hsl(var(--muted-foreground));font-size:12px;margin-bottom:12px}
+.card .badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 6px;background:hsl(var(--muted));margin-right:4px}
+.card .badge.red{background:var(--red);color:#fff}
+.fld{display:grid;grid-template-columns:1fr;gap:3px;margin-bottom:9px}
+.fld label{font-size:11px;color:hsl(var(--muted-foreground))}
+.fld input,.fld select,.fld textarea{border:1px solid hsl(var(--border));background:#fff;height:30px;padding:0 8px;outline:none;width:100%}
+.fld textarea{height:56px;padding:6px 8px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:hsl(var(--foreground))}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.group{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px;padding-top:10px;border-top:1px solid hsl(var(--border))}
+.btn{height:34px;padding:0 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600}
+.btn:hover{background:var(--ink-2)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hist{font-size:12px;color:hsl(var(--muted-foreground))}
+.hist div{padding:3px 0}
+.qr{display:flex;gap:12px;align-items:center}
+.qr svg{width:92px;height:92px;background:#fff}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:13px}
+.kv span:nth-child(3n+1){color:hsl(var(--muted-foreground));font-size:11px}
+.kv code{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.kv button{border:1px solid hsl(var(--border));background:#fff;height:26px;padding:0 8px;font-size:11px}
+.toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;font-size:13px;display:none;max-width:80vw}
+.chip{position:fixed;z-index:25;top:56px;left:calc(var(--left) + 316px);display:none;align-items:center;gap:10px;padding:8px 10px}
+.chip b{font-weight:600}
+
+/* Okna */
+.dlg{position:fixed;inset:0;z-index:50;background:hsl(200 16% 13%/.25);display:none;align-items:center;justify-content:center}
+.dlg.open{display:flex}
+.dlg .box{width:min(460px,92vw);max-height:86vh;overflow:auto;padding:20px;position:relative}
+.dlg h3{margin:0 0 14px;font-size:17px;font-weight:600}
+.bar-track{height:4px;background:hsl(var(--border));margin:10px 0}
+.bar-track div{height:100%;width:0;background:var(--ink);transition:width .2s}
+
+/* Rysowanie */
+.drawbar{position:fixed;z-index:25;top:56px;left:calc(var(--left) + 316px);display:none;align-items:center;gap:2px;padding:4px}
+.drawbar.open{display:flex}
+.drawbar button{height:32px;border:0;background:none;padding:0 10px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.drawbar button[aria-pressed=true]{background:var(--ink);color:#fff}
+.drawbar .sep{width:1px;height:20px;background:hsl(var(--border));margin:0 4px}
+.drawbar svg{width:18px;height:18px}
+.measure{position:fixed;z-index:26;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:3px 6px;display:none;white-space:nowrap}
+.sym{width:30px;height:30px;cursor:pointer}
+.sym svg{width:30px;height:30px}
+
+/* Wydruk */
+.frame{position:fixed;z-index:15;pointer-events:none;border:2px solid var(--ink);box-shadow:0 0 0 9999px hsl(200 16% 13%/.35);display:none}
+.frame span{position:absolute;left:0;bottom:-26px;background:var(--ink);color:#fff;font-size:12px;padding:3px 8px}
+
+/* Pomysły */
+.ideas{position:absolute;top:44px;right:12px;width:340px;max-height:calc(100vh - 70px);overflow:auto;display:none;padding:6px 0}
+.ideas.open{display:block}
+.ideas button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 14px;font-size:13px}
+.ideas button:hover{background:hsl(var(--muted))}
+
+.maplibregl-ctrl-group{border-radius:0!important}
+.maplibregl-ctrl-scale{border-color:var(--ink);color:var(--ink);background:hsl(0 0% 100%/.7)}
+.maplibregl-ctrl-attrib{font-size:10px}
+
+@media (max-width:767px){
+  :root{--left:12px}
+  .panel.left{display:none;top:56px;left:12px;right:12px;width:auto;bottom:90px}
+  .panel.left.open{display:block}
+  .panel.right{left:12px;right:12px;width:auto;bottom:90px}
+  .tools .tool:not(.keep){display:none}
+  .bar h1{display:none}
+  .chip{left:12px;top:100px}
+}
+@media (min-width:768px){.only-phone{display:none}}
+@media print{.bar,.panel,.shell-pill,.drawbar,.chip,.toast,.dlg{display:none!important}.frame{box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<nav class="shell-pill app-glass" aria-label="Nawigacja główna">
+  <span class="r-mark" title="Zasoby">R</span>
+  <button class="shell-pill-item" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="shell-pill-item" aria-label="Powiadomienia"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button>
+  <button class="shell-pill-item" aria-label="Mapy" aria-current="page"><svg viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+  <button class="shell-pill-item" aria-label="Użytkownicy"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></button>
+  <span class="avatar">JN</span>
+</nav>
+
+<header class="bar">
+  <h1>Mapy</h1>
+  <button class="tool keep only-phone" id="layersToggle">Warstwy</button>
+  <div class="search">
+    <input id="q" type="search" placeholder="Adres, miejscowość albo działka (np. 142001_1.0001.123)" autocomplete="off">
+    <div class="results" id="results"></div>
+  </div>
+  <div class="tools">
+    <button class="tool" data-tool="draw">Rysuj</button>
+    <button class="tool" data-tool="measure">Pomiar</button>
+    <button class="tool" data-tool="coords">Współrzędne</button>
+    <button class="tool" data-tool="import">Import</button>
+    <button class="tool" data-tool="print">Wydruk</button>
+    <button class="tool" data-tool="link">Link</button>
+    <button class="tool" data-tool="offline">Offline</button>
+    <button class="tool keep" data-tool="ideas">Pomysły</button>
+  </div>
+  <div class="ideas app-glass-strong" id="ideas"></div>
+</header>
+
+<aside class="panel left app-glass-strong" id="left">
+  <div class="sec">
+    <h2>Podkład</h2>
+    <div id="basemaps"></div>
+    <button class="link" id="addBase">Dodaj podkład z linku</button>
+  </div>
+  <div class="sec">
+    <h2>Geoportal</h2>
+    <label class="row"><input type="checkbox" data-layer="kieg"> Działki ewidencyjne <span class="meta">online</span></label>
+  </div>
+  <div class="sec">
+    <h2>Dane systemu</h2>
+    <label class="row"><input type="checkbox" data-layer="units" checked> Jednostki PSP i OSP</label>
+    <label class="row"><input type="checkbox" data-layer="bdot" checked> Budynki BDOT10k</label>
+    <label class="row"><input type="checkbox" data-layer="admin" checked> Granice administracyjne</label>
+  </div>
+  <div class="sec">
+    <h2>KP Płońsk</h2>
+    <div id="ownLayers"></div>
+  </div>
+  <div class="sec">
+    <h2>Sąsiednie powiaty</h2>
+    <label class="row"><input type="checkbox" data-layer="neighbors" checked> KP Ciechanów · obiekty <span class="meta">odczyt</span></label>
+    <label class="row"><input type="checkbox" data-layer="neighbors2" checked> KP Sierpc · obiekty <span class="meta">odczyt</span></label>
+  </div>
+  <div class="sec">
+    <h2>Analizy</h2>
+    <label class="row"><input type="checkbox" data-layer="travel"> Czasy dojazdu 5 · 10 · 15 min</label>
+    <label class="row"><input type="checkbox" data-layer="gaps"> Obszary powyżej 15 min</label>
+    <label class="row"><input type="checkbox" data-layer="imgw"> Ostrzeżenia IMGW</label>
+    <button class="link" id="beyond">Obiekty dalej niż 15 min</button>
+  </div>
+  <div class="sec">
+    <h2>Wymaga reakcji</h2>
+    <div id="stale"></div>
+  </div>
+  <div class="sec">
+    <h2>Nowe w BDOT10k</h2>
+    <div id="fresh"></div>
+  </div>
+</aside>
+
+<aside class="panel right app-glass-strong" id="right"><button class="close" id="closeRight" aria-label="Zamknij">×</button><div id="rightBody"></div></aside>
+
+<div class="chip app-glass-strong" id="chip"></div>
+
+<div class="drawbar app-glass-strong" id="drawbar"></div>
+<div class="measure" id="measure"></div>
+<div class="frame" id="frame"><span id="frameLabel"></span></div>
+<div class="toast" id="toast"></div>
+
+<div class="dlg" id="dlg"><div class="box app-glass-strong" id="dlgBox"></div></div>
+<input type="file" id="file" accept=".geojson,.json,.kml,.gpx,.kmz,.zip,.gpkg,.gml,.csv" hidden>
+
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const TODAY = new Date('2026-12-02');
+const CENTER = [20.3753, 52.6233];
+const POWIAT_BBOX = [20.05, 52.45, 20.75, 52.86];
+proj4.defs('EPSG:2180', '+proj=tmerc +lat_0=0 +lon_0=19 +k=0.9993 +x_0=500000 +y_0=-5300000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs');
+
+function toast(text, ms = 2600) {
+  const t = $('#toast');
+  t.textContent = text;
+  t.style.display = 'block';
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => (t.style.display = 'none'), ms);
+}
+
+/* ---------- Styl podkładu: monochrom, kreskowane budynki ---------- */
+const WMS = (base, layers, fmt, extra = '') =>
+  `${base}?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layers}&STYLES=&FORMAT=${fmt}&CRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512${extra}`;
+const ORTO = WMS('https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution', 'Raster', 'image/jpeg');
+const KIEG = WMS('https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaEwidencjiGruntow', 'dzialki,numery_dzialek', 'image/png', '&TRANSPARENT=TRUE');
+const roadW = (big, mid, small) => ['interpolate', ['exponential', 1.6], ['zoom'], 10, ['match', ['get', 'class'], ['motorway', 'trunk', 'primary'], big[0], ['secondary', 'tertiary'], mid[0], small[0]], 18, ['match', ['get', 'class'], ['motorway', 'trunk', 'primary'], big[1], ['secondary', 'tertiary'], mid[1], small[1]]];
+const style = {
+  version: 8,
+  glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  sources: {
+    omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
+    orto: { type: 'raster', tiles: [ORTO], tileSize: 512, attribution: 'Ortofotomapa © GUGiK' },
+    kieg: { type: 'raster', tiles: [KIEG], tileSize: 512, attribution: 'KIEG © GUGiK' },
+  },
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': '#eef0f1' } },
+    { id: 'lc', type: 'fill', source: 'omt', 'source-layer': 'landcover', paint: { 'fill-color': ['match', ['get', 'class'], 'wood', '#dfe4e1', 'grass', '#e6eae7', '#e9ecea'], 'fill-opacity': 0.9 }, metadata: { base: 1 } },
+    { id: 'lu', type: 'fill', source: 'omt', 'source-layer': 'landuse', paint: { 'fill-color': ['match', ['get', 'class'], 'residential', '#e8eaeb', 'industrial', '#e2e4e6', '#e9ebec'] }, metadata: { base: 1 } },
+    { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': '#e1e6e2' }, metadata: { base: 1 } },
+    { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': '#cdd4d8' }, metadata: { base: 1 } },
+    { id: 'waterway', type: 'line', source: 'omt', 'source-layer': 'waterway', paint: { 'line-color': '#cdd4d8', 'line-width': 1.2 }, metadata: { base: 1 } },
+    { id: 'orto', type: 'raster', source: 'orto', layout: { visibility: 'none' } },
+    { id: 'custom-anchor', type: 'background', paint: { 'background-opacity': 0 } },
+    { id: 'kieg', type: 'raster', source: 'kieg', layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.9 } },
+    { id: 'admin', type: 'line', source: 'omt', 'source-layer': 'boundary', filter: ['in', ['get', 'admin_level'], ['literal', [4, 6, 7]]], paint: { 'line-color': '#6b747a', 'line-width': ['match', ['get', 'admin_level'], 4, 1.6, 6, 1.2, 0.8], 'line-dasharray': [4, 2] } },
+    { id: 'road-case', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service']]], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['match', ['get', 'class'], ['motorway', 'trunk'], '#8d969c', '#c2c8cc'], 'line-width': roadW([2.4, 26], [1.8, 20], [0.8, 13]) }, metadata: { base: 1 } },
+    { id: 'road', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service']]], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['match', ['get', 'class'], ['motorway', 'trunk'], '#f4f5f6', '#ffffff'], 'line-width': roadW([1.6, 23], [1.2, 17], [0.4, 10]) }, metadata: { base: 1 } },
+    { id: 'path', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 14, filter: ['in', ['get', 'class'], ['literal', ['path', 'track']]], paint: { 'line-color': '#b9a68f', 'line-width': 0.8, 'line-dasharray': [2, 2] }, metadata: { base: 1 } },
+    { id: 'rail', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['==', ['get', 'class'], 'rail'], paint: { 'line-color': '#8d969c', 'line-width': 1.2, 'line-dasharray': [3, 3] }, metadata: { base: 1 } },
+    { id: 'bdot', type: 'fill', source: 'omt', 'source-layer': 'building', minzoom: 13, paint: { 'fill-color': '#e3e6e8', 'fill-pattern': ['step', ['zoom'], '', 15, 'hatch'] } },
+    { id: 'bdot-line', type: 'line', source: 'omt', 'source-layer': 'building', minzoom: 14, paint: { 'line-color': '#2b3135', 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.3, 18, 1.4] } },
+    { id: 'road-label', type: 'symbol', source: 'omt', 'source-layer': 'transportation_name', minzoom: 13, layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11 }, paint: { 'text-color': '#3c4449', 'text-halo-color': '#fff', 'text-halo-width': 1.6 } },
+    { id: 'housenum', type: 'symbol', source: 'omt', 'source-layer': 'housenumber', minzoom: 16, layout: { 'text-field': ['get', 'housenumber'], 'text-font': ['Noto Sans Regular'], 'text-size': 11 }, paint: { 'text-color': '#2b3135', 'text-halo-color': '#fff', 'text-halo-width': 1.4 } },
+    { id: 'place', type: 'symbol', source: 'omt', 'source-layer': 'place', filter: ['in', ['get', 'class'], ['literal', ['city', 'town', 'village', 'suburb', 'hamlet']]], layout: { 'text-field': ['get', 'name'], 'text-font': ['match', ['get', 'class'], ['city', 'town'], ['literal', ['Noto Sans Bold']], ['literal', ['Noto Sans Regular']]], 'text-size': ['match', ['get', 'class'], 'city', 16, 'town', 14, 12] }, paint: { 'text-color': '#141719', 'text-halo-color': '#fff', 'text-halo-width': 1.8 } },
+  ],
+};
+
+const map = new maplibregl.Map({ container: 'map', style, center: CENTER, zoom: 16.4, hash: 'widok', attributionControl: { compact: true }, maxPitch: 0 });
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+map.on('styleimagemissing', (e) => {
+  if (e.id !== 'hatch') return;
+  const s = 8, c = document.createElement('canvas');
+  c.width = c.height = s;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f2f3f4'; x.fillRect(0, 0, s, s);
+  x.strokeStyle = '#4b5257'; x.lineWidth = 1;
+  x.beginPath(); x.moveTo(0, s); x.lineTo(s, 0); x.moveTo(-1, 1); x.lineTo(1, -1); x.moveTo(s - 1, s + 1); x.lineTo(s + 1, s - 1); x.stroke();
+  map.addImage('hatch', x.getImageData(0, 0, s, s));
+});
+
+/* ---------- Dane przykładowe ---------- */
+const UNITS = [
+  { name: 'JRG Płońsk', kind: 'PSP', c: [20.3712, 52.6303], turnout: 1 },
+  { name: 'OSP Sochocin', kind: 'KSRG', c: [20.4795, 52.6826], turnout: 5 },
+  { name: 'OSP Baboszewo', kind: 'KSRG', c: [20.2589, 52.6797], turnout: 5 },
+  { name: 'OSP Załuski', kind: 'KSRG', c: [20.3896, 52.5164], turnout: 5 },
+  { name: 'OSP Joniec', kind: 'KSRG', c: [20.6001, 52.5994], turnout: 6 },
+  { name: 'OSP Dzierzążnia', kind: 'KSRG', c: [20.1888, 52.6283], turnout: 6 },
+  { name: 'OSP Raciąż', kind: 'KSRG', c: [20.1155, 52.7809], turnout: 5 },
+];
+const sq = (c, w = 0.0007, h = 0.00045) => ({ type: 'Polygon', coordinates: [[[c[0] - w, c[1] - h], [c[0] + w, c[1] - h], [c[0] + w, c[1] + h], [c[0] - w, c[1] + h], [c[0] - w, c[1] - h]]] });
+const NEIGHBORS = [
+  { id: 'n1', owner: 'KP Ciechanów', name: 'Zakład produkcyjny', type: 'Budynek', geom: sq([20.6195, 52.8812], 0.0012, 0.0007), updated: '2026-10-14', zl: 'PM', floors: '2' },
+  { id: 'n2', owner: 'KP Ciechanów', name: 'Szpital', type: 'Budynek', geom: sq([20.6098, 52.8745]), updated: '2026-09-02', zl: 'ZL II', floors: '5' },
+  { id: 'n3', owner: 'KP Sierpc', name: 'Magazyn nawozów', type: 'Budynek', geom: sq([19.6689, 52.8573], 0.001, 0.0006), updated: '2026-06-20', zl: 'PM', floors: '1' },
+];
+const FRESH = [
+  { label: 'Budynek · ul. Wspólna', sub: 'dodany 18.11.2026', c: [20.3836, 52.6271] },
+  { label: 'Budynek · ul. Mazowiecka', sub: 'dodany 12.11.2026', c: [20.3689, 52.6208] },
+  { label: 'Hala · Strefa przemysłowa', sub: 'dodana 05.11.2026', c: [20.3965, 52.6153] },
+];
+const SAMPLE_NAMES = [
+  { name: 'Hala sportowa', zl: 'ZL I', floors: '2', updated: '2025-08-02' },
+  { name: 'Szkoła podstawowa', zl: 'ZL II', floors: '3', updated: '2026-09-21' },
+  { name: 'Dom pomocy społecznej', zl: 'ZL II', floors: '4', updated: '2025-06-14' },
+  { name: 'Centrum handlowe', zl: 'ZL I', floors: '2', updated: '2026-11-03' },
+];
+const objects = [];
+const sketch = { type: 'FeatureCollection', features: [] };
+const ownLayers = [
+  { id: 'objects', name: 'Obiekty', meta: 'opublikowana', checked: true },
+  { id: 'sketch', name: 'Szkic', meta: 'robocza', checked: true },
+  { id: 'event', name: 'Zabezpieczenie: Dni Płońska', meta: 'ważna do 15.12', checked: true },
+];
+const basemaps = [
+  { id: 'reports', name: 'Reports' },
+  { id: 'orto', name: 'Ortofotomapa', meta: 'Geoportal' },
+];
+let currentBase = 'reports';
+
+const PAD = (right = true) => (innerWidth < 768 ? 40 : { top: 70, bottom: 40, left: 420, right: right ? 410 : 40 });
+const fc = (features) => ({ type: 'FeatureCollection', features });
+const feat = (geometry, properties = {}) => ({ type: 'Feature', geometry, properties });
+
+/* ---------- Czasy dojazdu i luki ---------- */
+function travel() {
+  const speed = 0.75; // km/min
+  const rings = [];
+  let union15 = null;
+  for (const t of [15, 10, 5]) {
+    let u = null;
+    for (const unit of UNITS) {
+      const r = (t - unit.turnout) * speed;
+      if (r <= 0) continue;
+      const c = turf.circle(unit.c, r, { units: 'kilometers', steps: 56 });
+      u = u ? turf.union(u, c) : c;
+    }
+    if (u) { u.properties = { t }; rings.push(u); }
+    if (t === 15) union15 = u;
+  }
+  const area = turf.bboxPolygon(POWIAT_BBOX);
+  const gaps = union15 ? turf.difference(area, union15) : area;
+  return { rings: fc(rings), gaps: fc(gaps ? [gaps] : []), union15 };
+}
+const TRAVEL = travel();
+const IMGW = fc([feat({ type: 'Polygon', coordinates: [[[20.02, 52.70], [20.55, 52.74], [20.78, 52.88], [20.0, 52.9], [20.02, 52.70]]] }, { label: 'Silny wiatr · 2. stopień · do 03.12 18:00' })]);
+const EVENT = fc([feat({ type: 'Polygon', coordinates: [[[20.3745, 52.6221], [20.3812, 52.6219], [20.3818, 52.6248], [20.3751, 52.6252], [20.3745, 52.6221]]] }, { label: 'Strefa imprezy' })]);
+
+/* ---------- Warstwy nakładek ---------- */
+map.once('style.load', () => {
+  map.addSource('travel', { type: 'geojson', data: TRAVEL.rings });
+  map.addSource('gaps', { type: 'geojson', data: TRAVEL.gaps });
+  map.addSource('imgw', { type: 'geojson', data: IMGW });
+  map.addSource('event', { type: 'geojson', data: EVENT });
+  map.addSource('objects', { type: 'geojson', data: fc([]) });
+  map.addSource('neighbors', { type: 'geojson', data: fc(NEIGHBORS.map((n) => feat(n.geom, { id: n.id, owner: n.owner }))) });
+  map.addSource('units', { type: 'geojson', data: fc(UNITS.map((u) => feat({ type: 'Point', coordinates: u.c }, { name: u.name, kind: u.kind }))) });
+  map.addSource('sketch', { type: 'geojson', data: sketch });
+  map.addSource('draft', { type: 'geojson', data: fc([]) });
+  map.addSource('hl', { type: 'geojson', data: fc([]) });
+  map.addSource('imports', { type: 'geojson', data: fc([]) });
+
+  map.addLayer({ id: 'travel', type: 'fill', source: 'travel', layout: { visibility: 'none' }, paint: { 'fill-color': ['match', ['get', 't'], 5, '#2b3135', 10, '#6b747a', '#a9b0b4'], 'fill-opacity': 0.22 } }, 'bdot');
+  map.addLayer({ id: 'travel-line', type: 'line', source: 'travel', layout: { visibility: 'none' }, paint: { 'line-color': '#2b3135', 'line-width': 1 } }, 'bdot');
+  map.addLayer({ id: 'gaps', type: 'fill', source: 'gaps', layout: { visibility: 'none' }, paint: { 'fill-color': '#b42318', 'fill-opacity': 0.14 } }, 'bdot');
+  map.addLayer({ id: 'imgw', type: 'fill', source: 'imgw', layout: { visibility: 'none' }, paint: { 'fill-color': '#e0803a', 'fill-opacity': 0.18 } }, 'bdot');
+  map.addLayer({ id: 'imgw-line', type: 'line', source: 'imgw', layout: { visibility: 'none' }, paint: { 'line-color': '#e0803a', 'line-width': 2 } });
+  map.addLayer({ id: 'event', type: 'fill', source: 'event', paint: { 'fill-color': '#141719', 'fill-opacity': 0.06 } });
+  map.addLayer({ id: 'event-line', type: 'line', source: 'event', paint: { 'line-color': '#141719', 'line-width': 2, 'line-dasharray': [3, 2] } });
+  map.addLayer({ id: 'neighbors', type: 'fill', source: 'neighbors', paint: { 'fill-color': '#6b747a', 'fill-opacity': 0.35 } });
+  map.addLayer({ id: 'neighbors-line', type: 'line', source: 'neighbors', paint: { 'line-color': '#6b747a', 'line-width': 2 } });
+  map.addLayer({ id: 'objects', type: 'fill', source: 'objects', paint: { 'fill-color': ['case', ['get', 'stale'], '#b42318', '#141719'], 'fill-opacity': 0.28 } });
+  map.addLayer({ id: 'objects-line', type: 'line', source: 'objects', paint: { 'line-color': ['case', ['get', 'stale'], '#b42318', '#141719'], 'line-width': 2.4 } });
+  map.addLayer({ id: 'imports', type: 'line', source: 'imports', paint: { 'line-color': '#141719', 'line-width': 2 } });
+  map.addLayer({ id: 'imports-pt', type: 'circle', source: 'imports', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': '#141719', 'circle-stroke-width': 2 } });
+  map.addLayer({ id: 'sketch-fill', type: 'fill', source: 'sketch', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': '#141719', 'fill-opacity': 0.12 } });
+  map.addLayer({ id: 'sketch-line', type: 'line', source: 'sketch', paint: { 'line-color': '#141719', 'line-width': 2.2 } });
+  map.addLayer({ id: 'sketch-pt', type: 'circle', source: 'sketch', filter: ['all', ['==', ['geometry-type'], 'Point'], ['!', ['has', 'sym']]], paint: { 'circle-radius': 6, 'circle-color': '#141719', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
+  map.addLayer({ id: 'draft-line', type: 'line', source: 'draft', paint: { 'line-color': '#141719', 'line-width': 2, 'line-dasharray': [2, 1.5] } });
+  map.addLayer({ id: 'draft-pt', type: 'circle', source: 'draft', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 4, 'circle-color': '#fff', 'circle-stroke-color': '#141719', 'circle-stroke-width': 2 } });
+  map.addLayer({ id: 'hl', type: 'line', source: 'hl', paint: { 'line-color': '#141719', 'line-width': 4 } });
+  map.addLayer({ id: 'hl-fill', type: 'fill', source: 'hl', paint: { 'fill-color': '#141719', 'fill-opacity': 0.18 } });
+  map.addLayer({ id: 'units', type: 'circle', source: 'units', paint: { 'circle-radius': ['match', ['get', 'kind'], 'PSP', 8, 6], 'circle-color': ['match', ['get', 'kind'], 'PSP', '#141719', '#fff'], 'circle-stroke-color': '#141719', 'circle-stroke-width': 2 } });
+  map.addLayer({ id: 'units-label', type: 'symbol', source: 'units', layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-offset': [0, 1.3], 'text-anchor': 'top' }, paint: { 'text-color': '#141719', 'text-halo-color': '#fff', 'text-halo-width': 1.8 } });
+
+  const seed = () => { if (objects.length || !seedObjects()) map.once('idle', seed); };
+  map.once('idle', seed);
+  renderLeft();
+  if (new URLSearchParams(location.search).get('z') === 'kolizje') fromModule();
+});
+
+/* Obiekty przykładowe: obrysy brane z prawdziwych budynków widocznych w kafelkach. */
+function seedObjects() {
+  const seen = new Set();
+  const all = map.queryRenderedFeatures({ layers: ['bdot'] })
+    .flatMap((f) => polys(f.geometry))
+    .map((g) => ({ f: { geometry: g }, a: turf.area(g), c: turf.centroid(g).geometry.coordinates }))
+    .filter(({ c }) => { const k = c.map((v) => v.toFixed(4)).join(); if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => b.a - a.a);
+  if (objects.length) return true;
+  const picked = [];
+  for (const it of all) {
+    if (picked.length === SAMPLE_NAMES.length) break;
+    if (picked.every((p) => turf.distance(p.c, it.c) > 0.12)) picked.push(it);
+  }
+  if (picked.length < SAMPLE_NAMES.length) return false;
+  picked.forEach((p, i) => addObject({ ...SAMPLE_NAMES[i], geom: p.f.geometry, address: '', history: [[SAMPLE_NAMES[i].updated, 'KP Płońsk · st. kpt. Jan Nowak', 'utworzono']] }, false));
+  renderLeft();
+  return true;
+}
+
+
+/* Kafelki OpenMapTiles scalają budynki w wielokąty złożone; wycinamy ten pod punktem. */
+const polys = (g) => (g.type === 'MultiPolygon' ? g.coordinates.map((c) => ({ type: 'Polygon', coordinates: c })) : g.type === 'Polygon' ? [g] : []);
+function buildingAt(features, c) {
+  for (const f of features) for (const p of polys(f.geometry)) if (turf.booleanPointInPolygon(c, p)) return p;
+  return null;
+}
+
+function isStale(o) { return (TODAY - new Date(o.updated)) / 864e5 > 365; }
+function addObject(o, open = true) {
+  o.id = o.id || 'o' + (objects.length + 1);
+  o.owner = 'KP Płońsk';
+  objects.push(o);
+  syncObjects();
+  if (open) openObject(o);
+  return o;
+}
+function syncObjects() {
+  map.getSource('objects')?.setData(fc(objects.map((o) => feat(o.geom, { id: o.id, stale: isStale(o) }))));
+  renderLeft();
+}
+
+/* ---------- Panel lewy ---------- */
+function renderLeft() {
+  $('#basemaps').innerHTML = basemaps.map((b) => `<label class="row"><input type="radio" name="base" value="${b.id}" ${b.id === currentBase ? 'checked' : ''}> ${esc(b.name)} ${b.meta ? `<span class="meta">${esc(b.meta)}</span>` : ''}</label>`).join('');
+  $('#ownLayers').innerHTML = ownLayers.map((l) => `<label class="row"><input type="checkbox" data-layer="${l.id}" ${l.checked ? 'checked' : ''}> ${esc(l.name)} <span class="meta">${esc(l.meta)}</span></label>`).join('');
+  const stale = objects.filter(isStale);
+  $('#stale').innerHTML = stale.length
+    ? stale.map((o) => `<button class="item" data-obj="${o.id}"><span class="dot"></span>${esc(o.name)}<small>bez aktualizacji od ${fmtDate(o.updated)}</small></button>`).join('')
+    : '<div class="hist">Brak</div>';
+  $('#fresh').innerHTML = FRESH.map((f, i) => `<button class="item" data-fresh="${i}">${esc(f.label)}<small>${esc(f.sub)}</small></button>`).join('');
+}
+const fmtDate = (d) => new Date(d).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+const LAYER_IDS = {
+  kieg: ['kieg'], units: ['units', 'units-label'], bdot: ['bdot', 'bdot-line'], admin: ['admin'],
+  objects: ['objects', 'objects-line'], sketch: ['sketch-fill', 'sketch-line', 'sketch-pt'], event: ['event', 'event-line'],
+  neighbors: ['neighbors', 'neighbors-line'], neighbors2: [], travel: ['travel', 'travel-line'], gaps: ['gaps'], imgw: ['imgw', 'imgw-line'],
+};
+$('#left').addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.name === 'base') return setBase(t.value);
+  const id = t.dataset.layer;
+  if (!id) return;
+  const l = ownLayers.find((x) => x.id === id);
+  if (l) l.checked = t.checked;
+  const ids = LAYER_IDS[id] || [id];
+  ids.forEach((lid) => map.getLayer(lid) && map.setLayoutProperty(lid, 'visibility', t.checked ? 'visible' : 'none'));
+  if (id === 'sketch') $$('.sym').forEach((m) => (m.style.display = t.checked ? '' : 'none'));
+  if (id === 'imgw' && t.checked) { map.fitBounds([20.0, 52.45, 20.8, 52.92], { padding: PAD(false) }); toast('Silny wiatr · 2. stopień · do 03.12 18:00 · powiaty: płoński, ciechanowski'); }
+  if ((id === 'travel' || id === 'gaps') && t.checked) map.fitBounds(POWIAT_BBOX, { padding: PAD() });
+});
+$('#left').addEventListener('click', (e) => {
+  const o = e.target.closest('[data-obj]');
+  if (o) { const obj = objects.find((x) => x.id === o.dataset.obj); flyTo(obj); openObject(obj); }
+  const f = e.target.closest('[data-fresh]');
+  if (f) showFresh(FRESH[+f.dataset.fresh]);
+});
+$('#layersToggle').onclick = () => $('#left').classList.toggle('open');
+
+function setBase(id) {
+  currentBase = id;
+  const base = map.getStyle().layers.filter((l) => l.metadata?.base).map((l) => l.id);
+  const vector = id === 'reports';
+  base.forEach((l) => map.setLayoutProperty(l, 'visibility', vector ? 'visible' : 'none'));
+  map.setLayoutProperty('orto', 'visibility', id === 'orto' ? 'visible' : 'none');
+  basemaps.filter((b) => b.custom).forEach((b) => map.setLayoutProperty('cb-' + b.id, 'visibility', b.id === id ? 'visible' : 'none'));
+  map.setPaintProperty('bdot', 'fill-opacity', vector ? 1 : 0);
+}
+
+function flyTo(o) {
+  const b = turf.bbox(o.geom);
+  map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: PAD(), maxZoom: 18 });
+}
+
+/* ---------- Karta obiektu ---------- */
+function openRight(html) { $('#rightBody').innerHTML = html; $('#right').classList.add('open'); }
+$('#closeRight').onclick = () => { $('#right').classList.remove('open'); map.getSource('hl').setData(fc([])); };
+
+const F = (label, key, o, type = 'text', ro = false) => `<div class="fld"><label>${label}</label><input name="${key}" type="${type}" value="${esc(o[key] ?? '')}" ${ro ? 'disabled' : ''}></div>`;
+const S = (label, key, o, opts, ro = false) => `<div class="fld"><label>${label}</label><select name="${key}" ${ro ? 'disabled' : ''}>${['', ...opts].map((v) => `<option ${o[key] === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>`;
+
+function objectForm(o, ro) {
+  return `
+    <div class="group">Ogólne</div>
+    ${F('Nazwa', 'name', o, 'text', ro)}
+    ${F('Adres', 'address', o, 'text', ro)}
+    ${S('Funkcja budynku (BDOT10k)', 'function', o, ['mieszkalny', 'biurowy', 'handlowo-usługowy', 'przemysłowy', 'magazynowy', 'szkoła', 'szpital', 'opieki społecznej', 'sportowy'], ro)}
+    ${F('Zarządca i kontakt', 'manager', o, 'text', ro)}
+    <div class="group">Konstrukcja</div>
+    <div class="pair">${F('Kondygnacje nad ziemią', 'floors', o, 'number', ro)}${F('Kondygnacje pod ziemią', 'basement', o, 'number', ro)}</div>
+    <div class="pair">${F('Wysokość [m]', 'height', o, 'number', ro)}${S('Kategoria wysokości', 'hcat', o, ['N', 'SW', 'W', 'WW'], ro)}</div>
+    <div class="group">Zagrożenia</div>
+    ${S('Kategoria zagrożenia', 'zl', o, ['ZL I', 'ZL II', 'ZL III', 'ZL IV', 'ZL V', 'PM', 'IN'], ro)}
+    ${F('Materiały niebezpieczne', 'hazmat', o, 'text', ro)}
+    ${S('Fotowoltaika / magazyn energii', 'pv', o, ['brak', 'fotowoltaika', 'magazyn energii', 'oba'], ro)}
+    <div class="group">Dla JRG</div>
+    ${F('Przeciwpożarowy wyłącznik prądu', 'pwp', o, 'text', ro)}
+    ${F('Główny zawór gazu', 'gas', o, 'text', ro)}
+    ${F('Hydranty', 'hydrants', o, 'text', ro)}
+    ${F('Droga pożarowa', 'road', o, 'text', ro)}
+    ${F('Miejsce dla podnośnika', 'lift', o, 'text', ro)}
+    ${F('Wejścia, klucze, sejf', 'keys', o, 'text', ro)}
+    <div class="group">Dokumenty</div>
+    <div class="hist">${(o.docs || ['Plan operacyjny.pdf']).map((d) => `<div>${esc(d)}</div>`).join('')}</div>
+    ${ro ? '' : '<button class="link" type="button">Dodaj plik</button>'}
+    <div class="fld" style="margin-top:8px"><label>Notatka</label><textarea name="note" ${ro ? 'disabled' : ''}>${esc(o.note ?? '')}</textarea></div>`;
+}
+
+function openObject(o) {
+  const ro = o.owner !== 'KP Płońsk';
+  map.getSource('hl').setData(fc([feat(o.geom)]));
+  const stale = !ro && isStale(o);
+  const qr = qrcode(0, 'M');
+  qr.addData(`${location.origin}/mapy/obiekty/${o.id}`);
+  qr.make();
+  openRight(`<form class="card" id="objForm">
+    <h3>${esc(o.name || 'Nowy obiekt')}</h3>
+    <div class="sub">${esc(o.type || 'Budynek')} · ${esc(o.owner)} ${o.teryt ? '· ' + esc(o.teryt) : '· TERYT 1420 · powiat płoński'}</div>
+    <div>${ro ? '<span class="badge">Powiat sąsiedni · tylko odczyt</span>' : `<span class="badge">${o.status || 'Opublikowany'}</span>`}${stale ? '<span class="badge red">Wymaga aktualizacji</span>' : ''}</div>
+    ${objectForm(o, ro)}
+    ${ro ? '' : `<div class="actions"><button class="btn" type="submit">${o.id ? 'Zapisz' : 'Zapisz jako obiekt'}</button>${o.id ? '<button class="btn ghost" type="button" id="confirmOk">Dane aktualne</button>' : ''}</div>`}
+    ${o.history ? `<div class="group">Historia zmian</div><div class="hist">${o.history.map((h) => `<div>${fmtDate(h[0])} · ${esc(h[1])} · ${esc(h[2])}</div>`).join('')}</div>` : ''}
+    ${o.id ? `<div class="group">Karta w wozie</div><div class="qr">${qr.createSvgTag({ cellSize: 3, margin: 2, scalable: true })}<div class="hist">Naklejka na drzwiach obiektu</div></div>` : ''}
+  </form>`);
+  const form = $('#objForm');
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    Object.assign(o, data);
+    o.updated = '2026-12-02';
+    o.history = [['2026-12-02', 'KP Płońsk · st. kpt. Jan Nowak', o.id ? 'zmieniono parametry' : 'utworzono'], ...(o.history || [])];
+    if (!o.id) addObject(o); else { syncObjects(); openObject(o); }
+    toast('Zapisano. Obiekt widzą KP Płońsk, KW Warszawa, KG i sąsiednie powiaty.');
+  };
+  const ok = $('#confirmOk');
+  if (ok) ok.onclick = () => { o.updated = '2026-12-02'; o.history.unshift(['2026-12-02', 'KP Płońsk · st. kpt. Jan Nowak', 'potwierdzono aktualność']); syncObjects(); openObject(o); };
+}
+
+/* ---------- Kliknięcia w mapę ---------- */
+let mode = null; // draw-*, measure, coords
+map.on('click', async (e) => {
+  if (mode) return;
+  const hit = map.queryRenderedFeatures(e.point, { layers: ['objects', 'neighbors', 'bdot'].filter((l) => map.getLayoutProperty(l, 'visibility') !== 'none') });
+  const own = hit.find((f) => f.layer.id === 'objects');
+  if (own) return openObject(objects.find((o) => o.id === own.properties.id));
+  const nb = hit.find((f) => f.layer.id === 'neighbors');
+  if (nb) { const n = NEIGHBORS.find((x) => x.id === nb.properties.id); return openObject({ ...n, teryt: n.owner === 'KP Sierpc' ? 'TERYT 1427 · powiat sierpecki' : 'TERYT 1402 · powiat ciechanowski' }); }
+  const geom = buildingAt(hit.filter((f) => f.layer.id === 'bdot'), [e.lngLat.lng, e.lngLat.lat]);
+  if (!geom) return;
+  const o = { geom, type: 'Budynek', owner: 'KP Płońsk', status: 'Roboczy', docs: [] };
+  openObject(o);
+  const addr = await reverse(e.lngLat);
+  if (addr && !o.id) { o.address = addr; const inp = $('#objForm [name=address]'); if (inp && !inp.value) inp.value = addr; }
+});
+map.on('mousemove', (e) => {
+  if (mode) return;
+  const layers = ['objects', 'neighbors', 'bdot', 'units'].filter((l) => map.getLayer(l) && map.getLayoutProperty(l, 'visibility') !== 'none');
+  map.getCanvas().style.cursor = map.queryRenderedFeatures(e.point, { layers }).length ? 'pointer' : '';
+});
+map.on('contextmenu', (e) => showCoords(e.lngLat));
+
+async function reverse(ll) {
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=pl&lat=${ll.lat}&lon=${ll.lng}`);
+    const j = await r.json();
+    const a = j.address || {};
+    return [a.city || a.town || a.village, [a.road, a.house_number].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  } catch { return ''; }
+}
+
+/* ---------- Wyszukiwanie: adres (PRG w docelowej wersji) i działka (ULDK) ---------- */
+const PARCEL = /^\d{6}_\d\.\d{4}\.[\w/]+$/;
+$('#q').addEventListener('keydown', async (e) => {
+  if (e.key !== 'Enter') return;
+  const q = e.target.value.trim();
+  const box = $('#results');
+  if (!q) return;
+  box.style.display = 'block';
+  box.innerHTML = '<div class="line">Szukam…</div>';
+  try {
+    if (PARCEL.test(q)) return parcel(q);
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=pl&limit=6&accept-language=pl&q=${encodeURIComponent(q)}`);
+    const list = await r.json();
+    if (!list.length) { box.innerHTML = '<div class="line">Brak wyników</div>'; return; }
+    box.innerHTML = list.map((p, i) => {
+      const a = p.address || {};
+      const label = [a.city || a.town || a.village || a.hamlet, [a.road, a.house_number].filter(Boolean).join(' ')].filter(Boolean).join(', ') || p.name;
+      return `<button data-i="${i}">${esc(label)}<small>${esc([a.municipality, a.county, a.state].filter(Boolean).join(' · '))}</small></button>`;
+    }).join('');
+    $$('button', box).forEach((btn) => (btn.onclick = () => {
+      const p = list[+btn.dataset.i];
+      box.style.display = 'none';
+      const bb = p.boundingbox.map(Number);
+      map.fitBounds([[bb[2], bb[0]], [bb[3], bb[1]]], { maxZoom: 18, padding: 80 });
+      new maplibregl.Marker({ color: '#141719' }).setLngLat([+p.lon, +p.lat]).addTo(map);
+    }));
+  } catch {
+    box.innerHTML = '<div class="line">Wyszukiwarka niedostępna</div>';
+  }
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.search')) $('#results').style.display = 'none'; });
+
+async function parcel(id) {
+  const box = $('#results');
+  try {
+    const r = await fetch(`https://uldk.gugik.gov.pl/?request=GetParcelById&id=${encodeURIComponent(id)}&result=geom_wkt,voivodeship,county,commune,region,parcel&srid=4326`);
+    const txt = await r.text();
+    const line = txt.split('\n').find((l) => l.includes('POLYGON'));
+    if (!line) { box.innerHTML = '<div class="line">Nie znaleziono działki</div>'; return; }
+    const [wkt, woj, pow, gm, obr, nr] = line.replace(/^SRID=\d+;/, '').split('|');
+    let ring = wkt.replace(/^.*?\(\(/, '').replace(/\)\).*$/, '').split(',').map((p) => p.trim().split(/\s+/).map(Number));
+    if (ring[0][0] > 40) ring = ring.map(([a, b]) => [b, a]);
+    const geom = { type: 'Polygon', coordinates: [ring] };
+    box.style.display = 'none';
+    map.getSource('hl').setData(fc([feat(geom)]));
+    const bb = turf.bbox(geom);
+    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: PAD(), maxZoom: 18 });
+    openRight(`<div class="card"><h3>Działka ${esc(nr)}</h3><div class="sub">${esc(obr)} · gmina ${esc(gm)} · ${esc(pow)} · ${esc(woj)}</div>
+      <div class="kv"><span>Identyfikator</span><code>${esc(id)}</code><span></span><span>Powierzchnia</span><code>${(turf.area(geom) / 1e4).toFixed(4)} ha</code><span></span></div>
+      <div class="actions"><button class="btn" id="parcelObj">Utwórz obiekt z działki</button></div></div>`);
+    $('#parcelObj').onclick = () => openObject({ geom, type: 'Obszar', owner: 'KP Płońsk', status: 'Roboczy', name: `Działka ${nr}`, docs: [] });
+  } catch {
+    box.innerHTML = '<div class="line">Usługa ULDK niedostępna z przeglądarki (w Reports zapytanie idzie przez serwer)</div>';
+  }
+}
+
+/* ---------- Współrzędne ---------- */
+function dms(v, pos, neg) {
+  const h = v >= 0 ? pos : neg; v = Math.abs(v);
+  const d = Math.floor(v), m = Math.floor((v - d) * 60), s = ((v - d - m / 60) * 3600).toFixed(1);
+  return `${d}°${String(m).padStart(2, '0')}′${s.padStart(4, '0')}″ ${h}`;
+}
+function dm(v, pos, neg) {
+  const h = v >= 0 ? pos : neg; v = Math.abs(v);
+  const d = Math.floor(v);
+  return `${d}°${((v - d) * 60).toFixed(3).padStart(6, '0')}′ ${h}`;
+}
+let coordMarker;
+function showCoords(ll) {
+  const [y, x] = proj4('EPSG:4326', 'EPSG:2180', [ll.lng, ll.lat]); // PUWG 1992: X = północ, Y = wschód
+  let mgrs = '';
+  try { mgrs = new proj4.Point(ll.lng, ll.lat).toMGRS(5).replace(/^(\d+\w)(\w\w)(\d{5})(\d{5})$/, '$1 $2 $3 $4'); } catch {}
+  const rows = [
+    ['WGS84', `${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}`],
+    ['WGS84 st. min. sek.', `${dms(ll.lat, 'N', 'S')} ${dms(ll.lng, 'E', 'W')}`],
+    ['WGS84 st. min. (LPR)', `${dm(ll.lat, 'N', 'S')} ${dm(ll.lng, 'E', 'W')}`],
+    ['PUWG 1992', `X ${x.toFixed(2)}  Y ${y.toFixed(2)}`.replace(/(\d)(?=(\d{3})+\.)/g, '$1 ')],
+    ['MGRS', mgrs || '—'],
+  ];
+  coordMarker?.remove();
+  coordMarker = new maplibregl.Marker({ color: '#141719' }).setLngLat(ll).addTo(map);
+  openRight(`<div class="card"><h3>Współrzędne</h3><div class="sub">&nbsp;</div>
+    <div class="kv">${rows.map(([k, v]) => `<span>${k}</span><code>${esc(v)}</code><button type="button" data-copy="${esc(v)}">Kopiuj</button>`).join('')}</div></div>`);
+  $$('[data-copy]').forEach((b) => (b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy); toast('Skopiowano'); }));
+}
+
+/* ---------- Rysowanie, pomiar, znaki ---------- */
+const SYMBOLS = {
+  sd: { name: 'Stanowisko dowodzenia', svg: '<svg viewBox="0 0 30 30"><rect x="3" y="3" width="24" height="24" fill="#fff" stroke="#141719" stroke-width="2"/><path d="M9 23V7l11 4-11 4" fill="#141719"/></svg>' },
+  pcw: { name: 'Punkt czerpania wody', svg: '<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#fff" stroke="#141719" stroke-width="2"/><path d="M8 14c2-2 3-2 5 0s3 2 5 0 3-2 4 0M8 19c2-2 3-2 5 0s3 2 5 0 3-2 4 0" fill="none" stroke="#141719" stroke-width="1.8"/></svg>' },
+  pod: { name: 'Podnośnik / drabina', svg: '<svg viewBox="0 0 30 30"><rect x="3" y="8" width="24" height="14" fill="#fff" stroke="#141719" stroke-width="2"/><path d="M7 19 23 11M9 21l-2-4M13 19l-2-4M17 17l-2-4M21 15l-2-4" stroke="#141719" stroke-width="1.6"/></svg>' },
+  pps: { name: 'Punkt przyjęcia sił', svg: '<svg viewBox="0 0 30 30"><path d="M15 2 28 15 15 28 2 15z" fill="#fff" stroke="#141719" stroke-width="2"/><path d="M10 15h10M15 10v10" stroke="#141719" stroke-width="2"/></svg>' },
+  st: { name: 'Strefa zagrożenia', svg: '<svg viewBox="0 0 30 30"><path d="M15 3 28 26H2z" fill="#fff" stroke="#b42318" stroke-width="2"/><path d="M15 11v7M15 21v2" stroke="#b42318" stroke-width="2.2"/></svg>' },
+};
+const ICON = {
+  point: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/></svg>',
+  line: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18 10 8l5 6 5-9"/></svg>',
+  polygon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 7 9-3 6 8-5 8-10-3z"/></svg>',
+};
+function renderDrawbar(kind) {
+  const bar = $('#drawbar');
+  if (kind === 'measure') {
+    bar.innerHTML = `<button data-m="measure-line">${ICON.line} Odległość</button><button data-m="measure-polygon">${ICON.polygon} Powierzchnia</button><span class="sep"></span><button data-m="off">Zakończ</button>`;
+  } else {
+    bar.innerHTML = `<button data-m="draw-point">${ICON.point} Punkt</button><button data-m="draw-line">${ICON.line} Linia</button><button data-m="draw-polygon">${ICON.polygon} Obszar</button><span class="sep"></span>` +
+      Object.entries(SYMBOLS).map(([k, s]) => `<button data-m="sym-${k}" title="${s.name}">${s.svg}</button>`).join('') + `<span class="sep"></span><button data-m="off">Zakończ</button>`;
+  }
+  bar.classList.add('open');
+  $$('button', bar).forEach((b) => (b.onclick = () => (b.dataset.m === 'off' ? stopTool() : setMode(b.dataset.m))));
+  setMode(kind === 'measure' ? 'measure-line' : 'draw-polygon');
+}
+let pts = [];
+function setMode(m) {
+  mode = m; pts = [];
+  map.getSource('draft').setData(fc([]));
+  $('#measure').style.display = 'none';
+  $$('#drawbar button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  map.getCanvas().style.cursor = m === 'coords' ? 'crosshair' : 'crosshair';
+  map.doubleClickZoom.disable();
+}
+function stopTool() {
+  mode = null; pts = [];
+  map.getSource('draft').setData(fc([]));
+  $('#drawbar').classList.remove('open');
+  $('#measure').style.display = 'none';
+  $$('.tool').forEach((t) => t.getAttribute('data-tool') !== 'ideas' && t.setAttribute('aria-pressed', 'false'));
+  map.getCanvas().style.cursor = '';
+  map.doubleClickZoom.enable();
+}
+const kind = () => (mode || '').replace(/^(draw|measure)-/, '');
+function draftGeom(extra) {
+  const p = extra ? [...pts, extra] : pts;
+  const k = kind();
+  if (k === 'polygon' && p.length > 2) return { type: 'Polygon', coordinates: [[...p, p[0]]] };
+  if (p.length > 1) return { type: 'LineString', coordinates: p };
+  return null;
+}
+function measureText(g) {
+  if (!g) return '';
+  if (g.type === 'Polygon') { const a = turf.area(g); return a > 1e4 ? `${(a / 1e4).toFixed(2)} ha` : `${Math.round(a)} m²`; }
+  const l = turf.length(g, { units: 'meters' }); return l > 1000 ? `${(l / 1000).toFixed(2)} km` : `${Math.round(l)} m`;
+}
+map.on('mousemove', (e) => {
+  if (!mode || !mode.match(/^(draw|measure)-(line|polygon)/) || !pts.length) return;
+  const g = draftGeom([e.lngLat.lng, e.lngLat.lat]);
+  map.getSource('draft').setData(fc([...(g ? [feat(g)] : []), ...pts.map((p) => feat({ type: 'Point', coordinates: p }))]));
+  const m = $('#measure');
+  m.textContent = measureText(g);
+  m.style.display = g ? 'block' : 'none';
+  m.style.left = e.originalEvent.clientX + 14 + 'px';
+  m.style.top = e.originalEvent.clientY + 14 + 'px';
+});
+map.on('click', (e) => {
+  if (!mode) return;
+  const c = [e.lngLat.lng, e.lngLat.lat];
+  if (mode === 'coords') return showCoords(e.lngLat);
+  if (mode.startsWith('sym-')) return addSymbol(mode.slice(4), c);
+  if (mode === 'draw-point') { sketch.features.push(feat({ type: 'Point', coordinates: c })); map.getSource('sketch').setData(sketch); return; }
+  pts.push(c);
+});
+map.on('dblclick', (e) => {
+  if (!mode || !mode.match(/^(draw|measure)-(line|polygon)/)) return;
+  e.preventDefault();
+  pts.pop();
+  const g = draftGeom();
+  const text = measureText(g);
+  pts = [];
+  map.getSource('draft').setData(fc([]));
+  $('#measure').style.display = 'none';
+  if (!g) return;
+  if (mode.startsWith('measure')) { map.getSource('draft').setData(fc([feat(g)])); toast(`${kind() === 'polygon' ? 'Powierzchnia' : 'Odległość'}: ${text}`, 5000); return; }
+  sketch.features.push(feat(g, { label: text }));
+  map.getSource('sketch').setData(sketch);
+  toast(`Dodano do warstwy Szkic · ${text}`);
+});
+function addSymbol(k, c) {
+  const el = document.createElement('div');
+  el.className = 'sym';
+  el.title = SYMBOLS[k].name;
+  el.innerHTML = SYMBOLS[k].svg;
+  new maplibregl.Marker({ element: el, draggable: true }).setLngLat(c).addTo(map);
+}
+
+/* ---------- Narzędzia z belki ---------- */
+$$('.tool[data-tool]').forEach((t) => (t.onclick = () => {
+  const tool = t.dataset.tool;
+  if (tool === 'ideas') return $('#ideas').classList.toggle('open');
+  const was = t.getAttribute('aria-pressed') === 'true';
+  stopTool();
+  hideFrame();
+  if (was) return;
+  if (['draw', 'measure', 'coords'].includes(tool)) t.setAttribute('aria-pressed', 'true');
+  if (tool === 'draw') renderDrawbar('draw');
+  if (tool === 'measure') renderDrawbar('measure');
+  if (tool === 'coords') { setMode('coords'); toast('Kliknij miejsce na mapie'); }
+  if (tool === 'import') $('#file').click();
+  if (tool === 'print') printDialog();
+  if (tool === 'link') { navigator.clipboard?.writeText(location.href); toast('Link do tego widoku skopiowany. Odbiorca zobaczy warstwy w swoim zakresie.', 3600); }
+  if (tool === 'offline') offlineDialog();
+}));
+
+/* ---------- Okna ---------- */
+function dialog(html) { $('#dlgBox').innerHTML = html; $('#dlg').classList.add('open'); }
+function closeDialog() { $('#dlg').classList.remove('open'); }
+$('#dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg' || e.target.dataset.close !== undefined) closeDialog(); });
+
+$('#addBase').onclick = () => {
+  dialog(`<h3>Dodaj podkład z linku</h3>
+    <div class="fld"><label>Nazwa</label><input id="bn" placeholder="np. Mapa topograficzna"></div>
+    <div class="fld"><label>Adres XYZ albo WMS</label><input id="bu" placeholder="https://…/{z}/{x}/{y}.png"></div>
+    <div class="fld"><label>Warstwa WMS (opcjonalnie)</label><input id="bl"></div>
+    <div class="hist">Po zapisaniu podkład jest dostępny dla wszystkich użytkowników Reports.</div>
+    <div class="actions"><button class="btn" id="bs">Dodaj</button><button class="btn ghost" data-close>Anuluj</button></div>`);
+  $('#bu').value = 'https://mapy.geoportal.gov.pl/wss/service/img/guest/TOPO/MapServer/WMSServer';
+  $('#bl').value = 'Raster';
+  $('#bn').value = 'Mapa topograficzna';
+  $('#bs').onclick = () => {
+    const name = $('#bn').value.trim(), url = $('#bu').value.trim(), layer = $('#bl').value.trim();
+    if (!name || !/^https:\/\//.test(url)) return toast('Podaj nazwę i adres https');
+    const tiles = url.includes('{z}') ? url : WMS(url.split('?')[0], layer || '0', 'image/png');
+    const id = 'c' + basemaps.length;
+    map.addSource('cb-' + id, { type: 'raster', tiles: [tiles], tileSize: url.includes('{z}') ? 256 : 512 });
+    map.addLayer({ id: 'cb-' + id, type: 'raster', source: 'cb-' + id, layout: { visibility: 'none' } }, 'custom-anchor');
+    basemaps.push({ id, name, meta: 'wspólny · KP Płońsk', custom: true });
+    closeDialog();
+    renderLeft();
+    setBase(id);
+    renderLeft();
+    toast(`Dodano podkład „${name}” dla wszystkich`);
+  };
+};
+
+$('#file').onchange = async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) importFile(file);
+};
+map.getContainer().addEventListener('dragover', (e) => e.preventDefault());
+map.getContainer().addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) importFile(f); });
+
+async function importFile(file) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  let gj = null;
+  try {
+    const text = await file.text();
+    if (ext === 'geojson' || ext === 'json') gj = JSON.parse(text);
+    else if (ext === 'kml' || ext === 'gpx') { const xml = new DOMParser().parseFromString(text, 'text/xml'); gj = ext === 'kml' ? toGeoJSON.kml(xml) : toGeoJSON.gpx(xml); }
+  } catch { gj = null; }
+  if (!gj) {
+    dialog(`<h3>${esc(file.name)}</h3><div class="hist">Ten format odczyta serwer (GDAL): SHP, GeoPackage, GML, KMZ, CSV, DXF i inne. W makiecie podgląd działa dla GeoJSON, KML i GPX.</div><div class="actions"><button class="btn ghost" data-close>Zamknij</button></div>`);
+    return;
+  }
+  const feats = (gj.type === 'FeatureCollection' ? gj.features : [gj]).filter((f) => f.geometry);
+  const inside = feats.filter((f) => turf.booleanIntersects(f, turf.bboxPolygon(POWIAT_BBOX))).length;
+  const types = [...new Set(feats.map((f) => f.geometry.type))].join(', ');
+  const bb = turf.bbox(fc(feats));
+  dialog(`<h3>Import: ${esc(file.name)}</h3>
+    <div class="kv"><span>Obiekty</span><code>${feats.length}</code><span></span><span>Geometrie</span><code>${esc(types)}</code><span></span><span>Układ</span><code>WGS84</code><span></span>
+    <span>powiat płoński</span><code>${inside}</code><span></span><span>poza zakresem</span><code>${feats.length - inside}</code><span></span></div>
+    <div class="fld" style="margin-top:12px"><label>Nazwa warstwy</label><input id="ln" value="${esc(file.name.replace(/\.\w+$/, ''))}"></div>
+    ${S('Kolumna z nazwą obiektu', 'nm', {}, Object.keys(feats[0]?.properties || {}))}
+    <div class="actions"><button class="btn" id="li">Zapisz jako warstwę</button><button class="btn ghost" data-close>Anuluj</button></div>`);
+  $('#li').onclick = () => {
+    const src = map.getSource('imports');
+    const prev = src._data?.features || [];
+    src.setData(fc([...prev, ...feats]));
+    ownLayers.push({ id: 'imp' + ownLayers.length, name: $('#ln').value || file.name, meta: `${feats.length} ob.`, checked: true });
+    LAYER_IDS['imp' + (ownLayers.length - 1)] = ['imports', 'imports-pt'];
+    renderLeft();
+    closeDialog();
+    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 80, maxZoom: 17 });
+    toast(`Warstwa zapisana · ${inside} ob. w powiecie płońskim`);
+  };
+}
+
+function printDialog() {
+  dialog(`<h3>Wydruk</h3>
+    <div class="pair">${S('Format', 'fmt', { fmt: 'A4' }, ['A4', 'A3'])}${S('Orientacja', 'ori', { ori: 'pozioma' }, ['pionowa', 'pozioma'])}</div>
+    <div class="fld"><label>Tytuł</label><input id="pt" value="Plan zabezpieczenia · Dni Płońska"></div>
+    <div class="actions"><button class="btn" id="pp">Pokaż kadr</button><button class="btn ghost" data-close>Anuluj</button></div>`);
+  $('#pp').onclick = () => {
+    const fmt = $('[name=fmt]').value, ori = $('[name=ori]').value;
+    closeDialog();
+    showFrame(fmt, ori, $('#pt').value);
+  };
+}
+function scaleNow() {
+  const lat = map.getCenter().lat;
+  const mpp = (40075016.686 * Math.cos((lat * Math.PI) / 180)) / (512 * 2 ** map.getZoom());
+  const s = mpp / 0.000264583;
+  const nice = [500, 1000, 2000, 2500, 5000, 10000, 25000, 50000, 100000, 250000].reduce((a, b) => (Math.abs(b - s) < Math.abs(a - s) ? b : a));
+  return nice.toLocaleString('pl-PL');
+}
+let frameSpec = null;
+function showFrame(fmt, ori, title) {
+  frameSpec = { fmt, ori, title };
+  const [w, h] = fmt === 'A3' ? [420, 297] : [297, 210];
+  const ratio = ori === 'pozioma' ? w / h : h / w;
+  const x0 = innerWidth < 768 ? 16 : 420, vw = innerWidth - x0 - 40, vh = innerHeight - 140;
+  const fw = Math.min(vw, vh * ratio), fh = fw / ratio;
+  const f = $('#frame');
+  $('#right').classList.remove('open');
+  Object.assign(f.style, { display: 'block', width: fw + 'px', height: fh + 'px', left: x0 + (vw - fw) / 2 + 'px', top: 56 + (vh - fh) / 2 + 'px' });
+  const upd = () => ($('#frameLabel').textContent = `${title} · ${fmt} ${ori} · skala 1:${scaleNow()} · Drukuj: Ctrl/⌘ P`);
+  upd();
+  map.on('zoom', upd);
+  frameSpec.upd = upd;
+}
+function hideFrame() { $('#frame').style.display = 'none'; if (frameSpec?.upd) map.off('zoom', frameSpec.upd); frameSpec = null; }
+
+function offlineDialog() {
+  dialog(`<h3>Pakiet offline</h3>
+    ${S('Obszar', 'area', { area: 'powiat płoński' }, ['powiat płoński', 'gmina Płońsk', 'widoczny fragment mapy'])}
+    <label class="row"><input type="checkbox" checked disabled> Podkład Reports <span class="meta">ok. 140 MB</span></label>
+    <label class="row"><input type="checkbox" checked> Budynki BDOT10k <span class="meta">ok. 35 MB</span></label>
+    <label class="row"><input type="checkbox" checked> Obiekty i warstwy KP Płońsk <span class="meta">2 MB</span></label>
+    <label class="row"><input type="checkbox"> Ortofotomapa 0,5 m <span class="meta">ok. 2,1 GB</span></label>
+    <div class="bar-track"><div id="pg"></div></div>
+    <div class="actions"><button class="btn" id="og">Pobierz na to urządzenie</button><button class="btn ghost" data-close>Zamknij</button></div>`);
+  $('#og').onclick = () => {
+    let p = 0;
+    $('#og').disabled = true;
+    const t = setInterval(() => {
+      p += 7; $('#pg').style.width = Math.min(p, 100) + '%';
+      if (p >= 100) { clearInterval(t); $('#og').textContent = 'Gotowe · 177 MB · ważne do 09.12'; }
+    }, 120);
+  };
+}
+
+/* ---------- Analizy ---------- */
+$('#beyond').onclick = () => {
+  const out = objects.filter((o) => !turf.booleanPointInPolygon(turf.centroid(o.geom), TRAVEL.union15));
+  const extra = [
+    { name: 'Gospodarstwo rolne z biogazownią', where: 'gm. Raciąż, Kraśniewo', min: 19 },
+    { name: 'Ośrodek wypoczynkowy', where: 'gm. Naruszewo, Zaborowo', min: 17 },
+  ];
+  $('[data-layer=gaps]').checked = true;
+  map.setLayoutProperty('gaps', 'visibility', 'visible');
+  map.fitBounds(POWIAT_BBOX, { padding: PAD() });
+  openRight(`<div class="card"><h3>Obiekty dalej niż 15 min</h3><div class="sub">Pierwsza jednostka · powiat płoński</div>
+    ${[...out.map((o) => ({ name: o.name, where: o.address || 'Płońsk', min: 16 })), ...extra].map((o) => `<div class="item">${esc(o.name)}<small>${esc(o.where)} · ok. ${o.min} min</small></div>`).join('')}
+  </div>`);
+};
+function showFresh(f) {
+  map.flyTo({ center: f.c, zoom: 17.5 });
+  map.once('idle', () => {
+    const p = map.project(f.c);
+    const near = map.queryRenderedFeatures([[p.x - 80, p.y - 80], [p.x + 80, p.y + 80]], { layers: ['bdot'] }).flatMap((x) => polys(x.geometry));
+    const geom = near.sort((a, b) => turf.distance(turf.centroid(a), f.c) - turf.distance(turf.centroid(b), f.c))[0];
+    if (geom) { map.getSource('hl').setData(fc([feat(geom)])); openObject({ geom, type: 'Budynek', owner: 'KP Płońsk', status: 'Roboczy', name: f.label, docs: [] }); }
+  });
+}
+
+/* ---------- „Pokaż na mapie” z modułu ---------- */
+function fromModule() {
+  const c = [20.4186, 52.6402];
+  const chip = $('#chip');
+  chip.innerHTML = `<span>Z modułu <b>Wypadki i kolizje</b> · 14.11.2026 · DK10, Siedlin</span><button class="btn ghost" style="height:28px" onclick="history.back()">Wróć</button>`;
+  chip.style.display = 'flex';
+  new maplibregl.Marker({ color: '#b42318' }).setLngLat(c).addTo(map);
+  map.flyTo({ center: c, zoom: 15.5 });
+}
+
+/* ---------- Lista pomysłów ---------- */
+const IDEAS = [
+  ['„Pokaż na mapie” z modułu', () => fromModule()],
+  ['Wyszukanie działki (ULDK)', () => { $('#q').value = '142001_1.0001.1000'; $('#q').focus(); toast('Naciśnij Enter'); }],
+  ['Współrzędne: WGS84, LPR, PUWG 1992, MGRS', () => showCoords(map.getCenter())],
+  ['Czasy dojazdu i obiekty dalej niż 15 min', () => { $('[data-layer=travel]').click(); $('#beyond').click(); }],
+  ['Wymaga reakcji: obiekty bez aktualizacji 12 mies.', () => { const o = objects.find(isStale); if (o) { flyTo(o); openObject(o); } }],
+  ['Nowe budynki w BDOT10k w powiecie', () => showFresh(FRESH[0])],
+  ['Ostrzeżenia IMGW jako warstwa', () => $('[data-layer=imgw]').click()],
+  ['Wydruk do PDF w skali', () => printDialog()],
+  ['Link do widoku mapy', () => $('[data-tool=link]').click()],
+  ['Szkic sytuacyjny ze znakami taktycznymi', () => $('[data-tool=draw]').click()],
+  ['Pakiet offline powiatu', () => offlineDialog()],
+  ['Karta obiektu z kodem QR', () => { const o = objects[1] || objects[0]; if (o) { flyTo(o); openObject(o); } }],
+  ['Podkład z linku dla wszystkich', () => $('#addBase').click()],
+  ['Import pliku (GeoJSON, KML, GPX)', () => $('#file').click()],
+  ['Obiekty sąsiedniego powiatu', () => { const n = NEIGHBORS[0]; map.fitBounds(turf.bbox(n.geom), { padding: 200, maxZoom: 16 }); map.once('idle', () => openObject({ ...n, teryt: 'TERYT 1402 · powiat ciechanowski' })); }],
+  ['Klik w budynek: obrys i parametry', () => { map.flyTo({ center: CENTER, zoom: 17.2 }); toast('Kliknij dowolny budynek'); }],
+];
+$('#ideas').innerHTML = IDEAS.map(([t], i) => `<button data-idea="${i}">${esc(t)}</button>`).join('') + '<a href="../index.html" style="display:block;padding:9px 14px;border-top:1px solid hsl(var(--border));color:inherit">← Koncepcje Reports</a>';
+$('#ideas').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-idea]');
+  if (!b) return;
+  $('#ideas').classList.remove('open');
+  IDEAS[+b.dataset.idea][1]();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { stopTool(); hideFrame(); closeDialog(); $('#ideas').classList.remove('open'); } });
+</script>
+</body>
+</html>
