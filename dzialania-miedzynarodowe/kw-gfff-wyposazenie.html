@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KW · GFFF · Sprzęt · Koncepcje Reports</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@300;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.app{position:relative;min-height:100vh;color:#1c2427;font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif;background:linear-gradient(160deg,hsl(200 11% 92%),hsl(202 10% 81%));overflow:hidden}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(48% 55% at 92% 8%,hsl(202 12% 62%/.9),transparent 72%),radial-gradient(65% 55% at 74% 100%,hsl(202 12% 62%/.9),transparent 72%),radial-gradient(40% 45% at 4% 62%,hsl(202 12% 68%/.75),transparent 72%)}
+.mist{position:absolute;inset:0;pointer-events:none;background:radial-gradient(78% 66% at 14% 12%,#fff,transparent 72%),radial-gradient(58% 58% at 28% 92%,#fff,transparent 70%),radial-gradient(62% 52% at 62% 48%,rgb(255 255 255/.8),transparent 70%),radial-gradient(46% 42% at 96% 70%,rgb(255 255 255/.8),transparent 70%)}
+.ms{font-family:'Material Symbols Outlined';font-weight:200;font-size:36px;line-height:1;font-variation-settings:'wght' 200,'opsz' 40}
+.glass-dlg{background:hsl(0 0% 100%/.2);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 1px 0 hsl(0 0% 100%/.6),0 32px 80px -28px hsl(200 35% 12%/.48);border:1px solid hsl(0 0% 100%/.6)}
+.blurscrim{position:absolute;inset:0;z-index:5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pill{position:absolute;z-index:2;left:16px;top:450px;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:9999px;background:rgb(255 255 255/.32);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgb(255 255 255/.75);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 18px 40px -22px hsl(200 35% 12%/.45)}
+.pi{width:44px;height:44px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:hsl(200 12% 24%);font:700 15px 'Instrument Sans',sans-serif}
+.pi:hover{background:hsl(200 12% 94%)}
+.pi-on{background:#1c2427;color:#fff}
+.main{position:relative;z-index:1;padding-left:94px}
+.wrap{max-width:1360px;margin:0 auto;padding:64px clamp(16px,4vw,56px) 96px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px}
+.optabs{display:flex;gap:32px}
+.optab{font-size:15px;font-weight:500;text-transform:uppercase;padding-bottom:8px;border-bottom:2px solid transparent}
+.optab:hover{border-bottom-color:rgb(28 36 39/.3)}
+.on,.on:hover{border-bottom-color:#1c2427}
+.pillb{display:inline-flex;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;padding:9px 14px;border:1px solid #d3dadd;background:#fff;font:500 13px 'Instrument Sans',sans-serif;color:#1c2427;white-space:nowrap}
+.pillb:hover{border-color:#1c2427}
+.pillp{display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;padding:9px 16px;border:1px solid #1c2427;background:#1c2427;color:#ebeef0;font:500 13px 'Instrument Sans',sans-serif;white-space:nowrap}
+.ghost{font-size:13px}
+.ghost:hover{text-decoration:underline}
+.inp{height:36px;border:1px solid #d3dadd;background:#fff;padding:0 10px;font:14px 'Instrument Sans',sans-serif;display:flex;align-items:center;box-sizing:border-box;color:#6b777c}
+.gt{display:grid;font-size:14px}.gh{color:#6b777c;font-size:13px;padding:0 24px 14px 0}.gc{border-top:1px solid rgb(28 36 39/.12);padding:20px 24px 20px 0}
+.sub{font-size:12.5px;color:#6b777c;margin-top:2px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b3261e;margin-left:7px;vertical-align:2px}
+.sel{background:rgb(255 255 255/.7)}.gc.sel{box-shadow:-12px 0 0 rgb(255 255 255/.7)}
+.h2{margin:0;font-size:16px;font-weight:500}
+.lbl{font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#6b777c}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 80px;gap:24px;padding:22px 0;border-top:1px solid rgb(28 36 39/.12);font-size:14px;align-items:center}
+.band{position:relative;overflow:hidden;background:#1c2427;color:#ebeef0;padding:40px 44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.band>*:not(.motif):not(.motif-trace){position:relative}.motif{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 70%);mask-image:linear-gradient(90deg,transparent 15%,#000 70%)}
+.motif.meridian{background:repeating-radial-gradient(ellipse 120% 100% at 75% 230%,transparent 0 39px,rgb(235 238 240/.14) 39px 40px),repeating-conic-gradient(from -60deg at 75% 230%,rgb(235 238 240/.14) 0 .12deg,transparent .12deg 5deg)}
+.motif.usar{background:repeating-linear-gradient(60deg,transparent 0 47px,rgb(235 238 240/.12) 47px 48px),repeating-linear-gradient(-60deg,transparent 0 47px,rgb(235 238 240/.12) 47px 48px),repeating-linear-gradient(0deg,transparent 0 41px,rgb(235 238 240/.08) 41px 42px)}
+.motif-trace{position:absolute;right:0;bottom:0;width:58%;height:100%;fill:none;stroke:rgb(235 238 240/.38);stroke-width:1.5}
+.band p{margin:0}.kl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b4bec3}.kv{font-size:48px;font-weight:600;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}.ks{font-size:13px;color:#b4bec3;margin-top:10px}
+.lst{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;padding:22px 0;border-top:1px solid rgb(28 36 39/.12);font-size:14px;align-items:baseline}
+.guide{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:4px 0 32px;border-bottom:1px solid rgb(28 36 39/.12)}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#535f65}
+.scrim{position:absolute;inset:0;z-index:3;background:rgba(10,14,16,.18)}
+.drawer{position:absolute;z-index:4;top:0;right:0;bottom:0;width:560px;box-sizing:border-box;background:#ebeef0;border-left:1px solid #d3dadd;box-shadow:-24px 0 48px rgba(0,0,0,.12);padding:48px 40px 56px;display:flex;flex-direction:column;gap:36px;font-size:14px;line-height:20px}
+.cz-h3{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cz-nav{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d3dadd;flex:none}
+.cz-nav:hover,.cz-outline:hover{border-color:#1c2427}
+.cz-outline{display:inline-flex;align-items:center;gap:8px;border:1px solid #d3dadd;padding:9px 14px;min-height:40px;box-sizing:border-box;font-size:13px;font-weight:500;background:#fff}
+.cz-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d3dadd;border-bottom:1px solid #d3dadd;margin:0}.cz-dl>div{padding:18px 20px 18px 0}.cz-dl>div+div{padding-left:20px;border-left:1px solid #d3dadd}
+.cz-dl dt{font-size:12px;color:#535f65}.cz-dl dd{margin:4px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.cz-tab{display:inline-block;border-bottom:2px solid transparent;margin:0 28px -1px 0;padding:10px 0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#535f65}.cz-tab.on{color:#1c2427;border-bottom-color:#1c2427}
+.srow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-top:1px solid #d3dadd;font-size:14px}
+.dr{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px 18px;font-size:14px;align-items:baseline}.dr>span:nth-child(odd){color:#535f65}
+</style>
+
+<style>
+html,body{margin:0;background:#ebeef0}
+body.dark{background:#121518}
+.cbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:8px clamp(16px, 4vw, 40px);
+  background:#1c2427;color:#ebeef0;font:500 13px/1.3 'Instrument Sans',ui-sans-serif,system-ui,sans-serif}
+.cbar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+.cbar a:hover{text-decoration:underline}
+.cbar .ttl{font-weight:700}
+.cbar .tag{padding:3px 8px;border:1px solid #535f65;color:#a9b3b8;font-size:12px}
+.cbar .sp{flex:1}
+.cbar nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+.cbar nav a[aria-current="page"]{font-weight:700;text-decoration:underline}
+.cbar label{display:inline-flex;align-items:center;gap:8px;color:#a9b3b8}
+.cbar select{min-height:32px;padding:0 8px;border:1px solid #535f65;border-radius:0;background:#1c2427;color:#ebeef0;font:inherit}
+.cbar a:focus-visible,.cbar select:focus-visible{outline:2px solid #ebeef0;outline-offset:2px}
+@media (max-width: 760px){.cbar{position:static}}
+body.framed #board{display:flex;justify-content:center;padding:32px 16px 64px;overflow-x:auto}
+body.framed #board > *{flex:none;box-shadow:0 1px 2px rgba(28,36,39,.12),0 8px 32px rgba(28,36,39,.10)}
+</style>
+</head>
+<body>
+<div class="cbar">
+<a href="../index.html">← Koncepcje Reports</a>
+<span class="ttl">Działania międzynarodowe</span>
+<span class="tag">Koncepcja · dane przykładowe</span>
+<nav aria-label="Plansze"></nav>
+<span class="sp"></span>
+
+</div>
+<div id="board"></div>
+<template id="board-template">
+<div class="role-strip" style="position:relative;z-index:8;display:flex;gap:24px;align-items:center;padding:0 24px;background:#1c2427;font-family:Instrument Sans,ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase"><span style="color:#8b979c">Widok</span><a href="gfff-wyposazenie.html" style="padding:10px 0;color:#b4bec3">KG PSP</a><a href="kw-gfff-wyposazenie.html" style="padding:10px 0;border-bottom:2px solid #ebeef0;color:#fff">KW PSP Poznań</a><a href="kp-gfff-wyposazenie.html" style="padding:10px 0;color:#b4bec3">KP PSP Chodzież</a><a href="os-profil.html" style="padding:10px 0;color:#b4bec3">Członek modułu</a></div><div class="app"><div class="shade" aria-hidden="true"></div><div class="mist" aria-hidden="true"></div><nav class="pill" aria-label="Nawigacja główna">
+<a class="pi" href="kw-launcher.html" aria-label="Reports. Otwórz wybór zasobów." style="font-size:20px;font-weight:800">R</a>
+<a class="pi" href="kw-powiadomienia.html" style="position:relative" aria-label="Powiadomienia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></a>
+<a class="pi" href="kw-pulpit.html" aria-label="Szukaj (⌘K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></a>
+<a class="pi" href="kw-uzytkownicy.html" aria-label="Użytkownicy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></a>
+<a class="pi" href="kw-profil.html" aria-label="Konto"><span style="width:32px;height:32px;border-radius:8px;background:#d3dadd;color:#1c2427;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">TW</span></a>
+</nav><div class="main"><style>
+.sp-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.sk-segs{display:inline-flex;border:1px solid #d3dadd;background:#fff}
+.sk-seg{padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;color:#535f65;white-space:nowrap}
+.sk-seg+.sk-seg{border-left:1px solid #d3dadd}
+.sk-seg.on{background:#1c2427;color:#ebeef0}
+.sk-q{height:38px;border:1px solid #d3dadd;background:#fff;padding:0 12px;font:14px 'Instrument Sans',sans-serif;color:#1c2427;box-sizing:border-box;width:300px;border-radius:0}
+.sk-q:focus{outline:2px solid #1c2427;outline-offset:-2px}
+.sk-more{min-height:40px;border:1px solid #d3dadd;background:#fff;font:500 13px 'Instrument Sans',sans-serif;cursor:pointer;padding:0 18px}
+.sk-more:hover{border-color:#1c2427}
+.sk-count{font-size:12.5px;color:#535f65}
+.sp-t{display:grid;grid-template-columns:64px 96px minmax(0,2.2fr) minmax(0,1.4fr) minmax(0,1.2fr) 90px 90px 80px minmax(0,1.3fr);font-size:14px}
+.sp-t>span,.sp-row>span{padding:14px 14px 14px 0;border-top:1px solid rgb(28 36 39/.12);display:flex;align-items:center;gap:8px;min-width:0}
+.sp-t .h{color:#6b777c;font-size:13px;border-top:0;padding-bottom:12px}
+.sp-row{display:contents;cursor:pointer}
+.sp-row>span{cursor:pointer}
+.sp-row:hover>span{background:rgb(255 255 255/.55)}
+.sp-row.bad>span{background:#fbeeed}
+.sp-row.sel>span{background:#fff}
+.sp-n{font-variant-numeric:tabular-nums;justify-content:flex-end}
+.sp-name{display:flex;flex-direction:column;gap:2px;align-items:flex-start!important}
+.sp-name b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.sp-name small{font-size:12px;color:#535f65}
+.cs{background:#1c2427;color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;padding:2px 7px;line-height:17px}
+.sp-tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid #b4bec3;padding:1px 6px;color:#1c2427;white-space:nowrap}
+.sp-exp{font-size:12.5px;color:#b3261e;font-weight:600;white-space:nowrap}
+.sp-dr{overflow-y:auto;gap:28px!important}
+.sp-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.sp-kv>div{display:flex;flex-direction:column;gap:3px}
+.sp-kv b{font-size:15px;font-weight:500}
+.sp-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-top:1px solid rgb(28 36 39/.12)}
+.sp-it small{display:block;font-size:12px;color:#535f65}
+.sp-it .q{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-it .t{font-size:12px;color:#535f65;text-align:right}
+.sp-it .t.red{color:#b3261e;font-weight:600}
+.sp-f{padding:10px 0;border-top:1px solid rgb(28 36 39/.12);color:#b3261e}
+.sp-h3{margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+</style>
+<div class="wrap" style="gap:28px">
+<header style="display:flex;flex-direction:column;gap:32px"><div><h1 style="margin:0;font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.01em">Działania międzynarodowe</h1><p style="margin:8px 0 0;font-size:14px;color:#535f65">KW PSP Poznań · województwo wielkopolskie</p></div><nav class="optabs"><a class="optab" href="kw-pulpit.html">Pulpit</a><a class="optab on" href="kw-gfff-dyzury.html">GFFF</a><a class="optab" href="kw-dyzury.html">GFFFV</a><a class="optab" href="kw-usar-dyzury.html">USAR</a><a class="optab" href="kw-dsim-dyzury.html">DSIM</a><a class="optab" href="kw-hcp-dyzury.html">HCP</a></nav></header>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid #d3dadd;margin-top:-24px"><nav style="display:flex;flex-wrap:wrap"><a class="cz-tab" href="kw-gfff-dyzury.html">Dyżury</a><a class="cz-tab" href="kw-gfff-wyjazdy.html">Wyjazdy</a><a class="cz-tab on" href="kw-gfff-wyposazenie.html">Sprzęt</a><a class="cz-tab" href="kw-gfff-lacznosc.html">Łączność</a></nav><div style="display:flex;gap:8px;padding-bottom:8px"><span class="pillb">Dodaj skrzynię</span></div></div>
+
+<div class="sp-bar"><div class="sk-segs"><template data-sc="for" list="{{teams}}" as="t" hint-placeholder-count="4"><span class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</span></template></div>
+<div class="sk-segs"><template data-sc="for" list="{{units}}" as="t" hint-placeholder-count="4"><span class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</span></template></div></div>
+<div class="sp-bar"><input class="sk-q" value="{{q}}" onChange="{{setQ}}" placeholder="Szukaj skrzyni lub zawartości" aria-label="Szukaj"><span class="sk-count">{{counter}}</span></div>
+<div class="sp-t"><span class="h">Zespół</span><span class="h">Indeks</span><span class="h">Skrzynia</span><span class="h">Grupa sprzętowa</span><span class="h">Jednostka</span><span class="h sp-n">Masa, kg</span><span class="h sp-n">m³</span><span class="h sp-n">Pozycje</span><span class="h">Stan</span>
+<template data-sc="for" list="{{rows}}" as="r" hint-placeholder-count="8"><div class="{{r.cls}}" onClick="{{r.pick}}"><span><template data-sc="if" value="{{r.hasSym}}"><span class="cs">{{r.sym}}</span></template></span><span>{{r.idx}}</span><span class="sp-name"><b>{{r.name}}</b><small>{{r.model}}</small></span><span>{{r.grp}}</span><span>{{r.unit}}</span><span class="sp-n">{{r.mass}}</span><span class="sp-n">{{r.vol}}</span><span class="sp-n">{{r.n}}</span><span><template data-sc="if" value="{{r.hasUn}}"><span class="sp-tag">{{r.un}}</span></template><template data-sc="if" value="{{r.hasExp}}"><span class="sp-exp">{{r.expLabel}}</span></template></span></div></template></div>
+<template data-sc="if" value="{{noRows}}"><span style="font-size:14px;color:#535f65">Brak wyników</span></template>
+<template data-sc="if" value="{{more}}"><button class="sk-more" onClick="{{showMore}}" style="align-self:flex-start">{{moreLabel}}</button></template>
+<template data-sc="if" value="{{drOn}}"><div class="scrim" onClick="{{close}}"></div><aside class="drawer sp-dr"><div style="display:flex;justify-content:space-between;gap:16px"><div><p class="eyebrow">{{dr.eyebrow}}</p><h2 style="margin:6px 0 0;font-size:24px;font-weight:600">{{dr.name}}</h2><p style="margin:8px 0 0;font-size:14px;color:#535f65">{{dr.sub}}</p></div><span class="cz-nav" onClick="{{close}}" aria-label="Zamknij" style="cursor:pointer"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" style="fill:none;stroke:#1c2427;stroke-width:1.5px"></path></svg></span></div>
+<div class="sp-kv"><div><span class="lbl">Masa z opakowaniem</span><b>{{dr.mass}}</b></div><div><span class="lbl">Objętość</span><b>{{dr.vol}}</b></div><div><span class="lbl">Wymiary</span><b>{{dr.dims}}</b></div><div><span class="lbl">Opakowanie</span><b>{{dr.model}}</b></div><template data-sc="if" value="{{dr.hasUn}}"><div><span class="lbl">ADR</span><b>{{dr.un}}</b></div><div><span class="lbl">Nazwa przewozowa · klasa</span><b>{{dr.unName}}</b></div></template></div>
+<template data-sc="if" value="{{dr.hasFinds}}"><section><h3 class="sp-h3">Do weryfikacji</h3><div style="margin-top:10px"><template data-sc="for" list="{{dr.finds}}" as="f" hint-placeholder-count="2"><div class="sp-f">{{f.label}}</div></template></div></section></template>
+<template data-sc="if" value="{{dr.hasChk}}"><section><h3 class="sp-h3">Lista kontrolna</h3><div style="margin-top:10px"><template data-sc="for" list="{{dr.chk}}" as="x" hint-placeholder-count="3"><div class="sp-it"><span>{{x.name}}<small>{{x.model}}</small></span><span class="q">{{x.qty}}</span></div></template></div></section></template>
+<section><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="sp-h3">Zawartość</h3><span class="sk-count">{{dr.counter}}</span></div><div style="margin-top:10px"><template data-sc="for" list="{{dr.items}}" as="x" hint-placeholder-count="5"><div class="sp-it"><span>{{x.name}}<small>{{x.model}}</small></span><span><span class="q" style="display:block">{{x.qty}}</span><span class="{{x.tCls}}" style="display:block">{{x.term}}</span></span></div></template>
+<template data-sc="if" value="{{dr.noItems}}"><span style="font-size:13px;color:#535f65">Brak zawartości w wykazie</span></template>
+<template data-sc="if" value="{{dr.more}}"><button class="sk-more" onClick="{{dr.showMore}}" style="width:100%;margin-top:12px">{{dr.moreLabel}}</button></template></div></section></aside></template>
+</div></div></div>
+</template>
+<script src="../assets/dc-runtime.js?v=3d8331fb1f"></script>
+<script>
+
+const SP = {"boxes": [{"id": "GFFF-001", "idx": "C-1-01", "name": "Skrzynia łączności", "model": "Skrzynia transportowa", "sym": "C", "team": "Zespół dowodzenia", "grp": "Łączność", "unit": "KW PSP Poznań", "qty": "1", "mass": 18.0, "vol": 0.12, "dims": "80 × 50 × 40 cm", "un": "UN 3480", "unName": "Baterie litowo-jonowe", "cls": "9", "n": 4, "exp": 1}, {"id": "GFFF-002", "idx": "C-2-02", "name": "Skrzynia sztabowa", "model": "Skrzynia aluminiowa", "sym": "C", "team": "Zespół dowodzenia", "grp": "Sprzęt informatyczny", "unit": "KM PSP Piła", "qty": "1", "mass": 55.5, "vol": 0.157, "dims": "87 × 53 × 45 cm", "un": "", "unName": "", "cls": "", "n": 4, "exp": 0}, {"id": "GFFF-003", "idx": "C-3-03", "name": "Namiot dowodzenia", "model": "Skrzynia aluminiowa", "sym": "C", "team": "Zespół dowodzenia", "grp": "Namioty", "unit": "KP PSP Chodzież", "qty": "1", "mass": 93.0, "vol": 0.194, "dims": "94 × 56 × 50 cm", "un": "", "unName": "", "cls": "", "n": 3, "exp": 0}, {"id": "GFFF-004", "idx": "C-4-04", "name": "Agregat prądotwórczy 5 kW", "model": "Skrzynia transportowa", "sym": "C", "team": "Zespół dowodzenia", "grp": "Agregaty i wyposażenie elektryczne", "unit": "KM PSP Poznań", "qty": "1", "mass": 129.0, "vol": 0.231, "dims": "101 × 59 × 55 cm", "un": "UN 1203", "unName": "Benzyna", "cls": "3", "n": 2, "exp": 0}, {"id": "GFFF-005", "idx": "R-1-05", "name": "Motopompa pływająca", "model": "Skrzynia aluminiowa", "sym": "R", "team": "Pluton A", "grp": "Sprzęt gaśniczy", "unit": "KM PSP Konin", "qty": "1", "mass": 46.5, "vol": 0.268, "dims": "108 × 62 × 60 cm", "un": "UN 1203", "unName": "Benzyna", "cls": "3", "n": 2, "exp": 0}, {"id": "GFFF-006", "idx": "R-2-06", "name": "Węże W-52, zestaw", "model": "Skrzynia aluminiowa", "sym": "R", "team": "Pluton A", "grp": "Sprzęt gaśniczy", "unit": "KW PSP Poznań", "qty": "1", "mass": 84.0, "vol": 0.305, "dims": "115 × 65 × 65 cm", "un": "", "unName": "", "cls": "", "n": 3, "exp": 0}, {"id": "GFFF-007", "idx": "R-3-07", "name": "Pilarki spalinowe", "model": "Skrzynia transportowa", "sym": "R", "team": "Pluton A", "grp": "Sprzęt do cięcia", "unit": "KM PSP Piła", "qty": "1", "mass": 120.0, "vol": 0.342, "dims": "122 × 68 × 40 cm", "un": "UN 1203", "unName": "Benzyna", "cls": "3", "n": 3, "exp": 1}, {"id": "GFFF-008", "idx": "R-4-08", "name": "Tłumice i narzędzia ręczne", "model": "Skrzynia aluminiowa", "sym": "R", "team": "Pluton A", "grp": "Sprzęt gaśniczy", "unit": "KP PSP Chodzież", "qty": "1", "mass": 37.5, "vol": 0.379, "dims": "129 × 71 × 45 cm", "un": "", "unName": "", "cls": "", "n": 3, "exp": 0}, {"id": "GFFF-009", "idx": "R-1-09", "name": "Plecaki gaśnicze", "model": "Skrzynia aluminiowa", "sym": "R", "team": "Pluton A", "grp": "Sprzęt gaśniczy", "unit": "KM PSP Poznań", "qty": "1", "mass": 75.0, "vol": 0.416, "dims": "136 × 74 × 50 cm", "un": "", "unName": "", "cls": "", "n": 1, "exp": 0}, {"id": "GFFF-010", "idx": "R-2-10", "name": "Zestaw PSP R1", "model": "Skrzynia transportowa", "sym": "R", "team": "Pluton A", "grp": "Sprzęt medyczny", "unit": "KM PSP Konin", "qty": "1", "mass": 111.0, "vol": 0.453, "dims": "83 × 77 × 55 cm", "un": "", "unName": "", "cls": "", "n": 3, "exp": 1}, {"id": "GFFF-011", "idx": "R-3-11", "name": "Motopompa pływająca", "model": "Skrzynia aluminiowa", "sym": "R", "team": "Pluton B", "grp": "Sprzęt gaśniczy", "unit": "KW PSP Poznań", "qty": "1", "mass": 28.5, "vol": 0.49, "dims": "90 × 50 × 60 cm", "un": "UN 1203", "unName": "Benzyna", "cls": "3", "n": 2, "exp": 0}, {"id": "GFFF-012", "idx": "R-4-12", "name": "Węże W-52, zestaw", "model": "Skrzynia aluminiowa", "sym": "R", "team": "Pluton B", "grp": "Sprzęt gaśniczy", "unit": "KM PSP Piła", "qty": "1", "mass": 66.0, "vol": 0.527, "dims": "97 × 53 × 65 cm", "un": "", "unName": "", "cls": "", "n": 3, "exp": 0}, {"id": "GFFF-013", "idx": "R-1-13", "name": "Pilarki spalinowe", "model": "Skrzynia transportowa", "sym": "R", "team": "Pluton B", "grp": "Sprzęt do cięcia", "unit": "KP PSP Chodzież", "qty": "1", "mass": 102.0, "vol": 0.564, "dims": "104 × 56 × 40 cm", "un": "UN 1203", "unName": "Benzyna", "cls": "3", "n": 2, "exp": 0}, {"id": "GFFF-014", "idx": "R-2-14", "name": "Tłumice i narzędzia ręczne", "model": "Skrzynia aluminiowa", "sym": "R", "team": "Pluton B", "grp": "Sprzęt gaśniczy", "unit": "KM PSP Poznań", "qty": "1", "mass": 19.5, "vol": 0.601, "dims": "111 × 59 × 45 cm", "un": "", "unName": "", "cls": "", "n": 2, "exp": 0}, {"id": "GFFF-015", "idx": "R-3-15", "name": "Zestaw PSP R1", "model": "Skrzynia aluminiowa", "sym": "R", "team": "Pluton B", "grp": "Sprzęt medyczny", "unit": "KM PSP Konin", "qty": "1", "mass": 57.0, "vol": 0.638, "dims": "118 × 62 × 50 cm", "un": "", "unName": "", "cls": "", "n": 3, "exp": 0}, {"id": "GFFF-016", "idx": "L-4-16", "name": "Namioty 10-osobowe", "model": "Skrzynia transportowa", "sym": "L", "team": "Logistyka", "grp": "Sprzęt obozowy", "unit": "KW PSP Poznań", "qty": "1", "mass": 93.0, "vol": 0.675, "dims": "125 × 65 × 55 cm", "un": "", "unName": "", "cls": "", "n": 2, "exp": 0}, {"id": "GFFF-017", "idx": "L-1-17", "name": "Łóżka polowe i śpiwory", "model": "Skrzynia aluminiowa", "sym": "L", "team": "Logistyka", "grp": "Sprzęt obozowy", "unit": "KM PSP Piła", "qty": "1", "mass": 130.5, "vol": 0.712, "dims": "132 × 68 × 60 cm", "un": "", "unName": "", "cls": "", "n": 2, "exp": 0}, {"id": "GFFF-018", "idx": "L-2-18", "name": "Zestaw sanitarny", "model": "Skrzynia aluminiowa", "sym": "L", "team": "Logistyka", "grp": "Sprzęt sanitarny", "unit": "KP PSP Chodzież", "qty": "1", "mass": 48.0, "vol": 0.149, "dims": "139 × 71 × 65 cm", "un": "", "unName": "", "cls": "", "n": 2, "exp": 1}, {"id": "GFFF-019", "idx": "L-3-19", "name": "Racje żywnościowe 72 h", "model": "Skrzynia transportowa", "sym": "L", "team": "Logistyka", "grp": "Żywność i woda", "unit": "KM PSP Poznań", "qty": "1", "mass": 84.0, "vol": 0.186, "dims": "86 × 74 × 40 cm", "un": "", "unName": "", "cls": "", "n": 2, "exp": 0}, {"id": "GFFF-020", "idx": "L-4-20", "name": "Kanistry paliwa", "model": "Skrzynia aluminiowa", "sym": "L", "team": "Logistyka", "grp": "Paliwa", "unit": "KM PSP Konin", "qty": "1", "mass": 121.5, "vol": 0.223, "dims": "93 × 77 × 45 cm", "un": "UN 1203", "unName": "Benzyna", "cls": "3", "n": 1, "exp": 0}], "items": {"GFFF-001": [["Radiotelefon przenośny", "DMR VHF", "8", "szt.", "", 0], ["Ładowarka wielostanowiskowa", "", "2", "szt.", "", 0], ["Akumulator radiotelefonu", "", "16", "szt.", "2026-09-30", 1], ["Antena magnetyczna", "", "2", "szt.", "", 0]], "GFFF-002": [["Laptop sztabowy", "", "2", "szt.", "", 0], ["Drukarka przenośna", "", "1", "szt.", "", 0], ["Mapy topograficzne", "komplet", "1", "kpl.", "", 0], ["Odbiornik GPS", "", "2", "szt.", "", 0]], "GFFF-003": [["Namiot pneumatyczny", "6 × 4 m", "1", "szt.", "", 0], ["Stół składany", "", "2", "szt.", "", 0], ["Oświetlenie LED", "", "2", "szt.", "", 0]], "GFFF-004": [["Agregat prądotwórczy", "5 kW", "1", "szt.", "", 0], ["Przedłużacz bębnowy", "25 m", "2", "szt.", "", 0]], "GFFF-005": [["Motopompa pływająca", "", "1", "szt.", "", 0], ["Wąż ssawny", "", "2", "szt.", "", 0]], "GFFF-006": [["Wąż tłoczny W-52", "20 m", "10", "szt.", "", 0], ["Rozdzielacz", "", "2", "szt.", "", 0], ["Prądownica", "", "4", "szt.", "", 0]], "GFFF-007": [["Pilarka spalinowa", "", "2", "szt.", "", 0], ["Łańcuch zapasowy", "", "4", "szt.", "", 0], ["Olej do łańcucha", "1 l", "4", "szt.", "2026-08-31", 1]], "GFFF-008": [["Tłumica", "", "10", "szt.", "", 0], ["Łopata", "", "6", "szt.", "", 0], ["Motyka ogniowa", "", "6", "szt.", "", 0]], "GFFF-009": [["Plecak gaśniczy", "20 l", "8", "szt.", "", 0]], "GFFF-010": [["Torba PSP R1", "", "1", "szt.", "", 0], ["Opatrunki hemostatyczne", "", "6", "szt.", "2026-11-15", 1], ["Koc termiczny", "", "10", "szt.", "", 0]], "GFFF-011": [["Motopompa pływająca", "", "1", "szt.", "", 0], ["Wąż ssawny", "", "2", "szt.", "", 0]], "GFFF-012": [["Wąż tłoczny W-52", "20 m", "10", "szt.", "", 0], ["Rozdzielacz", "", "2", "szt.", "", 0], ["Prądownica", "", "4", "szt.", "", 0]], "GFFF-013": [["Pilarka spalinowa", "", "2", "szt.", "", 0], ["Łańcuch zapasowy", "", "4", "szt.", "", 0]], "GFFF-014": [["Tłumica", "", "10", "szt.", "", 0], ["Łopata", "", "6", "szt.", "", 0]], "GFFF-015": [["Torba PSP R1", "", "1", "szt.", "", 0], ["Opatrunki hemostatyczne", "", "6", "szt.", "2027-04-30", 0], ["Koc termiczny", "", "10", "szt.", "", 0]], "GFFF-016": [["Namiot 10-osobowy", "", "4", "szt.", "", 0], ["Śledzie i linki", "", "4", "kpl.", "", 0]], "GFFF-017": [["Łóżko polowe", "", "20", "szt.", "", 0], ["Śpiwór", "", "20", "szt.", "", 0]], "GFFF-018": [["Umywalka polowa", "", "2", "szt.", "", 0], ["Środek dezynfekujący", "5 l", "4", "szt.", "2026-10-31", 1]], "GFFF-019": [["Racja żywnościowa", "24 h", "60", "szt.", "2027-06-30", 0], ["Woda butelkowana", "1,5 l", "120", "szt.", "2027-03-31", 0]], "GFFF-020": [["Kanister", "20 l", "6", "szt.", "", 0]]}, "chk": {}, "finds": {"GFFF-004": ["Rozbieżność masy"], "GFFF-013": ["Rozbieżność masy"]}};
+
+const LIMIT = 20;
+const fmt = (x, d) => Number(x).toLocaleString('pl-PL', {minimumFractionDigits: d, maximumFractionDigits: d});
+const TEAMS = [['', 'Wszystkie']].concat([...new Set(SP.boxes.map(b => b.team))].map(t => [t, t]));
+const UNITS = [['', 'Wszystkie jednostki']].concat([...new Set(SP.boxes.map(b => b.unit))].sort((a, b) => a.localeCompare(b, 'pl')).map(u => [u, u]));
+const TXT = {}; SP.boxes.forEach(b => { TXT[b.id] = (b.idx + ' ' + b.name + ' ' + b.model + ' ' + b.grp + ' ' + b.unit + ' ' + (SP.items[b.id] || []).map(x => x[0] + ' ' + x[1]).join(' ')).toLowerCase(); });
+class Component extends DCLogic {
+ constructor(props) { super(props); this.state = {team: '', unit: '', q: '', lim: LIMIT, sel: null, ilim: LIMIT}; }
+ renderVals() {
+  const s = this.state, self = this, q = s.q.trim().toLowerCase();
+  const found = SP.boxes.filter(b => (!s.team || b.team === s.team) && (!s.unit || b.unit === s.unit) && (!q || TXT[b.id].indexOf(q) >= 0));
+  const shown = found.slice(0, s.lim);
+  const rows = shown.map(b => ({sym: b.sym, hasSym: !!b.sym, idx: b.idx, name: b.name, model: b.model || ' ', grp: b.grp || '—', unit: b.unit, mass: fmt(b.mass, 1), vol: fmt(b.vol, 2), n: String(b.n),
+   un: b.un, hasUn: !!b.un, hasExp: b.exp > 0, expLabel: b.exp + ' po terminie', cls: 'sp-row' + (b.exp > 0 ? ' bad' : '') + (s.sel === b.id ? ' sel' : ''),
+   pick: () => self.setState({sel: b.id, ilim: LIMIT})}));
+  let dr = {finds: [], chk: [], items: []}, drOn = false;
+  const b = s.sel && SP.boxes.find(x => x.id === s.sel);
+  if (b) {
+   drOn = true;
+   const its = SP.items[b.id] || [], f = SP.finds[b.id] || [], c = SP.chk[b.id] || [];
+   const qty = (x) => (x[2] ? x[2] + (x[3] ? ' ' + x[3] : '') : '—');
+   dr = {eyebrow: 'Skrzynia · ' + b.idx, name: b.name, sub: b.unit + ' · ' + b.team + (b.grp ? ' · ' + b.grp : ''),
+    mass: fmt(b.mass, 1) + ' kg', vol: fmt(b.vol, 3) + ' m³', dims: b.dims || '—', model: b.model || '—', hasUn: !!b.un, un: b.un, unName: (b.unName || '—') + (b.cls ? ' · kl. ' + b.cls : ''),
+    hasFinds: f.length > 0, finds: f.map(x => ({label: x})), hasChk: c.length > 0, chk: c.map(x => ({name: x[0], model: x[1], qty: qty(x)})),
+    counter: Math.min(s.ilim, its.length) + ' z ' + its.length, noItems: its.length === 0,
+    items: its.slice(0, s.ilim).map(x => ({name: x[0], model: x[1], qty: qty(x), term: x[4] ? (x[5] ? 'po terminie · ' : 'ważne do ') + x[4] : '', tCls: 't' + (x[5] ? ' red' : '')})),
+    more: its.length > s.ilim, moreLabel: 'Pokaż kolejne ' + Math.min(LIMIT, its.length - s.ilim), showMore: () => self.setState({ilim: s.ilim + LIMIT})};
+  }
+  return {
+   teams: TEAMS.map(([k, l]) => ({label: l, cls: 'sk-seg' + (s.team === k ? ' on' : ''), pick: () => self.setState({team: k, lim: LIMIT, sel: null})})),
+   units: UNITS.map(([k, l]) => ({label: l, cls: 'sk-seg' + (s.unit === k ? ' on' : ''), pick: () => self.setState({unit: k, lim: LIMIT, sel: null})})),
+   q: s.q, setQ: (e) => self.setState({q: e.target.value, lim: LIMIT}), counter: shown.length + ' z ' + found.length,
+   rows, noRows: found.length === 0, more: found.length > shown.length, moreLabel: 'Pokaż kolejne ' + Math.min(LIMIT, found.length - shown.length), showMore: () => self.setState({lim: s.lim + LIMIT}),
+   drOn, dr, close: () => self.setState({sel: null})
+  };
+ }
+}
+
+
+(function () {
+  const props = {};
+  const applyTheme = () => document.body.classList.toggle('dark', props.theme === 'ciemny');
+  const board = mountBoard(document.getElementById('board'), document.getElementById('board-template'), Component, props);
+  applyTheme();
+  document.querySelectorAll('.cbar select[data-prop]').forEach((select) => select.addEventListener('change', () => {
+    props[select.dataset.prop] = select.value;
+    board.setProps({ [select.dataset.prop]: select.value });
+    applyTheme();
+  }));
+})();
+</script>
+</body>
+</html>

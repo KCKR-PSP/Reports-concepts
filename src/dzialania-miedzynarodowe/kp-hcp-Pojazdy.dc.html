@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HCP · Pojazdy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@300;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.app{position:relative;min-height:100vh;color:#1c2427;font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif;background:linear-gradient(160deg,hsl(200 11% 92%),hsl(202 10% 81%));overflow:hidden}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(48% 55% at 92% 8%,hsl(202 12% 62%/.9),transparent 72%),radial-gradient(65% 55% at 74% 100%,hsl(202 12% 62%/.9),transparent 72%),radial-gradient(40% 45% at 4% 62%,hsl(202 12% 68%/.75),transparent 72%)}
+.mist{position:absolute;inset:0;pointer-events:none;background:radial-gradient(78% 66% at 14% 12%,#fff,transparent 72%),radial-gradient(58% 58% at 28% 92%,#fff,transparent 70%),radial-gradient(62% 52% at 62% 48%,rgb(255 255 255/.8),transparent 70%),radial-gradient(46% 42% at 96% 70%,rgb(255 255 255/.8),transparent 70%)}
+.ms{font-family:'Material Symbols Outlined';font-weight:200;font-size:36px;line-height:1;font-variation-settings:'wght' 200,'opsz' 40}
+.glass-dlg{background:hsl(0 0% 100%/.2);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 1px 0 hsl(0 0% 100%/.6),0 32px 80px -28px hsl(200 35% 12%/.48);border:1px solid hsl(0 0% 100%/.6)}
+.blurscrim{position:absolute;inset:0;z-index:5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pill{position:absolute;z-index:2;left:16px;top:450px;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:9999px;background:rgb(255 255 255/.32);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgb(255 255 255/.75);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 18px 40px -22px hsl(200 35% 12%/.45)}
+.pi{width:44px;height:44px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:hsl(200 12% 24%);font:700 15px 'Instrument Sans',sans-serif}
+.pi:hover{background:hsl(200 12% 94%)}
+.pi-on{background:#1c2427;color:#fff}
+.main{position:relative;z-index:1;padding-left:94px}
+.wrap{max-width:1360px;margin:0 auto;padding:64px clamp(16px,4vw,56px) 96px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px}
+.optabs{display:flex;gap:32px}
+.optab{font-size:15px;font-weight:500;text-transform:uppercase;padding-bottom:8px;border-bottom:2px solid transparent}
+.optab:hover{border-bottom-color:rgb(28 36 39/.3)}
+.on,.on:hover{border-bottom-color:#1c2427}
+.pillb{display:inline-flex;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;padding:9px 14px;border:1px solid #d3dadd;background:#fff;font:500 13px 'Instrument Sans',sans-serif;color:#1c2427;white-space:nowrap}
+.pillb:hover{border-color:#1c2427}
+.pillp{display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;padding:9px 16px;border:1px solid #1c2427;background:#1c2427;color:#ebeef0;font:500 13px 'Instrument Sans',sans-serif;white-space:nowrap}
+.ghost{font-size:13px}
+.ghost:hover{text-decoration:underline}
+.inp{height:36px;border:1px solid #d3dadd;background:#fff;padding:0 10px;font:14px 'Instrument Sans',sans-serif;display:flex;align-items:center;box-sizing:border-box;color:#6b777c}
+.gt{display:grid;font-size:14px}.gh{color:#6b777c;font-size:13px;padding:0 24px 14px 0}.gc{border-top:1px solid rgb(28 36 39/.12);padding:20px 24px 20px 0}
+.sub{font-size:12.5px;color:#6b777c;margin-top:2px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b3261e;margin-left:7px;vertical-align:2px}
+.sel{background:rgb(255 255 255/.7)}.gc.sel{box-shadow:-12px 0 0 rgb(255 255 255/.7)}
+.h2{margin:0;font-size:16px;font-weight:500}
+.lbl{font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#6b777c}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 80px;gap:24px;padding:22px 0;border-top:1px solid rgb(28 36 39/.12);font-size:14px;align-items:center}
+.band{position:relative;overflow:hidden;background:#1c2427;color:#ebeef0;padding:40px 44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.band>*:not(.motif):not(.motif-trace){position:relative}.motif{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 70%);mask-image:linear-gradient(90deg,transparent 15%,#000 70%)}
+.motif.meridian{background:repeating-radial-gradient(ellipse 120% 100% at 75% 230%,transparent 0 39px,rgb(235 238 240/.14) 39px 40px),repeating-conic-gradient(from -60deg at 75% 230%,rgb(235 238 240/.14) 0 .12deg,transparent .12deg 5deg)}
+.motif.usar{background:repeating-linear-gradient(60deg,transparent 0 47px,rgb(235 238 240/.12) 47px 48px),repeating-linear-gradient(-60deg,transparent 0 47px,rgb(235 238 240/.12) 47px 48px),repeating-linear-gradient(0deg,transparent 0 41px,rgb(235 238 240/.08) 41px 42px)}
+.motif-trace{position:absolute;right:0;bottom:0;width:58%;height:100%;fill:none;stroke:rgb(235 238 240/.38);stroke-width:1.5}
+.band p{margin:0}.kl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b4bec3}.kv{font-size:48px;font-weight:600;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}.ks{font-size:13px;color:#b4bec3;margin-top:10px}
+.lst{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;padding:22px 0;border-top:1px solid rgb(28 36 39/.12);font-size:14px;align-items:baseline}
+.guide{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:4px 0 32px;border-bottom:1px solid rgb(28 36 39/.12)}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#535f65}
+.scrim{position:absolute;inset:0;z-index:3;background:rgba(10,14,16,.18)}
+.drawer{position:absolute;z-index:4;top:0;right:0;bottom:0;width:560px;box-sizing:border-box;background:#ebeef0;border-left:1px solid #d3dadd;box-shadow:-24px 0 48px rgba(0,0,0,.12);padding:48px 40px 56px;display:flex;flex-direction:column;gap:36px;font-size:14px;line-height:20px}
+.cz-h3{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cz-nav{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d3dadd;flex:none}
+.cz-nav:hover,.cz-outline:hover{border-color:#1c2427}
+.cz-outline{display:inline-flex;align-items:center;gap:8px;border:1px solid #d3dadd;padding:9px 14px;min-height:40px;box-sizing:border-box;font-size:13px;font-weight:500;background:#fff}
+.cz-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d3dadd;border-bottom:1px solid #d3dadd;margin:0}.cz-dl>div{padding:18px 20px 18px 0}.cz-dl>div+div{padding-left:20px;border-left:1px solid #d3dadd}
+.cz-dl dt{font-size:12px;color:#535f65}.cz-dl dd{margin:4px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.cz-tab{display:inline-block;border-bottom:2px solid transparent;margin:0 28px -1px 0;padding:10px 0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#535f65}.cz-tab.on{color:#1c2427;border-bottom-color:#1c2427}
+.srow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-top:1px solid #d3dadd;font-size:14px}
+.dr{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px 18px;font-size:14px;align-items:baseline}.dr>span:nth-child(odd){color:#535f65}
+</style>
+</helmet>
+<div class="role-strip" style="position:relative;z-index:8;display:flex;gap:24px;align-items:center;padding:0 24px;background:#1c2427;font-family:Instrument Sans,ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase"><span style="color:#8b979c">Widok</span><a href="hcp-Pojazdy.dc.html" style="padding:10px 0;color:#b4bec3">KG PSP</a><a href="kw-hcp-Pojazdy.dc.html" style="padding:10px 0;color:#b4bec3">KW PSP Poznań</a><a href="kp-hcp-Pojazdy.dc.html" style="padding:10px 0;border-bottom:2px solid #ebeef0;color:#fff">KP PSP Chodzież</a><a href="os-Profil.dc.html" style="padding:10px 0;color:#b4bec3">Członek modułu</a></div><div class="app"><div class="shade" aria-hidden="true"></div><div class="mist" aria-hidden="true"></div><nav class="pill" aria-label="Nawigacja główna">
+<a class="pi" href="kp-Launcher.dc.html" aria-label="Reports. Otwórz wybór zasobów." style="font-size:20px;font-weight:800">R</a>
+<a class="pi" href="kp-Powiadomienia.dc.html" style="position:relative" aria-label="Powiadomienia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></a>
+<a class="pi" href="kp-Pulpit.dc.html" aria-label="Szukaj (⌘K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></a>
+
+<a class="pi" href="kp-Profil.dc.html" aria-label="Konto"><span style="width:32px;height:32px;border-radius:8px;background:#d3dadd;color:#1c2427;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">ŁP</span></a>
+</nav><div class="main"><style>
+.sk-segs{display:inline-flex;flex-wrap:wrap;border:1px solid #d3dadd;background:#fff}
+.sk-seg{padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;color:#535f65;display:inline-flex;gap:8px}
+.sk-seg+.sk-seg{border-left:1px solid #d3dadd}
+.sk-seg.on{background:#1c2427;color:#ebeef0}
+.sk-seg .n{font-weight:400;font-variant-numeric:tabular-nums}
+.sk-q{height:38px;border:1px solid #d3dadd;background:#fff;padding:0 12px;font:14px 'Instrument Sans',sans-serif;color:#1c2427;box-sizing:border-box;width:340px;border-radius:0}
+.sk-q:focus{outline:2px solid #1c2427;outline-offset:-2px}
+.sk-more{min-height:40px;border:1px solid #d3dadd;background:#fff;font:500 13px 'Instrument Sans',sans-serif;cursor:pointer;padding:0 18px;align-self:flex-start}
+.sk-more:hover{border-color:#1c2427}
+.pj-list{display:flex;flex-direction:column}
+.pj-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 130px 140px;gap:24px;align-items:center;padding:16px 0;border-top:1px solid rgb(28 36 39/.12);font-size:14px;cursor:pointer}
+.pj-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-row .sub{display:block;font-size:12.5px;color:#6b777c;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.pj-row .sub.red{color:#b3261e}
+.pj-row:hover{background:rgb(255 255 255/.5)}
+.pj-row.on{background:#fff}
+.pj-row.res b{color:#6b777c}
+.pj-c.red{color:#b3261e}
+.pj-tag{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#535f65;margin-left:8px}
+.pj-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.pj-kv .v{font-size:15px;margin-top:3px;word-break:break-word}
+.pj-iss{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid rgb(28 36 39/.12)}
+.pj-iss b{font-weight:600;font-size:14px}
+.pj-iss.red b{color:#b3261e}
+.pj-iss .t{font-size:13.5px;color:#1c2427}
+.pj-iss .s{font-size:12.5px;color:#535f65;word-break:break-all}
+.drawer{overflow-y:auto}
+.sk-in{height:36px;border:1px solid #d3dadd;background:#fff;padding:0 10px;font:500 14px 'Instrument Sans',sans-serif;color:#1c2427;box-sizing:border-box;width:100%;border-radius:0}
+.sk-in:focus{outline:2px solid #1c2427;outline-offset:-2px}
+.pj-edited{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#535f65;margin-left:8px}
+.sk-sortb{width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #d3dadd;background:#fff;color:#1c2427;cursor:pointer;box-sizing:border-box}
+.sk-sortb .ms{font-size:20px}
+.sk-sortb:hover{border-color:#1c2427}
+.sk-sortb.on{background:#1c2427;border-color:#1c2427;color:#fff}
+.sk-ghead{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px 0 12px;background:#fff;border:1px solid #d3dadd;font-size:13px;font-weight:600;color:#1c2427;cursor:pointer;box-sizing:border-box}
+.sk-ghead:hover{border-color:#1c2427}
+.sk-ghead.open{background:#1c2427;border-color:#1c2427;color:#fff}
+.sk-ghead.open .n{color:#c5ccd0}
+.sk-ghead .n{margin-left:auto;font-weight:400;color:#535f65}
+.sk-ghead .ms{font-size:20px}
+.pj-gh{margin-top:8px}
+.pj-gh+.pj-gh{margin-top:0;border-top:0}
+.pj-gh+.pj-row{border-top:0}
+.pj-gm{padding:12px 0;border-top:1px solid rgb(28 36 39/.12)}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:32px"><div><h1 style="margin:0;font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.01em">Działania międzynarodowe</h1><p style="margin:8px 0 0;font-size:14px;color:#535f65">KP PSP Chodzież · jednostka</p></div><nav class="optabs"><a class="optab" href="kp-Pulpit.dc.html">Pulpit</a><a class="optab" href="kp-gfff-Dyzury.dc.html">GFFF</a><a class="optab" href="kp-Dyzury.dc.html">GFFFV</a><a class="optab" href="kp-usar-Dyzury.dc.html">USAR</a><a class="optab" href="kp-dsim-Dyzury.dc.html">DSIM</a><a class="optab on" href="kp-hcp-Dyzury.dc.html">HCP</a></nav></header>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid #d3dadd;margin-top:-24px"><nav style="display:flex;flex-wrap:wrap"><a class="cz-tab" href="kp-hcp-Dyzury.dc.html">Dyżury</a><a class="cz-tab" href="kp-hcp-Wyjazdy.dc.html">Wyjazdy</a><a class="cz-tab on" href="kp-hcp-Pojazdy.dc.html">Pojazdy</a><a class="cz-tab" href="kp-hcp-Lacznosc.dc.html">Łączność</a></nav><div style="display:flex;gap:8px;padding-bottom:8px"><span class="pillb" onClick="{{addNew}}" style="cursor:pointer">Dodaj pojazd</span></div></div>
+<sc-if value="{{hasRows}}"><div style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;border-bottom:1px solid #d3dadd;flex-wrap:wrap"><sc-for list="{{segs}}" as="g" hint-placeholder-count="4"><span class="{{g.cls}}" onClick="{{g.pick}}" style="cursor:pointer">{{g.label}} <span style="font-weight:400;letter-spacing:0">{{g.n}}</span></span></sc-for></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><span style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="display:flex;gap:8px"><input class="sk-q" value="{{q}}" onChange="{{setQ}}" placeholder="Szukaj" aria-label="Szukaj pojazdu"><span class="{{sortCls}}" onClick="{{sortPick}}" title="Według jednostek" aria-label="Sortuj i grupuj według jednostek"><span class="ms">account_tree</span></span></span><sc-if value="{{hasMods}}"><span class="sk-segs"><sc-for list="{{mods}}" as="m" hint-placeholder-count="3"><span class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</span></sc-for></span></sc-if></span><span style="font-size:13px;color:#535f65">{{counter}}</span></div>
+<div class="pj-list"><sc-for list="{{items}}" as="r" hint-placeholder-count="8"><sc-if value="{{r.isHead}}"><div class="{{r.headCls}}" onClick="{{r.toggle}}"><span>{{r.head}}</span><span class="n">{{r.headN}}</span><span class="ms">{{r.chev}}</span></div></sc-if><sc-if value="{{r.isMore}}"><div class="pj-gm"><button class="sk-more" onClick="{{r.showMore}}">{{r.moreLabel}}</button></div></sc-if><sc-if value="{{r.isRow}}"><div class="{{r.cls}}" onClick="{{r.pick}}"><span><b style="font-weight:600">{{r.reg}}</b><sc-if value="{{r.edited}}"><span class="pj-tag">zmieniono</span></sc-if><sc-if value="{{r.isNew}}"><span class="pj-tag">nowy</span></sc-if><sc-if value="{{r.hasStat}}"><span class="pj-tag">{{r.stat}}</span></sc-if><span class="sub">{{r.sub1}}</span></span><span>{{r.model}}<span class="sub">{{r.sub2}}</span></span><span class="{{r.dueCls}}">{{r.due}}<span class="{{r.dueSubCls}}">{{r.dueSub}}</span></span><span class="{{r.issCls}}">{{r.iss}}</span></div></sc-if></sc-for></div>
+<sc-if value="{{noFound}}"><span style="font-size:14px;color:#535f65;padding:8px 0">Brak wyników</span></sc-if>
+<sc-if value="{{more}}"><button class="sk-more" onClick="{{showMore}}">{{moreLabel}}</button></sc-if></div></sc-if>
+<sc-if value="{{noRows}}"><span style="font-size:15px;color:#535f65;padding:24px 0;border-top:1px solid rgb(28 36 39/.12)">{{empty}}</span></sc-if>
+<sc-if value="{{drOn}}"><div class="scrim" onClick="{{close}}"></div><aside class="drawer"><div style="display:flex;justify-content:space-between;gap:16px"><div><p class="eyebrow">Pojazd</p><h2 style="margin:6px 0 0;font-size:24px;font-weight:600">{{dr.title}}</h2><p style="margin:8px 0 0;font-size:14px;color:#535f65">{{dr.sub}}</p></div><span class="cz-nav" onClick="{{close}}" aria-label="Zamknij" style="cursor:pointer"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" style="fill:none;stroke:#1c2427;stroke-width:1.5px"></path></svg></span></div>
+<sc-if value="{{dr.canEdit}}"><div style="display:flex;gap:8px"><span class="pillb" onClick="{{dr.startEdit}}" style="cursor:pointer">Edytuj</span></div></sc-if><sc-if value="{{dr.editing}}"><div style="display:flex;gap:8px"><span class="pillp" onClick="{{dr.save}}" style="cursor:pointer">Zapisz</span><span class="pillb" onClick="{{dr.cancel}}" style="cursor:pointer">Anuluj</span></div></sc-if>
+<sc-if value="{{dr.hasIss}}"><section><h3 class="cz-h3">Ustalenia z weryfikacji · 03.12.2026</h3><sc-for list="{{dr.iss}}" as="x" hint-placeholder-count="2"><div class="{{x.cls}}"><b>{{x.label}}</b><span class="t">{{x.text}}</span><sc-if value="{{x.hasVal}}"><span class="s">{{x.val}}</span></sc-if></div></sc-for></section></sc-if>
+<sc-for list="{{dr.groups}}" as="g" hint-placeholder-count="3"><section><h3 class="cz-h3">{{g.name}}</h3><div class="pj-kv"><sc-for list="{{g.kv}}" as="k" hint-placeholder-count="4"><div><div class="lbl">{{k.l}}</div><sc-if value="{{k.view}}"><div class="v">{{k.v}}</div></sc-if><sc-if value="{{k.edit}}"><input class="sk-in" style="margin-top:6px" value="{{k.v}}" onChange="{{k.set}}" aria-label="{{k.l}}"></sc-if></div></sc-for></div></section></sc-for>
+</aside></sc-if>
+</div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}}'>
+const ROWS = [];
+const MODS = [];
+const EMPTY = "Brak pojazdów HCP w KP PSP Chodzież";
+const LIMIT = 20;
+const FIELDS = [{"name": "Identyfikacja", "labels": ["Nr rejestracyjny", "Nr operacyjny", "Rodzaj", "Właściciel"]}, {"name": "Pojazd", "labels": ["Kategoria", "Marka i model", "Opis", "Parametry", "Rok produkcji", "Numer nadwozia (VIN)", "Liczba osób"]}, {"name": "Wykaz", "labels": ["Województwo", "Moduł", "Sekcja wykazu", "Numer w wykazie", "Status", "Wiersze źródłowe"]}, {"name": "Badanie techniczne", "labels": ["Ważne do", "Wpis"]}, {"name": "Masa i wymiary", "labels": ["DMC, kg", "Ładowność, kg", "Masa rzeczywista, kg", "Długość, m", "Szerokość, m", "Wysokość, m"]}, {"name": "Napęd i paliwo", "labels": ["Napęd", "Paliwo", "Zbiornik, l", "Zużycie, l/100 km", "Zużycie, l/h", "Autopompa, l/h", "Zasięg, km"]}, {"name": "Uwagi", "labels": ["Uwagi"]}];
+const PRESET = {"Właściciel": "KP PSP Chodzież", "Województwo": "wielkopolskie"};
+const TODAY = "2026-12-03";
+// Zakładka Pojazdy: wykaz pojazdów modułu, dodawanie i edycja. Stałe ROWS, MODS, EMPTY, LIMIT, FIELDS, PRESET wstawia generator.
+class Component extends DCLogic {
+ constructor(props) { super(props); this.state = {q: '', f: 'all', mod: '', lim: LIMIT, sel: null, ed: false, ov: {}, added: [], byUnit: false, gOpen: {}, gLim: {}}; this.draft = {}; }
+ renderVals() {
+  const s = this.state, self = this;
+  const ALL = s.added.concat(ROWS);
+  const NEW = '__new';
+  const val = (r, l, v) => { const k = r.id + '|' + l; return k in s.ov ? s.ov[k] : v; };
+  const top = (r, l, v) => val(r, l, v);
+  const edited = (r) => !r.isNew && Object.keys(s.ov).some(k => k.indexOf(r.id + '|') === 0);
+  const q = s.q.trim().toLowerCase();
+  const inMod = ALL.filter(r => !s.mod || r.mod === s.mod);
+  const test = {all: () => true, over: r => r.over, soon: r => r.soon, iss: r => r.nOther > 0, res: r => !!r.stat};
+  const found = inMod.filter(r => test[s.f](r) && (!q || r.hay.indexOf(q) >= 0));
+  const shown = found.slice(0, s.lim);
+  const segs = [['all', 'Wszystkie'], ['over', 'Przegląd po terminie'], ['soon', 'Przegląd w 30 dni'], ['iss', 'Do wyjaśnienia'], ['res', 'Rezerwa i wycofane']]
+   .map(([k, l]) => ({k, l, n: inMod.filter(test[k]).length}))
+   .filter(x => x.k === 'all' || x.n > 0)
+   .map(x => ({label: x.l, n: String(x.n), cls: 'cz-tab' + (s.f === x.k ? ' on' : ''), pick: () => self.setState({f: x.k, lim: LIMIT, sel: null})}));
+  const mods = [['', 'Wszystkie moduły']].concat(MODS.map(m => [m, m]))
+   .map(([k, l]) => ({label: l, cls: 'sk-seg' + (s.mod === k ? ' on' : ''), pick: () => self.setState({mod: k, lim: LIMIT, sel: null})}));
+  const rowOf = (r) => { const op = top(r, 'Nr operacyjny', r.op), typ = top(r, 'Rodzaj', r.typ) || r.typ;
+   return {isRow: true, reg: top(r, 'Nr rejestracyjny', r.reg) || 'bez numeru', sub1: [op, typ].filter(Boolean).join(' · '), model: top(r, 'Marka i model', r.model) || typ,
+    sub2: [top(r, 'Właściciel', r.owner)].concat(MODS.length > 1 && r.modShort ? [r.modShort] : []).filter(Boolean).join(' · '), edited: edited(r), isNew: !!r.isNew,
+    due: top(r, 'Ważne do', r.due) || '—', dueCls: 'pj-c', dueSub: r.over ? 'po terminie' : 'przegląd do', dueSubCls: 'sub' + (r.over ? ' red' : ''),
+    iss: r.nOther ? r.nOther + ' do wyjaśnienia' : '', issCls: 'pj-c' + (r.nOther ? ' red' : ''),
+    cls: 'pj-row' + (s.sel === r.id ? ' on' : '') + (r.stat ? ' res' : ''), stat: r.stat, hasStat: !!r.stat,
+    pick: () => { self.draft = {}; self.setState({sel: s.sel === r.id ? null : r.id, ed: false}); }}; };
+  const uOf = (r) => top(r, 'Właściciel', r.owner) || '';
+  const units = s.byUnit ? Array.from(new Set(found.map(uOf))).sort((a, b) => !a - !b || a.localeCompare(b, 'pl')) : [];
+  const uShown = units.slice(0, s.lim);
+  const items = [];
+  if (s.byUnit) uShown.forEach(u => {
+   const open = !!s.gOpen[u] || !!q, all = found.filter(r => uOf(r) === u), gl = s.gLim[u] || LIMIT;
+   items.push({isHead: true, head: u || 'Bez jednostki', headN: String(all.length), headCls: 'sk-ghead pj-gh' + (open ? ' open' : ''), chev: open ? 'expand_less' : 'expand_more', toggle: () => { const g = Object.assign({}, s.gOpen); g[u] = !open; self.setState({gOpen: g}); }});
+   if (open) {
+    all.slice(0, gl).forEach(r => items.push(rowOf(r)));
+    if (all.length > gl) items.push({isMore: true, moreLabel: 'Pokaż kolejne ' + Math.min(LIMIT, all.length - gl), showMore: () => { const g = Object.assign({}, s.gLim); g[u] = gl + LIMIT; self.setState({gLim: g}); }});
+   }
+  });
+  else shown.forEach(r => items.push(rowOf(r)));
+  const isNew = s.sel === NEW;
+  const sel = isNew ? null : s.sel ? ALL.find(r => r.id === s.sel) : null;
+  const close = () => { self.draft = {}; self.setState({sel: null, ed: false}); };
+  const addNew = () => { self.draft = Object.assign({}, PRESET); self.setState({sel: NEW, ed: true}); };
+  const saveNew = () => {
+   const d = self.draft, g = (l) => (d[l] || '').trim();
+   const id = 'n' + (s.added.length + 1);
+   const due = g('Ważne do');
+   const row = {id, isNew: true, ed: true, reg: g('Nr rejestracyjny'), op: g('Nr operacyjny'), typ: g('Rodzaj'), model: g('Marka i model'), owner: g('Właściciel'), mod: '', modShort: '',
+    due, over: !!due && due < TODAY, soon: false, stat: '', nOther: 0, iss: [], groups: FIELDS.map(f => ({name: f.name, kv: f.labels.map(l => ({l, v: g(l)}))})),
+    hay: Object.keys(d).map(k => d[k]).join(' ').toLowerCase()};
+   self.draft = {};
+   self.setState({added: [row].concat(s.added), sel: id, ed: false, f: 'all', q: '', mod: ''});
+  };
+  const dr = isNew ? {title: 'Nowy pojazd', sub: '', groups: FIELDS.map(f => ({name: f.name, kv: f.labels.map(l => ({l, v: self.draft[l] || '', view: false, edit: true, set: (e) => { self.draft[l] = e.target.value; }}))})),
+    hasIss: false, iss: [], nIss: '', canEdit: false, editing: true, save: saveNew, cancel: close}
+   : sel ? (() => {
+    const op = top(sel, 'Nr operacyjny', sel.op), reg = top(sel, 'Nr rejestracyjny', sel.reg);
+    const groups = sel.groups.map(g => ({name: g.name, kv: g.kv.map(k => ({l: k.l, v: val(sel, k.l, k.v), view: !s.ed, edit: s.ed,
+     set: (e) => { self.draft[sel.id + '|' + k.l] = e.target.value; }})).filter(k => s.ed || k.v)})).filter(g => g.kv.length);
+    return {title: (top(sel, 'Rodzaj', sel.typ) || sel.typ || 'Pojazd') + (op ? ' · ' + op : ''), sub: (reg || 'bez numeru rejestracyjnego') + ' · ' + top(sel, 'Właściciel', sel.owner), groups,
+     hasIss: sel.iss.length > 0 && !s.ed, iss: sel.iss, nIss: String(sel.iss.length),
+     canEdit: sel.ed && !s.ed, editing: s.ed, startEdit: () => { self.draft = {}; self.setState({ed: true}); },
+     save: () => { const ov = Object.assign({}, s.ov, self.draft); self.draft = {}; self.setState({ov, ed: false}); },
+     cancel: () => { self.draft = {}; self.setState({ed: false}); }};
+   })() : {title: '', sub: '', groups: [], hasIss: false, iss: [], nIss: '', canEdit: false, editing: false};
+  return {
+   hasRows: ALL.length > 0, noRows: ALL.length === 0, empty: EMPTY, addNew,
+   hasMods: MODS.length > 1, mods, segs,
+   q: s.q, setQ: (e) => self.setState({q: e.target.value, lim: LIMIT}),
+   counter: s.byUnit ? units.length + ' jedn. · ' + found.length : shown.length + ' z ' + found.length,
+   items, sortCls: 'sk-sortb' + (s.byUnit ? ' on' : ''), sortPick: () => self.setState({byUnit: !s.byUnit, lim: LIMIT, gOpen: {}, gLim: {}}),
+   noFound: ALL.length > 0 && found.length === 0,
+   more: s.byUnit ? units.length > uShown.length : found.length > shown.length, moreLabel: 'Pokaż kolejne ' + Math.min(LIMIT, s.byUnit ? units.length - uShown.length : found.length - shown.length), showMore: () => self.setState({lim: s.lim + LIMIT}),
+   drOn: isNew || !!sel, close, dr
+  };
+ }
+}
+
+</script>
+</body>
+</html>

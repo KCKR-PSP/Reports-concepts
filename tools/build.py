@@ -58,6 +58,12 @@ def page(concept: dict, board: dict, parts: dict, links: dict) -> str:
         template = template.replace(f'href="{source_name}"', f'href="{target}"')
         # Links computed in the board's script (e.g. a tile's href from renderVals) point at boards too.
         script = script.replace(f"'{source_name}'", f"'{target}'")
+    if concept.get('links') == 'lowercase':
+        # Adresy składane w skrypcie (np. RP + tp + 'Dyzury.dc.html') nie są pełnymi nazwami plansz: strony mają nazwy
+        # z małych liter bez „.dc”, więc każdą pozostałą nazwę planszy zamieniamy tak samo.
+        to_page = lambda m: m.group(1).lower() + '.html'
+        template = re.sub(r'([A-Za-z0-9_-]+)\.dc\.html', to_page, template)
+        script = re.sub(r'([A-Za-z0-9_-]+)\.dc\.html', to_page, script)
     if '</script' in script.lower() or '</template' in template.lower():
         raise SystemExit(f"{board['source']}: zawiera </script> albo </template>, nie da się osadzić")
     # <sc-for>/<sc-if> inside a table would be moved out of it by the HTML parser (foster parenting), leaving rows

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Braki</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@300;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.app{position:relative;min-height:100vh;color:#1c2427;font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif;background:linear-gradient(160deg,hsl(200 11% 92%),hsl(202 10% 81%));overflow:hidden}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(48% 55% at 92% 8%,hsl(202 12% 62%/.9),transparent 72%),radial-gradient(65% 55% at 74% 100%,hsl(202 12% 62%/.9),transparent 72%),radial-gradient(40% 45% at 4% 62%,hsl(202 12% 68%/.75),transparent 72%)}
+.mist{position:absolute;inset:0;pointer-events:none;background:radial-gradient(78% 66% at 14% 12%,#fff,transparent 72%),radial-gradient(58% 58% at 28% 92%,#fff,transparent 70%),radial-gradient(62% 52% at 62% 48%,rgb(255 255 255/.8),transparent 70%),radial-gradient(46% 42% at 96% 70%,rgb(255 255 255/.8),transparent 70%)}
+.ms{font-family:'Material Symbols Outlined';font-weight:200;font-size:36px;line-height:1;font-variation-settings:'wght' 200,'opsz' 40}
+.glass-dlg{background:hsl(0 0% 100%/.2);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 1px 0 hsl(0 0% 100%/.6),0 32px 80px -28px hsl(200 35% 12%/.48);border:1px solid hsl(0 0% 100%/.6)}
+.blurscrim{position:absolute;inset:0;z-index:5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pill{position:absolute;z-index:2;left:16px;top:450px;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:9999px;background:rgb(255 255 255/.32);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgb(255 255 255/.75);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 18px 40px -22px hsl(200 35% 12%/.45)}
+.pi{width:44px;height:44px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:hsl(200 12% 24%);font:700 15px 'Instrument Sans',sans-serif}
+.pi:hover{background:hsl(200 12% 94%)}
+.pi-on{background:#1c2427;color:#fff}
+.main{position:relative;z-index:1;padding-left:94px}
+.wrap{max-width:1360px;margin:0 auto;padding:64px clamp(16px,4vw,56px) 96px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px}
+.optabs{display:flex;gap:32px}
+.optab{font-size:15px;font-weight:500;text-transform:uppercase;padding-bottom:8px;border-bottom:2px solid transparent}
+.optab:hover{border-bottom-color:rgb(28 36 39/.3)}
+.on,.on:hover{border-bottom-color:#1c2427}
+.pillb{display:inline-flex;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;padding:9px 14px;border:1px solid #d3dadd;background:#fff;font:500 13px 'Instrument Sans',sans-serif;color:#1c2427;white-space:nowrap}
+.pillb:hover{border-color:#1c2427}
+.pillp{display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;padding:9px 16px;border:1px solid #1c2427;background:#1c2427;color:#ebeef0;font:500 13px 'Instrument Sans',sans-serif;white-space:nowrap}
+.ghost{font-size:13px}
+.ghost:hover{text-decoration:underline}
+.inp{height:36px;border:1px solid #d3dadd;background:#fff;padding:0 10px;font:14px 'Instrument Sans',sans-serif;display:flex;align-items:center;box-sizing:border-box;color:#6b777c}
+.gt{display:grid;font-size:14px}.gh{color:#6b777c;font-size:13px;padding:0 24px 14px 0}.gc{border-top:1px solid rgb(28 36 39/.12);padding:20px 24px 20px 0}
+.sub{font-size:12.5px;color:#6b777c;margin-top:2px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b3261e;margin-left:7px;vertical-align:2px}
+.sel{background:rgb(255 255 255/.7)}.gc.sel{box-shadow:-12px 0 0 rgb(255 255 255/.7)}
+.h2{margin:0;font-size:16px;font-weight:500}
+.lbl{font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#6b777c}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 80px;gap:24px;padding:22px 0;border-top:1px solid rgb(28 36 39/.12);font-size:14px;align-items:center}
+.band{position:relative;overflow:hidden;background:#1c2427;color:#ebeef0;padding:40px 44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.band>*:not(.motif):not(.motif-trace){position:relative}.motif{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 70%);mask-image:linear-gradient(90deg,transparent 15%,#000 70%)}
+.motif.meridian{background:repeating-radial-gradient(ellipse 120% 100% at 75% 230%,transparent 0 39px,rgb(235 238 240/.14) 39px 40px),repeating-conic-gradient(from -60deg at 75% 230%,rgb(235 238 240/.14) 0 .12deg,transparent .12deg 5deg)}
+.motif.usar{background:repeating-linear-gradient(60deg,transparent 0 47px,rgb(235 238 240/.12) 47px 48px),repeating-linear-gradient(-60deg,transparent 0 47px,rgb(235 238 240/.12) 47px 48px),repeating-linear-gradient(0deg,transparent 0 41px,rgb(235 238 240/.08) 41px 42px)}
+.motif-trace{position:absolute;right:0;bottom:0;width:58%;height:100%;fill:none;stroke:rgb(235 238 240/.38);stroke-width:1.5}
+.band p{margin:0}.kl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b4bec3}.kv{font-size:48px;font-weight:600;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}.ks{font-size:13px;color:#b4bec3;margin-top:10px}
+.lst{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;padding:22px 0;border-top:1px solid rgb(28 36 39/.12);font-size:14px;align-items:baseline}
+.guide{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:4px 0 32px;border-bottom:1px solid rgb(28 36 39/.12)}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#535f65}
+.scrim{position:absolute;inset:0;z-index:3;background:rgba(10,14,16,.18)}
+.drawer{position:absolute;z-index:4;top:0;right:0;bottom:0;width:560px;box-sizing:border-box;background:#ebeef0;border-left:1px solid #d3dadd;box-shadow:-24px 0 48px rgba(0,0,0,.12);padding:48px 40px 56px;display:flex;flex-direction:column;gap:36px;font-size:14px;line-height:20px}
+.cz-h3{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cz-nav{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d3dadd;flex:none}
+.cz-nav:hover,.cz-outline:hover{border-color:#1c2427}
+.cz-outline{display:inline-flex;align-items:center;gap:8px;border:1px solid #d3dadd;padding:9px 14px;min-height:40px;box-sizing:border-box;font-size:13px;font-weight:500;background:#fff}
+.cz-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d3dadd;border-bottom:1px solid #d3dadd;margin:0}.cz-dl>div{padding:18px 20px 18px 0}.cz-dl>div+div{padding-left:20px;border-left:1px solid #d3dadd}
+.cz-dl dt{font-size:12px;color:#535f65}.cz-dl dd{margin:4px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.cz-tab{display:inline-block;border-bottom:2px solid transparent;margin:0 28px -1px 0;padding:10px 0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#535f65}.cz-tab.on{color:#1c2427;border-bottom-color:#1c2427}
+.srow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-top:1px solid #d3dadd;font-size:14px}
+.dr{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px 18px;font-size:14px;align-items:baseline}.dr>span:nth-child(odd){color:#535f65}
+</style>
+</helmet>
+<div class="role-strip" style="position:relative;z-index:8;display:flex;gap:24px;align-items:center;padding:0 24px;background:#1c2427;font-family:Instrument Sans,ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase"><span style="color:#8b979c">Widok</span><a href="Braki-lista.dc.html" style="padding:10px 0;color:#b4bec3">KG PSP</a><a href="kw-Braki.dc.html" style="padding:10px 0;color:#b4bec3">KW PSP Poznań</a><a href="kp-Braki.dc.html" style="padding:10px 0;border-bottom:2px solid #ebeef0;color:#fff">KP PSP Chodzież</a><a href="os-Checklista.dc.html" style="padding:10px 0;color:#b4bec3">Członek modułu</a></div><div class="app"><div class="shade" aria-hidden="true"></div><div class="mist" aria-hidden="true"></div><nav class="pill" aria-label="Nawigacja główna">
+<a class="pi" href="kp-Launcher.dc.html" aria-label="Reports. Otwórz wybór zasobów." style="font-size:20px;font-weight:800">R</a>
+<a class="pi" href="kp-Powiadomienia.dc.html" style="position:relative" aria-label="Powiadomienia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span style="position:absolute;top:8px;right:9px;min-width:8px;height:8px;border-radius:9999px;background:#b3261e"></span></a>
+<a class="pi" href="kp-Pulpit.dc.html" aria-label="Szukaj (⌘K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></a>
+
+<a class="pi" href="kp-Profil.dc.html" aria-label="Konto"><span style="width:32px;height:32px;border-radius:8px;background:#d3dadd;color:#1c2427;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">ŁP</span></a>
+</nav><div class="main"><style>
+.sub{display:block}
+.sk-segs{display:inline-flex;border:1px solid #d3dadd;background:#fff}
+.sk-seg{padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;color:#535f65}
+.sk-seg+.sk-seg{border-left:1px solid #d3dadd}
+.sk-seg.on{background:#1c2427;color:#ebeef0}
+.sk-q{height:38px;border:1px solid #d3dadd;background:#fff;padding:0 12px;font:14px 'Instrument Sans',sans-serif;color:#1c2427;box-sizing:border-box;width:320px;border-radius:0}
+.sk-more{min-height:40px;border:1px solid #d3dadd;background:#fff;font:500 13px 'Instrument Sans',sans-serif;cursor:pointer;padding:0 18px}
+.sk-more:hover{border-color:#1c2427}
+.bm{display:grid;grid-template-columns:220px repeat(5,minmax(0,1fr)) 90px;font-size:14px}
+.bm>span,.bm>a{padding:12px 12px 12px 0;border-top:1px solid rgb(28 36 39/.12);display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:28px}
+.bm .h{color:#535f65;font-size:13px;border-top:0;padding-bottom:10px}
+.bm-cell{font-variant-numeric:tabular-nums;font-weight:600}
+.bm-cell:hover{background:rgb(255 255 255/.7)}
+.bm-cell.hi{color:#b3261e}
+.bm-cell.zero{color:#535f65;font-weight:400}
+.bm-bar{height:3px;background:#d3dadd;width:80%}.bm-bar i{display:block;height:3px;background:#1c2427}
+.bm-off{color:#b4bec3}
+.bm .sum{font-weight:600;font-variant-numeric:tabular-nums;border-top:1px solid #1c2427}
+.bl{display:flex;flex-direction:column}
+.bl-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 120px 32px;gap:24px;align-items:center;padding:18px 0;border-top:1px solid rgb(28 36 39/.12);font-size:14px;cursor:pointer}
+.bl-row:hover{background:rgb(255 255 255/.5)}
+.bl-prog{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#535f65;font-variant-numeric:tabular-nums}
+.bl-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;padding:4px 0 22px 0}
+.bl-item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.bl-box{width:18px;height:18px;flex:none;border:1px solid #1c2427;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#fff}
+.bl-box.on{background:#1c2427;color:#fff}
+</style><div class="wrap" style="padding-left:40px;padding-right:40px;max-width:1440px"><header style="display:flex;flex-direction:column;gap:32px"><div><h1 style="margin:0;font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.01em">Działania międzynarodowe</h1><p style="margin:8px 0 0;font-size:14px;color:#535f65">KP PSP Chodzież · jednostka</p></div><nav class="optabs"><a class="optab on" href="kp-Pulpit.dc.html">Pulpit</a><a class="optab" href="kp-gfff-Dyzury.dc.html">GFFF</a><a class="optab" href="kp-Dyzury.dc.html">GFFFV</a><a class="optab" href="kp-usar-Dyzury.dc.html">USAR</a><a class="optab" href="kp-dsim-Dyzury.dc.html">DSIM</a><a class="optab" href="kp-hcp-Dyzury.dc.html">HCP</a></nav></header>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid #d3dadd;margin-top:-24px"><nav style="display:flex;flex-wrap:wrap"><a class="cz-tab" href="kp-Pulpit.dc.html">Przegląd</a><a class="cz-tab on" href="kp-Braki.dc.html">Braki</a></nav><div style="display:flex;gap:8px;padding-bottom:8px"></div></div>
+<div><h2 style="margin:0 0 0;font-size:24px;font-weight:600">KP PSP Chodzież</h2></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #d3dadd"><div style="display:flex;flex-wrap:wrap"><sc-for list="{{cats}}" as="t" hint-placeholder-count="4"><span class="{{t.cls}}" onClick="{{t.pick}}" style="cursor:pointer">{{t.label}} <span style="font-weight:400;letter-spacing:0">{{t.n}}</span></span></sc-for></div><span style="font-size:13px;color:#535f65;padding-bottom:10px">checklisty ukończone {{pct}}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><span style="display:flex;gap:16px;align-items:center"><input class="sk-q" value="{{q}}" onChange="{{setQ}}" placeholder="Szukaj" aria-label="Szukaj na liście"><sc-if value="{{hasMods}}"><span class="sk-segs"><sc-for list="{{mods}}" as="m" hint-placeholder-count="5"><span class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</span></sc-for></span></sc-if></span><span style="font-size:13px;color:#535f65">{{counter}}</span></div>
+<div class="bl">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><div>
+<sc-if value="{{r.person}}"><div class="bl-row" onClick="{{r.toggle}}"><span><b style="font-weight:600">{{r.title}}</b><span class="sub">{{r.sub}}</span></span><span style="color:#b3261e">{{r.what}}</span><span class="bl-prog">{{r.prog}}<span class="bm-bar" style="width:100%"><i style="{{r.bar}}"></i></span></span><span style="font-size:20px;text-align:right">{{r.arrow}}</span></div>
+<sc-if value="{{r.isOpen}}"><div class="bl-items"><sc-for list="{{r.items}}" as="x" hint-placeholder-count="5"><span class="bl-item"><span class="{{x.cls}}">{{x.mark}}</span><span><span style="font-weight:500">{{x.label}}</span><span class="sub">{{x.date}}</span></span></span></sc-for><span><a class="cz-outline" href="{{r.href}}" style="min-height:32px;padding:5px 12px">Profil osoby</a></span></div></sc-if></sc-if>
+<sc-if value="{{r.slot}}"><div class="bl-row" style="cursor:default"><span><b style="font-weight:600">{{r.title}}</b><span class="sub">{{r.sub}}</span></span><span style="color:#b3261e">{{r.what}}</span><span></span><a class="cz-outline" href="{{r.href}}" style="min-height:32px;padding:5px 12px;justify-self:end">Obsadź</a></div></sc-if>
+<sc-if value="{{r.isBox}}"><div class="bl-row" style="cursor:default"><span><b style="font-weight:600">{{r.title}}</b><span class="sub">{{r.sub}}</span></span><span style="color:#b3261e">{{r.what}}</span><span></span><span></span></div></sc-if>
+</div></sc-for>
+<sc-if value="{{none}}"><p style="font-size:14px;color:#535f65;padding:24px 0;margin:0;border-top:1px solid rgb(28 36 39/.12)">Brak pozycji</p></sc-if>
+<sc-if value="{{more}}"><div style="padding-top:20px;border-top:1px solid rgb(28 36 39/.12)"><button class="sk-more" onClick="{{showMore}}">{{moreLabel}}</button></div></sc-if>
+</div>
+</div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1700}}'>
+const ROLE = "kp";
+const SCOPE = {"types": ["GFFF", "GFFFV", "USAR", "DSIM", "HCP"]};
+// Wymagane szkolenia międzynarodowe według funkcji (wspólne dla profilu, schematu obsady, braków i checklisty).
+// Klucz: kurs wymagany; wartość: kursy, które go spełniają (nowy program i uznawane kursy starego programu).
+const REQ = {'UMI': ['UMI', 'CMI', 'MBC', 'TEC'], 'SEC Online': ['SEC Online'], 'DCC': ['DCC'], 'ODC': ['ODC', 'OPM', 'ODC ADV'], 'TLC': ['TLC', 'HOT']};
+const REQ_LEAD = /^(Dowódca|Zastępca|Oficer łącznikowy)/;
+const REQ_TOP = /^(Dowódca grupy|Dowódca modułu|Zastępca dowódcy)/;
+function trainReq(fn) {
+ const r = ['UMI', 'SEC Online'];
+ if (REQ_LEAD.test(fn)) r.push('DCC');
+ if (REQ_TOP.test(fn)) r.push('ODC', 'TLC');
+ return r;
+}
+const reqName = (k) => k + (REQ[k].length > 1 ? ' (lub ' + REQ[k].filter(x => x !== k).join(', ') + ')' : '');
+const reqLabel = (k) => 'Kurs ' + reqName(k);
+const reqBy = (k, codes) => REQ[k].find(c => codes.indexOf(c) >= 0) || '';
+const trainMissing = (fn, codes) => trainReq(fn).filter(k => !reqBy(k, codes));
+// Dane braków: deterministyczne, wspólne dla pulpitu, macierzy KG, list i checklisty członka.
+const BR_TYPES = [['GFFF', 'gfff-'], ['GFFFV', ''], ['USAR', 'usar-'], ['DSIM', 'dsim-'], ['HCP', 'hcp-']];
+const VOIV = [['dolnośląskie', 'Wrocław'], ['kujawsko-pomorskie', 'Toruń'], ['lubelskie', 'Lublin'], ['lubuskie', 'Gorzów Wielkopolski'], ['łódzkie', 'Łódź'], ['małopolskie', 'Kraków'], ['mazowieckie', 'Warszawa'], ['opolskie', 'Opole'], ['podkarpackie', 'Rzeszów'], ['podlaskie', 'Białystok'], ['pomorskie', 'Gdańsk'], ['śląskie', 'Katowice'], ['świętokrzyskie', 'Kielce'], ['warmińsko-mazurskie', 'Olsztyn'], ['wielkopolskie', 'Poznań'], ['zachodniopomorskie', 'Szczecin']];
+const PART = {
+ GFFF: ['dolnośląskie', 'pomorskie', 'śląskie', 'wielkopolskie', 'mazowieckie', 'małopolskie'],
+ GFFFV: ['wielkopolskie', 'dolnośląskie', 'łódzkie', 'małopolskie', 'pomorskie'],
+ USAR: ['mazowieckie', 'wielkopolskie', 'małopolskie', 'pomorskie', 'łódzkie', 'śląskie'],
+ DSIM: ['śląskie', 'małopolskie', 'mazowieckie', 'wielkopolskie'],
+ HCP: ['lubelskie', 'wielkopolskie', 'podkarpackie', 'zachodniopomorskie', 'podlaskie']
+};
+const WLKP_UNITS = ['KW PSP Poznań', 'KM PSP Poznań', 'KM PSP Piła', 'KM PSP Konin', 'KM PSP Leszno', 'KM PSP Kalisz', 'KP PSP Chodzież', 'KP PSP Czarnków', 'KP PSP Gniezno', 'KP PSP Września', 'KP PSP Oborniki', 'KP PSP Szamotuły'];
+const CATS = [
+ ['doc', 'Dane i dokumenty osoby', 'paszport, szczepienia, EKUZ, dane kontaktowe'],
+ ['slot', 'Nieobsadzone stanowiska', 'dyżury w najbliższych 3 miesiącach'],
+ ['train', 'Szkolenia i uprawnienia', 'kursy UCPM, badania, prawo jazdy'],
+ ['box', 'Skrzynie i sprzęt', 'brakujące pozycje w skrzyniach']
+];
+const DOC_ITEMS = ['Paszport ważny 6 miesięcy po dyżurze', 'Książeczka szczepień', 'Europejska karta ubezpieczenia zdrowotnego', 'Adres i osoba do powiadomienia', 'Grupa krwi w karcie', 'Oświadczenie o gotowości'];
+const TRAIN_OTHER = ['Badania lekarskie okresowe', 'Kurs KPP', 'Prawo jazdy kat. C'];
+const trainItems = (fn) => trainReq(fn).map(reqLabel).concat(TRAIN_OTHER);
+const BR_FIRST = ['Tomasz', 'Anna', 'Paweł', 'Karolina', 'Ewa', 'Michał', 'Łukasz', 'Adam', 'Bartosz', 'Rafał', 'Piotr', 'Jakub', 'Damian', 'Grzegorz', 'Natalia', 'Oskar', 'Paulina', 'Robert', 'Sylwia', 'Wiktor', 'Zofia', 'Monika', 'Agata', 'Marek', 'Joanna', 'Kamil', 'Igor', 'Filip'];
+const BR_LAST = ['Wierzbicki', 'Lisowski', 'Grochowski', 'Mazurek', 'Chmielewski', 'Sobczyk', 'Pawlak', 'Kurek', 'Sikorski', 'Duda', 'Wróblewski', 'Malinowski', 'Szulc', 'Jabłoński', 'Król', 'Majewski', 'Olszewski', 'Jaworski', 'Wróbel', 'Dudek', 'Zając', 'Wieczorek', 'Adamczyk', 'Michalski', 'Grabowski', 'Krawczyk', 'Kwiatkowski', 'Borkowski'];
+const BR_RANKS = ['st. str.', 'sekc.', 'st. sekc.', 'mł. ogn.', 'ogn.', 'st. ogn.', 'mł. asp.', 'asp.', 'st. asp.', 'mł. kpt.', 'kpt.', 'st. kpt.'];
+const BR_FNS = {
+ GFFF: ['Ratownik', 'Ratownik kierowca', 'Dowódca plutonu', 'Kierowca ratownik', 'Oficer łącznikowy'],
+ GFFFV: ['Ratownik', 'Ratownik kierowca', 'Dowódca plutonu', 'Kierowca ratownik', 'Oficer łącznikowy', 'Info/media manager'],
+ USAR: ['Ratownik', 'Przewodnik psa', 'Ratownik medyczny', 'Specjalista poszukiwań technicznych', 'Kierowca ratownik'],
+ DSIM: ['Ratownik', 'Chemik', 'Dowódca zespołu', 'Kierowca ratownik'],
+ HCP: ['Operator pompy', 'Ratownik', 'Dowódca zespołu', 'Kierowca ratownik']
+};
+const BR_TEAMS = ['Zespół dowodzenia', 'Zespół logistyczny', 'Pluton A', 'Pluton B'];
+const BOXES = ['Skrzynia medyczna', 'Skrzynia łączności', 'Skrzynia narzędziowa', 'Skrzynia kwaterunkowa'];
+const BOX_ITEMS = ['opatrunki hemostatyczne', 'radiotelefon zapasowy', 'akumulator 12 V', 'filtry do maski', 'piła łańcuchowa', 'śpiwory', 'agregat 2 kW'];
+const OS_NAME = 'asp. Krzysztof Nowacki';
+const brFem = (f) => f.endsWith('a');
+const brSur = (l, f) => brFem(f) ? l.replace(/ski$/, 'ska').replace(/cki$/, 'cka') : l;
+function seeded(str) {
+ let h = 2166136261;
+ for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+ return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; };
+}
+const DATES = ['14.11', '18.11', '21.11', '25.11', '28.11', '30.11', '01.12', '02.12'];
+// Jedna komórka: moduł × województwo.
+function cell(type, voiv) {
+ const r = seeded(type + '|' + voiv), city = (VOIV.find(v => v[0] === voiv) || ['', voiv])[1];
+ const units = voiv === 'wielkopolskie' ? WLKP_UNITS : ['KW PSP ' + city, 'KM PSP ' + city];
+ const n = 34 + Math.floor(r() * 40), people = [];
+ for (let i = 0; i < n; i++) {
+  const f = BR_FIRST[Math.floor(r() * BR_FIRST.length)], l = BR_LAST[Math.floor(r() * BR_LAST.length)];
+  const items = (list, p) => list.map(x => { const done = r() > p; return {label: x, done, date: done ? DATES[Math.floor(r() * DATES.length)] : ''}; });
+  const name = BR_RANKS[Math.floor(r() * BR_RANKS.length)] + ' ' + f + ' ' + brSur(l, f), unit = units[Math.floor(r() * units.length)], fn = BR_FNS[type][Math.floor(r() * BR_FNS[type].length)];
+  people.push({id: type + voiv + i, name, unit, fn, type, doc: items(DOC_ITEMS, 0.035), train: items(trainItems(fn), 0.03)});
+ }
+ if (type === 'GFFFV' && voiv === 'wielkopolskie') {
+  const mk = (list, miss) => list.map((x, i) => ({label: x, done: miss.indexOf(i) < 0, date: miss.indexOf(i) < 0 ? DATES[(i * 3) % DATES.length] : ''}));
+  people.unshift({id: 'os', name: OS_NAME, unit: 'KP PSP Chodzież', fn: 'Operator SDŁ, kierowca', type, doc: mk(DOC_ITEMS, [0, 3]), train: mk(trainItems('Operator SDŁ, kierowca'), [1])});
+ }
+ const slots = [], boxes = [];
+ const ns = Math.floor(r() * 7), nb = Math.floor(r() * 5);
+ for (let i = 0; i < ns; i++) slots.push({team: BR_TEAMS[Math.floor(r() * BR_TEAMS.length)], fn: BR_FNS[type][Math.floor(r() * BR_FNS[type].length)], shift: r() > 0.5 ? 'zespół I' : 'zespół II', unit: units[Math.floor(r() * units.length)], type});
+ for (let i = 0; i < nb; i++) { const b = Math.floor(r() * BOXES.length); boxes.push({name: BOXES[b] + ' ' + 'MŁNK'[b] + '-' + String(1 + Math.floor(r() * 40)).padStart(2, '0'), miss: BOX_ITEMS[Math.floor(r() * BOX_ITEMS.length)], n: 1 + Math.floor(r() * 3), unit: units[Math.floor(r() * units.length)], type}); }
+ const miss = (p, k) => p[k].filter(x => !x.done).length;
+ const all = people.reduce((s, p) => s + p.doc.length + p.train.length, 0), done = people.reduce((s, p) => s + p.doc.length + p.train.length - miss(p, 'doc') - miss(p, 'train'), 0);
+ return {type, voiv, people, slots, boxes, pct: Math.round(done * 100 / all),
+  count: {doc: people.reduce((s, p) => s + miss(p, 'doc'), 0), train: people.reduce((s, p) => s + miss(p, 'train'), 0), slot: slots.length, box: boxes.reduce((s, b) => s + b.n, 0)}};
+}
+const sumCount = (c) => c.doc + c.slot + c.train + c.box;
+const KP_OWN = 'KP PSP Chodzież';
+function scoped(role) {
+ const cells = [];
+ BR_TYPES.forEach(([t]) => PART[t].forEach(v => { if (role === 'kg' || v === 'wielkopolskie') cells.push(cell(t, v)); }));
+ if (role !== 'kp') return cells;
+ const own = (x) => x.unit === KP_OWN;
+ return cells.map(c => ({type: c.type, voiv: c.voiv, people: c.people.filter(own), slots: c.slots.filter(own), boxes: c.boxes.filter(own)}));
+}
+function totals(cells) {
+ const t = {doc: 0, train: 0, slot: 0, box: 0, all: 0, done: 0, people: 0};
+ cells.forEach(c => {
+  c.people.forEach(p => { const m = p.doc.concat(p.train); t.all += m.length; t.done += m.filter(x => x.done).length; t.doc += p.doc.filter(x => !x.done).length; t.train += p.train.filter(x => !x.done).length; if (m.some(x => !x.done)) t.people++; });
+  t.slot += c.slots.length; t.box += c.boxes.reduce((s, b) => s + b.n, 0);
+ });
+ t.pct = t.all ? Math.round(t.done * 100 / t.all) : 100;
+ return t;
+}
+// Braki, poziom 2: osoby, stanowiska i skrzynie. Stałe ROLE i SCOPE wstawia generator.
+const LIMIT = 20;
+const RP = {kg: '', kw: 'kw-', kp: 'kp-'}[ROLE];
+class Component extends DCLogic {
+ constructor(props) { super(props); this.state = {cat: 'doc', mod: 'all', q: '', lim: LIMIT, open: null}; }
+ renderVals() {
+  const s = this.state, self = this;
+  let cells = scoped(ROLE).filter(c => SCOPE.types.indexOf(c.type) >= 0 && c.voiv === 'wielkopolskie');
+  const mods = SCOPE.types.length > 1 ? [['all', 'Wszystkie moduły']].concat(SCOPE.types.map(t => [t, t])) : [];
+  if (s.mod !== 'all') cells = cells.filter(c => c.type === s.mod);
+  const tt = totals(cells);
+  const q = s.q.trim().toLowerCase();
+  let rows = [];
+  if (s.cat === 'doc' || s.cat === 'train') {
+   cells.forEach(c => c.people.forEach(p => {
+    const list = p[s.cat], miss = list.filter(x => !x.done);
+    if (!miss.length) return;
+    rows.push({key: p.id, title: p.name, sub: p.unit + ' · ' + p.type + ' · ' + p.fn, what: miss.map(x => x.label).join(', '),
+     prog: (list.length - miss.length) + ' z ' + list.length, bar: 'width:' + Math.round((list.length - miss.length) * 100 / list.length) + '%',
+     items: list.map(x => ({label: x.label, mark: x.done ? '✓' : '', cls: 'bl-box' + (x.done ? ' on' : ''), date: x.done ? 'odhaczone ' + x.date : 'do uzupełnienia'})),
+     person: true, href: p.id === 'os' ? RP + 'Profil.dc.html' : RP + 'Profil.dc.html'});
+   }));
+  } else if (s.cat === 'slot') {
+   cells.forEach(c => c.slots.forEach((x, i) => rows.push({key: c.type + 's' + i, title: x.team + ' · ' + x.fn, sub: c.type + ' · ' + x.shift + ' · ' + x.unit, what: 'nieobsadzone', prog: '', person: false, slot: true,
+    href: RP + (BR_TYPES.find(b => b[0] === c.type) || ['', ''])[1] + 'Dyzury-obsada.dc.html', items: []})));
+  } else {
+   cells.forEach(c => c.boxes.forEach((x, i) => rows.push({key: c.type + 'b' + i, title: x.name, sub: c.type + ' · ' + x.unit, what: 'brak: ' + x.miss + (x.n > 1 ? ' i ' + (x.n - 1) + ' inne' : ''), prog: '', person: false, slot: false, items: [], href: ''})));
+  }
+  if (q) rows = rows.filter(r => (r.title + ' ' + r.sub + ' ' + r.what).toLowerCase().indexOf(q) >= 0);
+  const shown = rows.slice(0, s.lim);
+  return {
+   cats: CATS.map(([k, l]) => ({label: l, n: String(tt[k]), cls: 'cz-tab' + (s.cat === k ? ' on' : ''), pick: () => self.setState({cat: k, lim: LIMIT, open: null})})),
+   hasMods: mods.length > 0, mods: mods.map(([k, l]) => ({label: l, cls: 'sk-seg' + (s.mod === k ? ' on' : ''), pick: () => self.setState({mod: k, lim: LIMIT, open: null})})),
+   q: s.q, setQ: (e) => self.setState({q: e.target.value, lim: LIMIT}),
+   counter: shown.length + ' z ' + rows.length,
+   rows: shown.map(r => Object.assign({}, r, {isOpen: s.open === r.key, toggle: () => self.setState({open: s.open === r.key ? null : r.key}), arrow: s.open === r.key ? '−' : '+', isBox: !r.person && !r.slot})),
+   none: rows.length === 0,
+   more: rows.length > shown.length, moreLabel: 'Pokaż kolejne ' + Math.min(LIMIT, rows.length - shown.length), showMore: () => self.setState({lim: s.lim + LIMIT}),
+   pct: tt.pct + '%', pctBar: 'width:' + tt.pct + '%', people: String(tt.people)
+  };
+ }
+}
+
+</script>
+</body>
+</html>
