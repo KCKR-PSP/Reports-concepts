@@ -119,9 +119,13 @@
       const focusAt = root.contains(active) ? fields().indexOf(active) : -1;
       const caret = active && typeof active.selectionStart === 'number' ? [active.selectionStart, active.selectionEnd] : null;
       const scope = component.renderVals();
+      // Areas with their own scroll (data-scroll="name") keep their position across re-renders.
+      const kept = {};
+      root.querySelectorAll('[data-scroll]').forEach((el) => { kept[el.dataset.scroll] = el.scrollTop; });
       const fragment = document.createDocumentFragment();
       template.content.childNodes.forEach((child) => build(child, scope, fragment));
       root.replaceChildren(fragment);
+      root.querySelectorAll('[data-scroll]').forEach((el) => { if (kept[el.dataset.scroll]) el.scrollTop = kept[el.dataset.scroll]; });
       if (focusAt >= 0) {
         const again = fields()[focusAt];
         if (again) {

@@ -109,17 +109,145 @@ body.framed #board > *{flex:none;box-shadow:0 1px 2px rgba(28,36,39,.12),0 8px 3
 <div style="display:flex;gap:22px;font-size:13px;color:rgb(255 255 255/.8)"><span><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#10b981;margin-right:6px"></span>Konto aktywne</span><span>Kontakt</span></div>
 </div>
 <div style="position:relative;background:linear-gradient(200deg,#55636a,#8e9ba1);display:flex;align-items:center;justify-content:flex-end;padding-right:56px"><div style="position:absolute;inset:0;background:hsl(200 16% 13%/.4)"></div><nav style="position:absolute;top:32px;right:56px;display:flex;gap:24px;font-size:14px"><span>Email</span><span>Telefon</span></nav><div style="position:relative;width:340px;height:400px;background:#b8c2c6;box-shadow:0 25px 50px -12px rgb(0 0 0/.5)"></div></div>
-</section><div style="background:rgb(255 255 255/.6)"><div style="padding:0 56px 64px"><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Kontakt i organizacja</h2><div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px"><div><div class="lbl">Email</div><div style="font-size:16px;margin-top:3px;">k.nowacki@example.pl</div></div><div><div class="lbl">Telefon</div><div style="font-size:16px;margin-top:3px;">600 214 377</div></div><div><div class="lbl">Stanowisko</div><div style="font-size:16px;margin-top:3px;">Operator SDŁ</div></div><div><div class="lbl">Jednostka</div><div style="font-size:16px;margin-top:3px;">KP PSP Chodzież</div></div></div></div></section><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Zakres terytorialny</h2><div><div style="font-size:20px;font-weight:300">chodzieski</div></div></section><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Dostęp</h2><div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px"><div><div class="lbl">Funkcje</div><div style="font-size:16px;margin-top:3px;">Użytkownik</div></div><div><div class="lbl">Zasoby</div><div style="font-size:16px;margin-top:3px;">Działania międzynarodowe</div></div></div></div></section><section style="padding:32px 0;border-top:1px solid rgb(28 36 39/.12);display:flex;flex-direction:column;gap:18px">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:16px;font-weight:500">Działania międzynarodowe</h2><span class="pillb">Edytuj</span></div>
-<div style="font-size:15px">GFFFV · Operator SDŁ, kierowca ratownik · obecność w listopadzie</div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px"><div><div class="lbl">Paszport ważny do</div><div style="font-size:16px;margin-top:3px;color:#b3261e">2027-01-30</div></div><div><div class="lbl">Test WCT</div><div style="font-size:16px;margin-top:3px;">ważny do 2027-05-10</div></div><div><div class="lbl">Telefon awaryjny</div><div style="font-size:16px;margin-top:3px;">600 214 377</div></div><div><div class="lbl">Braki</div><div style="font-size:16px;margin-top:3px;color:#b3261e">2</div></div></div>
-<a href="kp-profil-dane.html" style="font-size:14px;text-decoration:underline;align-self:flex-start">Wszystkie dane osoby</a>
-</section><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Notatki</h2><div><span style="color:#6b777c">Brak notatek w profilu.</span></div></section></div></div></div></div>
+</section><div style="background:rgb(255 255 255/.6)"><div style="padding:0 56px 64px"><nav class="optabs" style="padding:32px 0 8px"><span class="{{tabPCls}}" onClick="{{tabP}}" style="cursor:pointer">Profil</span><span class="{{tabDCls}}" onClick="{{tabD}}" style="cursor:pointer">Działania międzynarodowe</span></nav><template data-sc="if" value="{{onP}}"><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Kontakt i organizacja</h2><div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px"><div><div class="lbl">Email</div><div style="font-size:16px;margin-top:3px;">k.nowacki@example.pl</div></div><div><div class="lbl">Telefon</div><div style="font-size:16px;margin-top:3px;"><a href="tel:+48600214377" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px" title="Zadzwoń">600 214 377</a></div></div><div><div class="lbl">Stanowisko</div><div style="font-size:16px;margin-top:3px;">Operator SDŁ</div></div><div><div class="lbl">Jednostka</div><div style="font-size:16px;margin-top:3px;">KP PSP Chodzież</div></div></div></div></section><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Zakres terytorialny</h2><div><div style="font-size:20px;font-weight:300">chodzieski</div></div></section><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Dostęp</h2><div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px"><div><div class="lbl">Funkcje</div><div style="font-size:16px;margin-top:3px;">Użytkownik</div></div><div><div class="lbl">Zasoby</div><div style="font-size:16px;margin-top:3px;">Działania międzynarodowe</div></div></div></div></section><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Dokumenty podróży</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px"><div><div class="lbl">Paszport</div><div style="font-size:16px;margin-top:3px;color:#b3261e">EZ 4810337 · do 2027-01-30</div><div style="font-size:13px;margin-top:4px;color:#b3261e">krócej niż 6 mies. przed dyżurem w grudniu 2026</div></div><div><div class="lbl">Organ wydający</div><div style="font-size:16px;margin-top:3px;">Wojewoda Wielkopolski · 2017-01-30</div></div><div><div class="lbl">Nr legitymacji</div><div style="font-size:16px;margin-top:3px;">PSP 04127</div></div><div><div class="lbl">Telefon awaryjny</div><div style="font-size:16px;margin-top:3px;"><a href="tel:+48600214377" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px" title="Zadzwoń">600 214 377</a></div></div></div></section><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Dane osobowe</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px"><div><div class="lbl">Stopień</div><div style="font-size:16px;margin-top:3px;">asp. · SGM</div></div><div><div class="lbl">Urodzenie</div><div style="font-size:16px;margin-top:3px;">1988-03-14 · Piła</div></div><div><div class="lbl">Imię ojca, płeć</div><div style="font-size:16px;margin-top:3px;">Andrzej · mężczyzna</div></div><div><div class="lbl">Adres</div><div style="font-size:16px;margin-top:3px;color:#b3261e">brak</div><div style="font-size:13px;margin-top:4px;color:#b3261e">wymagany do listy wyjazdowej</div></div><div><div class="lbl">Charakter służby</div><div style="font-size:16px;margin-top:3px;">stała</div></div></div></section><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Kwalifikacje i zdrowie</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px"><div><div class="lbl">Języki</div><div style="font-size:16px;margin-top:3px;">angielski B2</div></div><div><div class="lbl">Prawo jazdy</div><div style="font-size:16px;margin-top:3px;">B, C+E</div></div><div><div class="lbl">Uprawnienia</div><div style="font-size:16px;margin-top:3px;">Kurs KPP do 2026-12-01</div></div><div><div class="lbl">Test WCT</div><div style="font-size:16px;margin-top:3px;">ważny do 2027-05-10</div></div><div><div class="lbl">Orzeczenie</div><div style="font-size:16px;margin-top:3px;">ważne do 2027-03-01</div></div></div></section><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Notatki</h2><div><span style="color:#6b777c">Brak notatek w profilu.</span></div></section></template><template data-sc="if" value="{{onD}}"><section style="display:grid;grid-template-columns:12rem minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid rgb(28 36 39/.12)"><h2 style="margin:0;font-size:18px;font-weight:500">Działania międzynarodowe</h2><div style="display:flex;flex-direction:column;gap:28px"><div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><span style="font-size:15px">GFFFV · Operator SDŁ, kierowca ratownik · KW PSP Poznań</span><span class="pillb">Edytuj</span></div><style>
+.szk-row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid rgb(28 36 39/.12)}
+.szk-code{display:inline-flex;align-items:center;justify-content:center;min-width:44px;box-sizing:border-box;padding:3px 8px;border:1px solid #1c2427;font-size:12.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.szk-name{display:flex;flex-direction:column;gap:2px;min-width:0}.szk-name b{font-weight:600;font-size:14.5px}.szk-name small{font-size:12.5px;color:#535f65}
+.szk-meta{font-size:12.5px;color:#535f65}.szk-meta.bad{color:#b3261e}
+.szk-eq{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535f65;white-space:nowrap}
+.szk-x{width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#535f65;font-size:18px}.szk-x:hover{color:#1c2427}
+.szk-q{height:40px;border:1px solid #d3dadd;background:#fff;padding:0 12px;font:14px 'Instrument Sans',sans-serif;color:#1c2427;box-sizing:border-box;width:100%;border-radius:0;flex:none}
+.szk-q:focus{outline:2px solid #1c2427;outline-offset:-2px}
+.szk-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.szk-gh{display:flex;align-items:center;gap:10px;flex:none;min-height:44px;padding:0 10px 0 12px;background:#fff;border:1px solid #d3dadd;font-size:13px;font-weight:600;cursor:pointer;box-sizing:border-box}
+.szk-gh:hover{border-color:#1c2427}.szk-gh.open{background:#1c2427;border-color:#1c2427;color:#fff}
+.szk-gh .n{margin-left:auto;font-weight:400;color:#535f65}.szk-gh.open .n{color:#c5ccd0}.szk-gh .ms{font-size:20px}
+.szk-opt{display:grid;grid-template-columns:22px auto minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;background:#fff;border:1px solid #d3dadd;cursor:pointer;flex:none}
+.szk-opt:hover{border-color:#1c2427}.szk-opt.on{border-color:#1c2427}
+.szk-box{width:20px;height:20px;border:1px solid #1c2427;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#fff}.szk-box.on{background:#1c2427;color:#fff}
+.szk-opt .szk-must{grid-column:3}
+.szk-date{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:8px 12px 10px 46px;margin-top:-7px;background:#fff;border:1px solid #1c2427;border-top:0;font-size:12.5px;color:#535f65}
+.szk-req{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:14px}
+.szk-rq{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #1c2427;background:#fff;font-size:12.5px;color:#535f65}.szk-rq b{color:#1c2427;font-weight:700}
+.szk-rq.bad{border-color:#b3261e;background:#fbeeed;color:#b3261e}.szk-rq.bad b{color:#b3261e}
+.szk-must{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#b3261e;white-space:nowrap}
+.szk-date input{height:32px;border:1px solid #d3dadd;background:#fff;padding:0 8px;font:13px 'Instrument Sans',sans-serif;color:#1c2427;border-radius:0}
+</style><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:8px"><h3 style="margin:0;font-size:14px;font-weight:600">Szkolenia międzynarodowe</h3><span class="pillb" onClick="{{open}}" style="cursor:pointer">Zadeklaruj szkolenie</span></div><div class="lbl" style="padding-bottom:8px">Wymagane dla funkcji: {{reqFn}}</div><div class="szk-req"><template data-sc="for" list="{{reqs}}" as="r" hint-placeholder-count="2"><span class="{{r.cls}}"><b>{{r.code}}</b><span>{{r.st}}</span></span></template></div><template data-sc="for" list="{{mine}}" as="x" hint-placeholder-count="4"><div class="szk-row"><span class="szk-box on" aria-label="ukończone">✓</span><span class="szk-code">{{x.code}}</span><span class="szk-name"><b>{{x.pl}}</b><span class="{{x.metaCls}}">{{x.meta}}</span></span><span class="szk-x" onClick="{{x.del}}" title="Usuń" aria-label="Usuń szkolenie">×</span></div></template><template data-sc="if" value="{{none}}"><span style="font-size:14px;color:#535f65;padding:14px 0;border-top:1px solid rgb(28 36 39/.12)">Brak zadeklarowanych szkoleń</span></template></div></div></section><template data-sc="if" value="{{drOn}}"><div class="scrim" onClick="{{close}}" style="position:fixed"></div><aside class="drawer" style="gap:20px;position:fixed"><div style="display:flex;justify-content:space-between;gap:16px;flex:none"><div><p class="eyebrow">Szkolenia międzynarodowe</p><h2 style="margin:6px 0 0;font-size:24px;font-weight:600">Zadeklaruj szkolenie</h2></div><span onClick="{{close}}" aria-label="Zamknij" style="cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" style="fill:none;stroke:#1c2427;stroke-width:1.5px"></path></svg></span></div><input class="szk-q" value="{{q}}" onChange="{{setQ}}" placeholder="Szukaj: skrót lub nazwa" aria-label="Szukaj szkolenia"><div class="szk-list"><template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="5"><div class="{{g.ghCls}}" onClick="{{g.toggle}}"><span>{{g.name}}</span><span class="n">{{g.n}}</span><span class="ms">{{g.chev}}</span></div><template data-sc="if" value="{{g.open}}"><template data-sc="for" list="{{g.items}}" as="x" hint-placeholder-count="4"><div class="{{x.cls}}" onClick="{{x.pick}}" role="checkbox"><span class="{{x.boxCls}}">{{x.mark}}</span><span class="szk-code">{{x.code}}</span><span class="szk-name"><b>{{x.pl}}</b><small>{{x.en}}</small></span><template data-sc="if" value="{{x.isReq}}"><span class="szk-must">wymagany</span></template></div><template data-sc="if" value="{{x.on}}"><label class="szk-date">Ukończone<input type="month" value="{{x.date}}" onChange="{{x.setDate}}" aria-label="Miesiąc ukończenia"></label></template></template></template></template><template data-sc="if" value="{{noHits}}"><span style="font-size:13px;color:#535f65;padding:12px 0">Brak wyników</span></template></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none"><span style="font-size:13px;color:#535f65">{{pickedLabel}}</span><span style="display:flex;gap:8px"><span class="pillb" onClick="{{close}}" style="cursor:pointer">Anuluj</span><span class="pillp" onClick="{{save}}" style="cursor:pointer">Zapisz</span></span></div></aside></template></template></div></div></div></div>
 </template>
-<script src="../assets/dc-runtime.js?v=0410c0de7c"></script>
+<script src="../assets/dc-runtime.js?v=3d8331fb1f"></script>
 <script>
 
-class Component extends DCLogic { renderVals() { return {}; } }
+// Wymagane szkolenia międzynarodowe według funkcji (wspólne dla profilu, schematu obsady, braków i checklisty).
+// Klucz: kurs wymagany; wartość: kursy, które go spełniają (nowy program i uznawane kursy starego programu).
+const REQ = {'UMI': ['UMI', 'CMI', 'MBC', 'TEC'], 'SEC Online': ['SEC Online'], 'DCC': ['DCC'], 'ODC': ['ODC', 'OPM', 'ODC ADV'], 'TLC': ['TLC', 'HOT']};
+const REQ_LEAD = /^(Dowódca|Zastępca|Oficer łącznikowy)/;
+const REQ_TOP = /^(Dowódca grupy|Dowódca modułu|Zastępca dowódcy)/;
+function trainReq(fn) {
+ const r = ['UMI', 'SEC Online'];
+ if (REQ_LEAD.test(fn)) r.push('DCC');
+ if (REQ_TOP.test(fn)) r.push('ODC', 'TLC');
+ return r;
+}
+const reqName = (k) => k + (REQ[k].length > 1 ? ' (lub ' + REQ[k].filter(x => x !== k).join(', ') + ')' : '');
+const reqLabel = (k) => 'Kurs ' + reqName(k);
+const reqBy = (k, codes) => REQ[k].find(c => codes.indexOf(c) >= 0) || '';
+const trainMissing = (fn, codes) => trainReq(fn).filter(k => !reqBy(k, codes));
+// Profil: deklaracja odbytych szkoleń międzynarodowych ze słownika (UCPM nowy i stary program, kursy specjalistyczne, ćwiczenia, inne).
+const SZK = [
+ ['Nowy program UCPM', [
+  ['UMI', 'Union Mechanism Introduction Course', 'Kurs wprowadzający do Unijnego Mechanizmu Ochrony Ludności'],
+  ['SEC Online', 'Safety and Security Course', 'Kurs online dotyczący bezpieczeństwa podczas misji'],
+  ['ODC', 'Operational Deployment Course', 'Kurs przygotowujący do udziału w misji operacyjnej'],
+  ['ODC ADV', 'Operational Deployment Course Advanced', 'Zaawansowany kurs przygotowujący do udziału w misji'],
+  ['DCC', 'Deployable Capacities Course', 'Kurs przygotowujący personel modułów i innych zdolności reagowania do udziału w misjach'],
+  ['TLC', 'Team Leadership Course', 'Kurs kierowania zespołem podczas misji'],
+  ['SEC ADV', 'Safety and Security Course Advanced', 'Zaawansowany kurs bezpieczeństwa'],
+  ['IMC ADV', 'Information Management Course Advanced', 'Zaawansowany kurs zarządzania informacją'],
+  ['MRS', 'Mechanism Refresher Seminar', 'Seminarium przypominające dla ekspertów UCPM'],
+  ['NAT', 'Mechanism Introduction Course for National Civil Protection and Disaster Management Staff', 'Kurs wprowadzający dla krajowego personelu ochrony ludności i zarządzania kryzysowego'],
+  ['NCP', 'Mechanism Introduction Course for National Authorities UCPM Contacts', 'Kurs dla krajowych punktów kontaktowych UCPM'],
+  ['OIC', 'Operational Integration Course', 'Kurs współpracy operacyjnej przy przyjmowaniu pomocy międzynarodowej'],
+  ['EUD', 'Mechanism Introduction Course for EU Delegations and ECHO Offices Staff', 'Kurs wprowadzający dla personelu delegatur UE i biur DG ECHO']]],
+ ['Stary program UCPM', [
+  ['CMI', 'Union Civil Protection Mechanism Introduction Course', 'Kurs wprowadzający do Unijnego Mechanizmu Ochrony Ludności', 'UMI'],
+  ['MBC', 'Modules Basic Course', 'Podstawowy kurs dla kluczowego personelu modułów ochrony ludności', 'UMI'],
+  ['TEC', 'Technical Expert Course', 'Kurs dla ekspertów technicznych', 'UMI'],
+  ['TEC MI', 'Technical Expert Course for Maritime Incidents', 'Kurs dla ekspertów technicznych ds. zdarzeń na morzu'],
+  ['OPM', 'Operational Management Course', 'Kurs zarządzania operacyjnego', 'ODC'],
+  ['SMC', 'Staff Management Course', 'Kurs organizacji i zarządzania pracą sztabu', 'ODC ADV'],
+  ['SEC', 'Security Course', 'Kurs bezpieczeństwa podczas misji', 'SEC ADV'],
+  ['AMC', 'Assessment Mission Course', 'Kurs prowadzenia misji oceniających', 'ODC ADV'],
+  ['CND', 'Course on Negotiation and Decision-Making', 'Kurs negocjacji i podejmowania decyzji', 'TLC (z HLC)'],
+  ['HLC', 'High Level Coordination Course', 'Kurs koordynacji na szczeblu strategicznym', 'TLC (z CND)'],
+  ['SME', 'Seminar for Mechanism Experts', 'Seminarium doskonalące dla ekspertów mechanizmu', 'MRS'],
+  ['HOT', 'Head of Team Course', 'Kurs dla kierowników zespołów', 'TLC'],
+  ['IMC', 'Information Management Course', 'Kurs zarządzania informacją'],
+  ['ICC', 'International Coordination Course', 'Kurs koordynacji międzynarodowej'],
+  ['OPM-R', 'Operational Management Refresher Course', 'Kurs przypominający z zarządzania operacyjnego'],
+  ['HLC-R', 'High Level Coordination Refresher Course', 'Kurs przypominający z koordynacji strategicznej'],
+  ['OSIC', 'On-site Integration Course', 'Kurs współpracy i integracji działań na miejscu zdarzenia'],
+  ['BAT', 'Burns Assessment Team Training Course', 'Szkolenie zespołów oceniających stan osób z oparzeniami']]],
+ ['Kursy specjalistyczne', [
+  ['UCC', 'USAR Coordination Cell Course', 'Kurs koordynacji działań miejskich grup poszukiwawczo-ratowniczych'],
+  ['EMTCC', 'Emergency Medical Team Coordination Cell Course', 'Kurs koordynacji ratunkowych zespołów medycznych'],
+  ['EET', 'Environmental Emergency Training Course', 'Kurs reagowania na awarie i katastrofy środowiskowe'],
+  ['LRT / LOG', 'Logistics Response Team Course', 'Kurs logistyki działań ratowniczych i humanitarnych']]],
+ ['Kursy ONZ', [
+  ['BSAFE', 'UN BSAFE Security Awareness Course (UNDSS)', 'Kurs online ONZ ze świadomości bezpieczeństwa, zastąpił BSITF i ASITF; certyfikat bezterminowy']]],
+ ['Ćwiczenia', [
+  ['TTX', 'Table-Top Exercise', 'Ćwiczenie sztabowe oparte na scenariuszu'],
+  ['ModEX TTX', 'EU MODEX Table-Top Exercise', 'Unijne ćwiczenia modułów: ćwiczenie sztabowe'],
+  ['ModEX FX', 'EU MODEX Field Exercise', 'Unijne ćwiczenia modułów: ćwiczenie terenowe']]],
+ ['Inne kwalifikacje', [
+  ['NWCG FFT2', 'National Wildfire Coordinating Group – Firefighter Type 2 (Crewmember)', 'Strażak typu 2, członek zespołu gaszącego pożary roślinności (standard NWCG)'],
+  ['Pilot UAV', 'Unmanned Aerial Vehicle Pilot', 'Pilot bezzałogowego statku powietrznego (BSP)']]]
+];
+const SZK_BY = {};
+SZK.forEach(([g, items]) => items.forEach(x => { SZK_BY[x[0]] = {code: x[0], en: x[1], pl: x[2], eq: x[3] || '', group: g}; }));
+const MY_FN = 'Operator SDŁ, kierowca';
+const MONTH = (d) => d ? d.slice(5, 7) + '.' + d.slice(0, 4) : '';
+class Component extends DCLogic {
+ constructor(props) {
+  super(props);
+  this.state = {mine: {'MBC': '2021-05', 'SEC': '2022-10', 'ODC': '2024-11', 'ModEX FX': '2025-06', 'NWCG FFT2': '2023-08'}, draft: null, q: '', open: {'Nowy program UCPM': true}, tab: 'd'};
+ }
+ renderVals() {
+  const s = this.state, self = this;
+  const codes = Object.keys(s.mine).sort((a, b) => SZK.findIndex(g => g[1].some(x => x[0] === a)) - SZK.findIndex(g => g[1].some(x => x[0] === b)) || (s.mine[b] || '').localeCompare(s.mine[a] || ''));
+  const mine = codes.map(c => {
+   const x = SZK_BY[c], d = s.mine[c];
+   return {code: c, pl: x.pl, meta: (d ? 'ukończone ' + MONTH(d) : 'bez daty ukończenia') + ' · ' + x.group, metaCls: 'szk-meta' + (d ? '' : ' bad'),
+    del: () => { const m = Object.assign({}, s.mine); delete m[c]; self.setState({mine: m}); }};
+  });
+  const have = Object.keys(s.mine), missing = trainMissing(MY_FN, have);
+  const reqs = trainReq(MY_FN).map(k => { const by = reqBy(k, have); return {code: k, st: by ? (by === k ? '✓' : '✓ ' + by) : 'brak', cls: 'szk-rq' + (by ? '' : ' bad')}; });
+  const dr = s.draft, q = s.q.trim().toLowerCase();
+  const groups = SZK.map(([g, items]) => {
+   const list = items.filter(x => !q || (x[0] + ' ' + x[1] + ' ' + x[2]).toLowerCase().indexOf(q) >= 0);
+   const open = !!q || !!s.open[g];
+   const picked = items.filter(x => dr && x[0] in dr).length;
+   return {name: g, n: (picked ? picked + ' z ' : '') + items.length, show: list.length > 0, open, chev: open ? 'expand_less' : 'expand_more', ghCls: 'szk-gh' + (open ? ' open' : ''),
+    toggle: () => { const o = Object.assign({}, s.open); o[g] = !open; self.setState({open: o}); },
+    items: list.map(x => {
+     const on = !!dr && x[0] in dr;
+     return {code: x[0], en: x[1], pl: x[2], isReq: missing.indexOf(x[0]) >= 0, on, mark: on ? '✓' : '', cls: 'szk-opt' + (on ? ' on' : ''), boxCls: 'szk-box' + (on ? ' on' : ''), date: on ? dr[x[0]] : '',
+      pick: () => { const d = Object.assign({}, dr); if (on) delete d[x[0]]; else d[x[0]] = ''; self.setState({draft: d}); },
+      setDate: (e) => { const d = Object.assign({}, dr); d[x[0]] = e.target.value; self.setState({draft: d}); }};
+    })};
+  });
+  return {
+   onP: s.tab === 'p', onD: s.tab === 'd', tabPCls: 'optab' + (s.tab === 'p' ? ' on' : ''), tabDCls: 'optab' + (s.tab === 'd' ? ' on' : ''),
+   tabP: () => self.setState({tab: 'p'}), tabD: () => self.setState({tab: 'd'}),
+   reqs, reqFn: MY_FN, mine, none: mine.length === 0, mineCount: String(mine.length),
+   open: () => self.setState({draft: Object.assign({}, s.mine), q: ''}),
+   drOn: !!dr, close: () => self.setState({draft: null}),
+   save: () => self.setState({mine: dr, draft: null}),
+   q: s.q, setQ: (e) => self.setState({q: e.target.value}),
+   groups: groups.filter(g => g.show), noHits: groups.every(g => !g.show),
+   pickedLabel: 'Wybrane: ' + (dr ? Object.keys(dr).length : 0)
+  };
+ }
+}
 
 (function () {
   const props = {};
