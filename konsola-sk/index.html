@@ -1,0 +1,1485 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konsola SK KG PSP</title>
+<meta name="claude:search" content="Klikalna makieta konsoli dyspozytorskiej stanowiska kierowania: kolejka połączeń, rozmowa, zawieszanie, przekazywanie, konferencja, radio z PTT, nagrania i notatki. Wybór widoku lub kroku scenariusza z listy u góry. Monochromatyczny układ ekranu dotykowego 1920×1080 z trybem nocnym.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sk{--bg:#ebeef0;--card:#ffffff;--fg:#1c2427;--mut:#535f65;--line:#d3dadd;--soft:#e1e6e9;--warn:#b42318;font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif;color:var(--fg);background:var(--bg);font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+.sk.dark{--bg:#121518;--card:#1a1f23;--fg:#e6ecee;--mut:#a9b3b8;--line:#363d43;--soft:#242a2f;--warn:#ff8a80}
+.sk *{box-sizing:border-box}
+.sk p,.sk h1,.sk h2,.sk h3,.sk dl,.sk dd{margin:0}
+.sk button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;border-radius:0}
+.sk input,.sk textarea{font:inherit;color:inherit;border-radius:0}
+.sk button:focus-visible,.sk input:focus-visible,.sk textarea:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.sk .t{font-variant-numeric:tabular-nums}
+.sk .m{color:var(--mut)}
+.sk .sec{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.sk .src{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.sk .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sk .ico.l{width:28px;height:28px}
+.sk .ico.s{width:18px;height:18px}
+.sk .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.sk .vh{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding-bottom:14px;border-bottom:1px solid var(--line);flex:none}
+.sk .vh h2{font-size:28px;font-weight:600;letter-spacing:-.01em}
+.sk .solid{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;background:var(--fg);color:var(--bg);font-size:15px;font-weight:600;white-space:nowrap}
+.sk .solid:hover{opacity:.86}
+.sk .ol{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border:1px solid var(--line);font-size:15px;font-weight:600;white-space:nowrap}
+.sk .ol:hover{border-color:var(--fg)}
+.sk .ol[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sk .sm{min-height:40px;padding:0 14px;font-size:14px;gap:8px}
+.sk .solid:disabled,.sk .ol:disabled,.sk .act:disabled{opacity:.35;cursor:default}
+.sk .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.sk .cnt.z{background:none;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.sk .tab{margin:0 52px -1px 0;border-bottom:3px solid transparent;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:inline-flex;align-items:center;gap:10px}
+.sk .tab:hover{color:var(--fg)}
+.sk .tab[aria-current="page"]{color:var(--fg);border-bottom-color:var(--fg)}
+.sk .tab2{height:48px;margin:0 34px -1px 0;border-bottom:2px solid transparent;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.sk .tab2:hover{color:var(--fg)}
+.sk .tab2[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.sk .seg{min-height:44px;padding:0 18px;border:1px solid var(--line);font-size:14px;font-weight:600;margin-left:-1px;white-space:nowrap}
+.sk .seg:first-child{margin-left:0}
+.sk .seg[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);position:relative}
+.sk .card{background:var(--card);border:1px solid var(--line)}
+.sk .sel{box-shadow:inset 0 0 0 2px var(--fg)}
+.sk .tile{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:10px 14px;min-width:0;text-align:left}
+.sk .tile:hover{border-color:var(--fg)}
+.sk .tile.ring{box-shadow:inset 0 0 0 2px var(--fg)}
+.sk .tile.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sk .tile.on .m,.sk .tile.on .src{color:var(--bg);opacity:.78}
+.sk .tile.on .dot{background:var(--bg)}
+.sk .free{background:var(--soft);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:14px;min-width:0}
+.sk .dot{width:8px;height:8px;background:var(--fg);display:inline-block;flex:none}
+.sk .dot.bad{background:var(--warn)}
+.sk .dot.o{background:none;box-shadow:inset 0 0 0 1.5px var(--fg)}
+.sk .dot.x{background:var(--line)}
+.sk .blink{animation:skb 1.1s ease-in-out infinite}
+@keyframes skb{0%,100%{opacity:1}50%{opacity:.2}}
+.sk .row{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);width:100%;text-align:left}
+.sk .li{display:flex;align-items:center;gap:16px;padding:0 16px;border-top:1px solid var(--line);width:100%;text-align:left}
+.sk .li:hover{background:var(--soft)}
+.sk .li.sel{background:var(--card)}
+.sk .key{background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;min-height:0}
+.sk .key small{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--mut);min-width:30px;text-align:left}
+.sk .key:hover{border-color:var(--fg)}
+.sk .key:active,.sk .tile:active,.sk .ol:active{background:var(--soft)}
+.sk .act{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);font-size:16px;font-weight:600;background:var(--card);padding:0 10px}
+.sk .act span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk .act:hover{border-color:var(--fg)}
+.sk .act[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sk .act[aria-pressed="true"] .m{color:var(--bg);opacity:.78}
+.sk .act.end{background:var(--warn);color:var(--bg);border-color:var(--warn);flex:none;width:260px}
+.sk .field{display:flex;align-items:center;gap:12px;height:52px;padding:0 16px;background:var(--card);border:1px solid var(--line);flex:none}
+.sk .field input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:16px;height:100%;padding:0}
+.sk .field input::placeholder,.sk .ta::placeholder{color:var(--mut);opacity:1}
+.sk .field:focus-within{border-color:var(--fg)}
+.sk .lv{display:inline-flex;gap:2px;align-items:center}
+.sk .lv i{display:block;width:6px;height:10px;background:var(--line)}
+.sk .lv i.f{background:var(--fg)}
+.sk .wf{display:flex;align-items:center;gap:2px;height:96px;flex:none}
+.sk .wf i{display:block;width:3px;background:var(--line);flex:none}
+.sk .wf i.p{background:var(--fg)}
+.sk .rng{-webkit-appearance:none;appearance:none;height:4px;background:var(--line);flex:1;min-width:0;margin:0;accent-color:var(--fg)}
+.sk .rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:var(--fg);border:0;border-radius:0;cursor:pointer}
+.sk .rng::-moz-range-thumb{width:22px;height:22px;background:var(--fg);border:0;border-radius:0}
+.sk .ta{width:100%;border:1px solid var(--line);background:var(--card);padding:14px 16px;font-size:17px;line-height:1.5;resize:none;outline:none}
+.sk .ta:focus{border-color:var(--fg)}
+.sk .chip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid currentColor;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;flex:none}
+.sk .tgt{display:inline-flex;align-items:center;justify-content:center;background:var(--fg);color:var(--bg);font-size:14px;font-weight:600;flex:none}
+.sk .ptt{display:flex;align-items:center;gap:16px;width:100%;height:76px;padding:0 20px;border:2px solid var(--fg);background:var(--card);flex:none;user-select:none;-webkit-user-select:none;touch-action:none}
+.sk .ptt.tx{background:var(--fg);color:var(--bg)}
+.sk .chk{width:28px;height:28px;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sk .chk .ico{opacity:0}
+.sk .chk.y{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sk .chk.y .ico{opacity:1}
+.sk .dl{display:grid;grid-template-columns:170px minmax(0,1fr)}
+.sk .dl dt,.sk .dl dd{padding:10px 0;border-top:1px solid var(--line);font-size:16px;min-width:0}
+.sk .dl dt{color:var(--mut)}
+.sk .dl dd{font-weight:600}
+.sk .bub{max-width:72%;padding:12px 16px;border:1px solid var(--line)}
+.sk .bub.me{align-self:flex-end;background:var(--soft);border-color:var(--soft)}
+.sk .bub.in{align-self:flex-start}
+.sk .alarm{display:flex;align-items:center;gap:18px;padding:16px 22px;border:2px solid var(--warn);color:var(--warn);flex:none}
+.sk .wbtn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;background:var(--warn);color:var(--bg);font-size:15px;font-weight:600;white-space:nowrap}
+.sk .toast{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:14px 22px;font-size:15px;font-weight:600;white-space:nowrap;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+</style>
+<style>
+html,body{margin:0;height:100%;background:#0f1214;overflow:hidden}
+#bar{height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px;background:#0f1214;color:#a9b3b8;font:500 13px/1 'Instrument Sans',ui-sans-serif,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#bar label{display:flex;align-items:center;gap:12px}
+#bar select{height:30px;min-width:300px;padding:0 10px;border:1px solid #363d43;border-radius:0;background:#1a1f23;color:#e6ecee;font:500 14px 'Instrument Sans',ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#bar select:focus-visible{outline:2px solid #e6ecee;outline-offset:2px}
+#wrap{position:absolute;top:44px;left:0;right:0;bottom:0;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+</style>
+</head>
+<body>
+<div id="bar">
+<span>Konsola SK KG PSP</span>
+<label>Widok
+<select id="view" aria-label="Widok startowy">
+<option value="glowna">Główna</option>
+<option value="kolejka">Kolejka</option>
+<option value="polaczenie-przychodzace">Połączenie przychodzące</option>
+<option value="panel-rozmowy">Panel rozmowy</option>
+<option value="kontakty">Kontakty</option>
+<option value="kontakty-sk-kw">Kontakty SK KW</option>
+<option value="wybierz-numer">Wybierz numer</option>
+<option value="radio">Radio</option>
+<option value="radio-indywidualne">Radio indywidualne</option>
+<option value="komunikat-do-wielu-grup">Komunikat do wielu grup</option>
+<option value="nagrania">Nagrania</option>
+<option value="zespol">Zespół</option>
+<option value="nadzor-dok">Nadzór DOK</option>
+<option value="komunikaty">Komunikaty</option>
+<option value="awaria-rejestratora">Awaria rejestratora</option>
+<option value="przekaz">Przekaż</option>
+<option value="konsultacja">Konsultacja</option>
+<option value="konferencja">Konferencja</option>
+<option value="notatka">Notatka</option>
+<option value="krok-1-zgloszenie">Krok 1 · Zgłoszenie</option>
+<option value="krok-2-konsultacja-z-dok">Krok 2 · Konsultacja z DOK</option>
+<option value="krok-3-konferencja">Krok 3 · Konferencja</option>
+<option value="krok-4-radio-do-wielu-grup">Krok 4 · Radio do wielu grup</option>
+<option value="krok-5-rcb-w-trakcie-konferencji">Krok 5 · RCB w trakcie konferencji</option>
+<option value="krok-6-awaria-rejestratora">Krok 6 · Awaria rejestratora</option>
+<option value="krok-7-notatka-i-swd">Krok 7 · Notatka i SWD</option>
+<option value="krok-8-nadzor-dok">Krok 8 · Nadzór DOK</option>
+<option value="krok-9-odsluch-zgloszenia">Krok 9 · Odsłuch zgłoszenia</option>
+</select>
+</label>
+</div>
+<div id="wrap"><div id="stage"></div></div>
+<template id="tpl">
+<div class="sk {{ dk }}" style="width: 1920px; height: 1080px; position: relative; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="height: 60px; flex: none; display: flex; align-items: center; gap: 24px; padding: 0 28px; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: baseline; gap: 14px; white-space: nowrap">
+<h1 style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em">SK KG PSP</h1>
+<p class="m" style="font-size: 15px">Stanowisko 02</p>
+</div>
+<div style="flex: 1; display: flex; justify-content: center; gap: 24px">
+<sc-for list="{{ svc }}" as="v" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: {{ v.color }}"><i class="dot {{ v.cls }}"></i>{{ v.label }}</span>
+</sc-for>
+</div>
+<button type="button" class="ol sm" onClick="{{ toggleDev }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.headset }}"></path></svg>{{ devLabel }}</button>
+<button type="button" class="ol sm" style="width: 44px; padding: 0" aria-label="{{ darkLabel }}" title="{{ darkLabel }}" onClick="{{ toggleDark }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ darkIcon }}"></path></svg></button>
+<span class="t" style="font-size: 28px; font-weight: 600; min-width: 122px; text-align: right">{{ clock }}</span>
+</header>
+
+<nav aria-label="Zakładki konsoli" style="height: 60px; flex: none; display: flex; align-items: stretch; padding: 0 28px; border-bottom: 1px solid var(--line)">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+<button type="button" class="tab" aria-current="{{ t.cur }}" onClick="{{ t.go }}">{{ t.label }}<sc-if value="{{ t.hasN }}" hint-placeholder-val="{{ false }}"><span class="cnt">{{ t.n }}</span></sc-if></button>
+</sc-for>
+<span style="flex: 1"></span>
+<div style="display: flex; align-items: center"><button type="button" class="ol sm" aria-pressed="{{ focusP }}" onClick="{{ toggleFocus }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.focus }}"></path></svg>Koncentracja</button></div>
+</nav>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+<aside aria-label="Rozmowa, zawieszone i radio" style="width: 440px; flex: none; padding: 16px 24px 20px 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 22px">
+
+<sc-if value="{{ leftCall }}" hint-placeholder-val="{{ true }}">
+<section aria-label="Rozmowa" style="flex: none">
+<sc-if value="{{ hasActive }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ openPanel }}" style="display: block; width: 100%; padding: 6px 0 18px; border-bottom: 1px solid var(--line)">
+<span style="display: flex; justify-content: space-between; align-items: center"><span class="sec">{{ L.title }}</span><span class="t" style="font-size: 24px; font-weight: 600">{{ L.time }}</span></span>
+<span class="nm" style="display: block; font-size: 30px; line-height: 1.2; margin-top: 8px">{{ L.name }}</span>
+<span class="m t" style="display: block; font-size: 17px; margin-top: 2px">{{ L.num }}</span>
+</button>
+</sc-if>
+<sc-if value="{{ noActive }}" hint-placeholder-val="{{ false }}"><p class="m" style="height: 116px; padding-top: 10px; font-size: 17px; border-bottom: 1px solid var(--line)">Brak rozmowy</p></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ leftQueue }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Przychodzące" style="flex: none">
+<div class="hd"><span class="sec">Przychodzące</span><span class="cnt {{ qz }}">{{ qn }}</span></div>
+<sc-for list="{{ qTop }}" as="c" hint-placeholder-count="4">
+<div class="row" style="height: 60px">
+<button type="button" class="nm" style="flex: 1; min-width: 0; font-size: 17px" onClick="{{ c.peek }}">{{ c.name }}</button>
+<span class="t m" style="font-size: 16px">{{ c.wait }}</span>
+<button type="button" class="solid sm" style="width: 48px; min-height: 44px; padding: 0" aria-label="Odbierz: {{ c.name }}" onClick="{{ c.answer }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.phone }}"></path></svg></button>
+</div>
+</sc-for>
+<sc-if value="{{ qEmpty }}" hint-placeholder-val="{{ false }}"><p class="m" style="padding: 16px 0; border-top: 1px solid var(--line)">Brak połączeń</p></sc-if>
+</section>
+</sc-if>
+
+<section aria-label="Zawieszone" style="flex: none">
+<div class="hd"><span class="sec">Zawieszone</span><span class="cnt {{ hz }}">{{ hn }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px">
+<sc-for list="{{ held2 }}" as="h" hint-placeholder-count="2">
+<sc-if value="{{ h.has }}" hint-placeholder-val="{{ true }}"><button type="button" class="tile" style="height: 84px" aria-label="Wznów: {{ h.name }}" onClick="{{ h.resume }}">
+<span class="nm" style="display: block; width: 100%; font-size: 17px">{{ h.name }}</span>
+<span style="display: flex; align-items: center; justify-content: space-between; width: 100%"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.play }}"></path></svg><span class="t" style="font-size: 16px; font-weight: 600">{{ h.time }}</span></span>
+</button></sc-if>
+<sc-if value="{{ h.free }}" hint-placeholder-val="{{ false }}"><div class="free" style="height: 84px"></div></sc-if>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Radio TETRA" style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div class="hd"><span class="sec">Radio</span></div>
+<sc-for list="{{ rLeft }}" as="r" hint-placeholder-count="3">
+<div class="row" style="height: 58px; gap: 10px">
+<button type="button" style="flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 12px" aria-label="Ustaw PTT: {{ r.short }}" onClick="{{ r.pick }}"><i class="dot {{ r.dotCls }}"></i><span class="nm" style="font-size: 17px">{{ r.short }}</span><sc-if value="{{ r.rxNow }}" hint-placeholder-val="{{ false }}"><span class="lv" aria-hidden="true"><sc-for list="{{ lv }}" as="b" hint-placeholder-count="16"><i class="{{ b }}"></i></sc-for></span></sc-if></button>
+<sc-if value="{{ r.isTx }}" hint-placeholder-val="{{ false }}"><span class="tgt" style="height: 28px; padding: 0 10px; font-size: 12px; letter-spacing: 0.08em">PTT</span></sc-if>
+<button type="button" class="ol sm" style="width: 44px; min-height: 44px; padding: 0" aria-pressed="{{ r.listen }}" aria-label="{{ r.listenLabel }}" onClick="{{ r.toggle }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ r.spk }}"></path></svg></button>
+</div>
+</sc-for>
+<span style="flex: 1"></span>
+<button type="button" class="ptt {{ pttCls }}" aria-label="PTT: przytrzymaj, aby nadawać" onPointerDown="{{ pttDown }}" onPointerUp="{{ pttUp }}" onPointerLeave="{{ pttUp }}">
+<svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.mic }}"></path></svg>
+<span style="font-size: 22px; font-weight: 700; letter-spacing: 0.06em">PTT</span>
+<span class="nm" style="flex: 1; min-width: 0; text-align: right; font-size: 17px">{{ pttTarget }}</span>
+</button>
+</section>
+</aside>
+
+<main style="flex: 1; min-width: 0; padding: 20px 28px 20px 24px; display: flex; flex-direction: column">
+
+<sc-if value="{{ show.home }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 28px">
+<section aria-label="Połączenia przychodzące" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ cols }}" as="k" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; min-width: 0">
+<button type="button" style="height: 40px; width: 100%; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--fg)" onClick="{{ openQueue }}"><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">{{ k.label }}</span><span class="cnt {{ k.z }}">{{ k.n }}</span></button>
+<sc-if value="{{ k.has }}" hint-placeholder-val="{{ true }}">
+<div class="card" style="height: 132px; margin-top: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between">
+<button type="button" class="nm" style="width: 100%; font-size: 23px" onClick="{{ k.c.peek }}">{{ k.c.name }}</button>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span class="t" style="display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600"><i class="dot blink"></i>{{ k.c.wait }}</span>
+<button type="button" class="solid" style="min-height: 52px; width: 150px" onClick="{{ k.c.answer }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.phone }}"></path></svg>Odbierz</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ k.none }}" hint-placeholder-val="{{ false }}"><p class="m" style="height: 132px; margin-top: 10px; padding-top: 16px">Brak</p></sc-if>
+</div>
+</sc-for>
+</section>
+
+<div style="flex: 1; min-height: 0; display: flex; gap: 28px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<section aria-label="Szybkie wybieranie" style="flex: none">
+<p class="sec" style="padding-bottom: 12px">Szybkie wybieranie</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ speed }}" as="s" hint-placeholder-count="12">
+<button type="button" class="tile {{ s.cls }}" style="height: 76px; justify-content: center; gap: 4px" onClick="{{ s.go }}">
+<span class="nm" style="display: block; width: 100%; font-size: 19px">{{ s.name }}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; min-height: 18px; font-size: 13px; font-weight: 700"><sc-if value="{{ s.ring }}" hint-placeholder-val="{{ false }}"><i class="dot blink"></i></sc-if>{{ s.badge }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+<section aria-label="Ostatnie połączenia" style="flex: 1; min-height: 0">
+<p class="sec" style="padding-bottom: 8px">Ostatnie</p>
+<sc-for list="{{ recent }}" as="r" hint-placeholder-count="3">
+<div class="row" style="height: 56px">
+<svg class="ico m" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ r.icon }}"></path></svg>
+<span class="t m" style="width: 80px; flex: none; font-size: 15px">{{ r.time }}</span>
+<span class="nm" style="flex: 1; min-width: 0; font-size: 17px">{{ r.name }}</span>
+<span class="t" style="width: 60px; flex: none; font-size: 16px; font-weight: 600">{{ r.dur }}</span>
+<button type="button" class="ol sm" style="width: 44px; min-height: 44px; padding: 0" aria-label="Odsłuchaj: {{ r.name }}" title="Odsłuchaj" onClick="{{ r.play }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.play }}"></path></svg></button>
+<button type="button" class="ol sm" style="width: 44px; min-height: 44px; padding: 0" aria-label="{{ r.againLabel }}: {{ r.name }}" title="{{ r.againLabel }}" onClick="{{ r.again }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ r.againIcon }}"></path></svg></button>
+</div>
+</sc-for>
+</section>
+</div>
+
+<section aria-label="Klawiatura" style="width: 360px; flex: none; display: flex; flex-direction: column">
+<div class="field" style="height: 60px">
+<input class="t" style="font-size: 24px; letter-spacing: 0.06em" value="{{ dial }}" onChange="{{ onDial }}" placeholder="Numer" aria-label="Numer telefonu">
+<button type="button" aria-label="Usuń ostatnią cyfrę" onClick="{{ delDigit }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.bksp }}"></path></svg></button>
+</div>
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="12"><button type="button" class="key" onClick="{{ k.go }}">{{ k.d }}</button></sc-for>
+</div>
+<button type="button" class="solid" style="min-height: 60px; font-size: 17px" disabled="{{ dialEmpty }}" onClick="{{ dialNow }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.phone }}"></path></svg>Połącz</button>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.kolejka }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="vh"><h2>Kolejka</h2><div style="display: flex; align-items: center; gap: 16px"><div role="group" aria-label="Układ kolejki" style="display: flex"><button type="button" class="seg" aria-pressed="{{ qBySrcP }}" onClick="{{ setQSrc }}">Źródło</button><button type="button" class="seg" aria-pressed="{{ qByTimeP }}" onClick="{{ setQTime }}">Czas oczekiwania</button></div><button type="button" class="ol" onClick="{{ back }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć</button></div></div>
+<sc-if value="{{ qBySrc }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start">
+<sc-for list="{{ cols }}" as="k" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="height: 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--fg)"><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">{{ k.label }}</span><span class="cnt {{ k.z }}">{{ k.n }}</span></div>
+<sc-for list="{{ k.all }}" as="c" hint-placeholder-count="2">
+<div class="card" style="height: 132px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between">
+<button type="button" class="nm" style="width: 100%; font-size: 23px" onClick="{{ c.peek }}">{{ c.name }}</button>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span class="t" style="display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600"><i class="dot blink"></i>{{ c.wait }}</span>
+<button type="button" class="solid" style="min-height: 52px; width: 150px" onClick="{{ c.answer }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.phone }}"></path></svg>Odbierz</button>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ k.none }}" hint-placeholder-val="{{ false }}"><p class="m" style="padding-top: 6px">Brak</p></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ qByTime }}" hint-placeholder-val="{{ false }}">
+<div>
+<sc-for list="{{ qAll }}" as="c" hint-placeholder-count="8">
+<div class="row" style="height: 72px; gap: 24px">
+<span class="t" style="width: 110px; flex: none; display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600"><i class="dot blink"></i>{{ c.wait }}</span>
+<button type="button" class="nm" style="flex: 1; min-width: 0; font-size: 21px" onClick="{{ c.peek }}">{{ c.name }}</button>
+<span class="src" style="width: 140px; flex: none">{{ c.srcLabel }}</span>
+<button type="button" class="solid" style="min-height: 52px; width: 150px" onClick="{{ c.answer }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.phone }}"></path></svg>Odbierz</button>
+</div>
+</sc-for>
+<sc-if value="{{ qEmpty }}" hint-placeholder-val="{{ false }}"><p class="m" style="padding: 18px 0">Brak połączeń</p></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.podglad }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 24px">
+<div class="vh"><h2>Połączenie przychodzące</h2><button type="button" class="ol" onClick="{{ back }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć</button></div>
+<sc-if value="{{ pk.has }}" hint-placeholder-val="{{ true }}">
+<div class="card" style="max-width: 980px; padding: 36px 40px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px">
+<div style="min-width: 0">
+<p class="src">{{ pk.srcLabel }}</p>
+<p class="nm" style="font-size: 52px; line-height: 1.15; margin-top: 8px">{{ pk.name }}</p>
+<p class="t" style="font-size: 22px; margin-top: 6px">{{ pk.num }}</p>
+<p class="m" style="font-size: 18px; margin-top: 4px">{{ pk.place }}</p>
+</div>
+<span class="t" style="display: inline-flex; align-items: center; gap: 12px; font-size: 36px; font-weight: 600"><i class="dot blink"></i>{{ pk.wait }}</span>
+</div>
+<div style="display: flex; gap: 12px">
+<button type="button" class="solid" style="min-height: 68px; min-width: 340px; font-size: 18px" onClick="{{ pk.answer }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.phone }}"></path></svg>{{ pk.answerLabel }}</button>
+<button type="button" class="ol" style="min-height: 68px; min-width: 200px" onClick="{{ openQueue }}">Kolejka</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ pk.gone }}" hint-placeholder-val="{{ false }}"><p class="m" style="font-size: 18px">Połączenie zostało odebrane.</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.panel }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 24px">
+<div class="vh"><h2>{{ L.title }}</h2><button type="button" class="ol" onClick="{{ back }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć</button></div>
+<sc-if value="{{ hasActive }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 24px; align-items: flex-start">
+<div class="card" style="flex: 1; min-width: 0; padding: 36px 40px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px">
+<div style="min-width: 0">
+<p class="src">{{ P.srcLabel }}</p>
+<p class="nm" style="font-size: 48px; line-height: 1.15; margin-top: 8px">{{ P.name }}</p>
+<p class="t" style="font-size: 22px; margin-top: 6px">{{ P.num }}</p>
+<p class="m" style="font-size: 18px; margin-top: 4px">{{ P.place }}</p>
+</div>
+<span class="t" style="font-size: 36px; font-weight: 600">{{ bar.time }}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 24px">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.vol }}"></path></svg>
+<input type="range" class="rng" min="0" max="100" value="{{ vol }}" onChange="{{ onVol }}" aria-label="Głośność rozmowy">
+<span class="t" style="width: 56px; text-align: right; font-weight: 600">{{ vol }}%</span>
+</div>
+</div>
+<div class="card" style="width: 400px; flex: none; padding: 20px">
+<div class="field t" style="height: 56px; font-size: 24px; letter-spacing: 0.1em" aria-label="Wybrane tony DTMF">{{ dtmfShown }}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px">
+<sc-for list="{{ dtmfKeys }}" as="k" hint-placeholder-count="12"><button type="button" class="key" style="height: 64px" onClick="{{ k.go }}">{{ k.d }}</button></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ noActive }}" hint-placeholder-val="{{ false }}"><p class="m" style="font-size: 18px">Brak rozmowy</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.kontakty }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 12px; flex: none">
+<label class="field" style="flex: 1"><svg class="ico m" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.search }}"></path></svg><input value="{{ q }}" onChange="{{ onQ }}" placeholder="Szukaj" aria-label="Szukaj kontaktu"><sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Wyczyść" onClick="{{ clrQ }}" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.x }}"></path></svg></button></sc-if></label>
+<button type="button" class="solid" onClick="{{ openDial }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.grid }}"></path></svg>Wybierz numer</button>
+</div>
+<nav aria-label="Grupy kontaktów" style="display: flex; border-bottom: 1px solid var(--line); margin-top: 12px; flex: none">
+<sc-for list="{{ grps }}" as="g" hint-placeholder-count="7"><button type="button" class="tab2" aria-pressed="{{ g.on }}" onClick="{{ g.go }}">{{ g.label }}</button></sc-for>
+</nav>
+<div style="flex: 1; min-height: 0; margin-top: 16px">
+<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 80px; gap: 8px">
+<sc-for list="{{ cTiles }}" as="t" hint-placeholder-count="32">
+<button type="button" class="tile {{ t.cls }}" onClick="{{ t.go }}">
+<span class="nm" style="display: block; width: 100%; font-size: 17px">{{ t.name }}</span>
+<span style="display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 13px"><span class="t m">{{ t.num }}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700"><sc-if value="{{ t.ring }}" hint-placeholder-val="{{ false }}"><i class="dot blink"></i></sc-if>{{ t.badge }}</span></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ showKW }}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); grid-auto-flow: column; gap: 8px 32px">
+<sc-for list="{{ kwRows }}" as="r" hint-placeholder-count="16">
+<div style="display: flex; align-items: stretch; gap: 8px; min-height: 0; min-width: 0">
+<p class="nm" style="width: 170px; flex: none; align-self: center; font-size: 17px">{{ r.city }}</p>
+<sc-for list="{{ r.lines }}" as="t" hint-placeholder-count="3">
+<sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}"><button type="button" class="tile {{ t.cls }}" style="flex: 1.6; flex-direction: row; align-items: center; gap: 10px" onClick="{{ t.go }}"><span class="src">{{ t.lineLabel }}</span><span class="t" style="flex: 1; font-size: 18px; font-weight: 600">{{ t.num }}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700"><sc-if value="{{ t.ring }}" hint-placeholder-val="{{ false }}"><i class="dot blink"></i></sc-if>{{ t.badge }}</span></button></sc-if>
+<sc-if value="{{ t.free }}" hint-placeholder-val="{{ false }}"><div class="free" style="flex: 1; font-size: 12px; font-weight: 700; letter-spacing: 0.1em">{{ t.lineLabel }}</div></sc-if>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ showRes }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 80px; gap: 8px">
+<sc-for list="{{ results }}" as="t" hint-placeholder-count="6">
+<button type="button" class="tile {{ t.cls }}" onClick="{{ t.go }}">
+<span class="nm" style="display: block; width: 100%; font-size: 17px">{{ t.name }}</span>
+<span class="t m" style="font-size: 13px">{{ t.num }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ noRes }}" hint-placeholder-val="{{ false }}"><p class="m" style="font-size: 17px">Brak wyników</p></sc-if>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.wybierz }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="vh"><h2>Wybierz numer</h2><button type="button" class="ol" onClick="{{ back }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć</button></div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 48px">
+<div style="width: 600px; flex: none; display: flex; flex-direction: column; gap: 12px">
+<div class="field" style="height: 76px">
+<input class="t" style="font-size: 34px; letter-spacing: 0.08em" value="{{ dial }}" onChange="{{ onDial }}" placeholder="Numer" aria-label="Numer telefonu">
+<button type="button" aria-label="Usuń ostatnią cyfrę" onClick="{{ delDigit }}" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center"><svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.bksp }}"></path></svg></button>
+</div>
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="12"><button type="button" class="key" style="font-size: 38px" onClick="{{ k.go }}">{{ k.d }}</button></sc-for>
+</div>
+<button type="button" class="solid" style="min-height: 76px; font-size: 19px" disabled="{{ dialEmpty }}" onClick="{{ dialNow }}"><svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.phone }}"></path></svg>Połącz</button>
+</div>
+<div style="flex: 1; min-width: 0">
+<p class="sec" style="padding-bottom: 10px">Ostatnio wybierane</p>
+<sc-for list="{{ lastDialed }}" as="d" hint-placeholder-count="4">
+<button type="button" class="li" style="height: 72px" onClick="{{ d.go }}"><span class="nm" style="flex: 1; min-width: 0; font-size: 19px">{{ d.name }}</span><span class="t m" style="font-size: 18px">{{ d.num }}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.radio }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 28px; min-height: 64px; padding-bottom: 14px; border-bottom: 2px solid var(--fg); flex: none">
+<span class="tgt" style="height: 34px; padding: 0 12px; font-size: 13px; letter-spacing: 0.08em">PTT</span>
+<p class="nm" style="font-size: 26px; min-width: 0">{{ txName }}</p>
+<span style="flex: 1"></span>
+<sc-if value="{{ rxOn }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600"><span class="lv" aria-hidden="true"><sc-for list="{{ lv }}" as="b" hint-placeholder-count="16"><i class="{{ b }}"></i></sc-for></span>{{ rxNow }}</span></sc-if>
+<div role="group" aria-label="Rodzaj połączeń" style="display: flex"><button type="button" class="seg" aria-pressed="{{ rmGP }}" onClick="{{ setRG }}">Grupy</button><button type="button" class="seg" aria-pressed="{{ rmIP }}" onClick="{{ setRI }}">Indywidualne</button></div>
+</div>
+<sc-if value="{{ rmG }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ rAll }}" as="r" hint-placeholder-count="6">
+<div class="card {{ r.selCls }}" style="padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; min-height: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<p class="nm" style="font-size: 22px">{{ r.name }}</p>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {{ r.stColor }}"><i class="dot {{ r.dotCls }}"></i>{{ r.stLong }}</span>
+</div>
+<div style="display: flex; gap: 10px; justify-content: flex-end">
+<button type="button" class="ol" style="min-width: 170px" aria-pressed="{{ r.listen }}" onClick="{{ r.toggle }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ r.spk }}"></path></svg>Nasłuch</button>
+<sc-if value="{{ r.isTx }}" hint-placeholder-val="{{ false }}"><span class="tgt" style="min-width: 170px; min-height: 52px">Cel PTT</span></sc-if>
+<sc-if value="{{ r.notTx }}" hint-placeholder-val="{{ true }}"><button type="button" class="ol" style="min-width: 170px" onClick="{{ r.pick }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.mic }}"></path></svg>Ustaw PTT</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 10px; flex: none">
+<button type="button" class="ol" onClick="{{ tempGroup }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.plus }}"></path></svg>Grupa tymczasowa</button>
+<sc-if value="{{ multiOn }}" hint-placeholder-val="{{ false }}"><button type="button" class="ol" onClick="{{ unMulti }}">Jeden cel PTT</button></sc-if>
+<sc-if value="{{ multiOff }}" hint-placeholder-val="{{ true }}"><button type="button" class="ol" onClick="{{ openMulti }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.mega }}"></path></svg>Do wielu grup</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ rmI }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 32px; align-items: flex-start">
+<div class="card" style="width: 560px; flex: none; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<label class="field" style="height: 64px"><input class="t" style="font-size: 24px" value="{{ rid }}" onChange="{{ onRid }}" placeholder="ID radiotelefonu" aria-label="ID radiotelefonu"></label>
+<div role="group" aria-label="Tryb" style="display: flex"><button type="button" class="seg" style="flex: 1; min-height: 52px" aria-pressed="{{ dxSP }}" onClick="{{ setS }}">Simpleks</button><button type="button" class="seg" style="flex: 1; min-height: 52px" aria-pressed="{{ dxDP }}" onClick="{{ setD }}">Dupleks</button></div>
+<button type="button" class="solid" style="min-height: 64px; font-size: 17px" disabled="{{ ridEmpty }}" onClick="{{ radioCall }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.radio }}"></path></svg>Wywołaj</button>
+</div>
+<div style="flex: 1; min-width: 0">
+<p class="sec" style="padding-bottom: 10px">Ostatnie</p>
+<sc-for list="{{ rids }}" as="x" hint-placeholder-count="3">
+<button type="button" class="li {{ x.cls }}" style="height: 68px" onClick="{{ x.go }}"><span class="t" style="width: 100px; flex: none; font-size: 19px; font-weight: 600">{{ x.id }}</span><span class="m nm" style="flex: 1; font-size: 16px; font-weight: 400">{{ x.g }}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.wielegrup }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px">
+<div class="vh"><h2>{{ multiTitle }}</h2><div style="display: flex; gap: 10px"><button type="button" class="ol" onClick="{{ mAll }}">Wszystkie</button><button type="button" class="ol" onClick="{{ mNone }}">Wyczyść</button><button type="button" class="ol" onClick="{{ back }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć</button></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; flex: none">
+<sc-for list="{{ mList }}" as="r" hint-placeholder-count="6">
+<button type="button" class="tile {{ r.cls }}" style="height: 84px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; padding: 0 22px" aria-pressed="{{ r.on }}" onClick="{{ r.go }}"><span class="chk {{ r.chk }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.check }}"></path></svg></span><span class="nm" style="font-size: 20px">{{ r.name }}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{ temp }}" hint-placeholder-val="{{ false }}"><label class="field" style="max-width: 560px"><input value="{{ tempName }}" onChange="{{ onTemp }}" placeholder="Nazwa zestawu" maxlength="30" aria-label="Nazwa zestawu"></label></sc-if>
+<span style="flex: 1"></span>
+<div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; flex: none">
+<p class="t" style="flex: 1; font-size: 20px; font-weight: 600">Wybrane: {{ mCount }}</p>
+<button type="button" class="solid" style="min-height: 60px; min-width: 300px" disabled="{{ mZero }}" onClick="{{ mConfirm }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.radio }}"></path></svg>{{ mConfirmLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.nagrania }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; align-items: flex-end; gap: 20px; border-bottom: 1px solid var(--line); flex: none">
+<nav aria-label="Rodzaj nagrań" style="display: flex; flex: 1"><sc-for list="{{ rFilters }}" as="f" hint-placeholder-count="4"><button type="button" class="tab2" aria-pressed="{{ f.on }}" onClick="{{ f.go }}">{{ f.label }}</button></sc-for></nav>
+<label class="field" style="width: 360px; height: 44px; margin-bottom: 8px"><svg class="ico s m" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.search }}"></path></svg><input value="{{ rq }}" onChange="{{ onRq }}" placeholder="Szukaj" aria-label="Szukaj nagrania"></label>
+</div>
+<div style="margin-top: 8px">
+<sc-for list="{{ recRows }}" as="r" hint-placeholder-count="6">
+<button type="button" class="li {{ r.cls }}" style="height: 72px" onClick="{{ r.go }}">
+<svg class="ico m" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ r.icon }}"></path></svg>
+<span class="t m" style="width: 80px; flex: none; font-size: 15px">{{ r.time }}</span>
+<span class="nm" style="flex: 1; min-width: 0; font-size: 18px">{{ r.name }}</span>
+<sc-if value="{{ r.hasTag }}" hint-placeholder-val="{{ false }}"><span class="chip">{{ r.tag }}</span></sc-if>
+<span class="t" style="width: 64px; flex: none; text-align: right; font-size: 17px; font-weight: 600">{{ r.dur }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ recNone }}" hint-placeholder-val="{{ false }}"><p class="m" style="padding: 18px 0; font-size: 16px">Brak nagrań</p></sc-if>
+</div>
+</div>
+<div class="card" style="width: 600px; flex: none; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px">
+<div><p class="nm" style="font-size: 28px">{{ pl.name }}</p><p class="m t" style="font-size: 16px; margin-top: 2px">{{ pl.meta }}</p></div>
+<div class="wf" role="img" aria-label="Przebieg nagrania"><sc-for list="{{ pl.bars }}" as="b" hint-placeholder-count="110"><i class="{{ b.c }}" style="height: {{ b.h }}px"></i></sc-for></div>
+<div class="t" style="display: flex; justify-content: space-between; font-size: 16px"><span style="font-weight: 600">{{ pl.pos }}</span><span class="m">{{ pl.dur }}</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px">
+<button type="button" class="ol" onClick="{{ rew }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.rew }}"></path></svg>10 s</button>
+<button type="button" class="solid" onClick="{{ togglePlay }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ pl.pIcon }}"></path></svg>{{ pl.pLabel }}</button>
+<button type="button" class="ol" onClick="{{ ff }}">10 s<svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.ff }}"></path></svg></button>
+</div>
+<div style="display: flex; align-items: center; gap: 14px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.vol }}"></path></svg><input type="range" class="rng" min="0" max="100" value="{{ rvol }}" onChange="{{ onRvol }}" aria-label="Głośność odsłuchu"><span class="t" style="width: 52px; text-align: right; font-weight: 600">{{ rvol }}%</span></div>
+<button type="button" style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; width: 100%" onClick="{{ editRecNote }}">
+<span style="display: flex; align-items: center; justify-content: space-between; width: 100%"><span class="sec">Notatka</span><svg class="ico s m" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.note }}"></path></svg></span>
+<sc-if value="{{ pl.hasTag }}" hint-placeholder-val="{{ true }}"><span class="chip">{{ pl.tag }}</span></sc-if>
+<span style="font-size: 16px; color: {{ pl.noteColor }}">{{ pl.note }}</span>
+</button>
+<button type="button" class="ol" style="min-height: 56px; flex: none" onClick="{{ pl.again }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ pl.againIcon }}"></path></svg>{{ pl.againLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.zespol }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<div style="width: 500px; flex: none; display: flex; flex-direction: column">
+<sc-for list="{{ members }}" as="mb" hint-placeholder-count="4">
+<button type="button" class="li {{ mb.cls }}" style="height: 80px" onClick="{{ mb.go }}"><span class="nm" style="flex: 1; min-width: 0; font-size: 19px">{{ mb.name }}</span><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase"><i class="dot {{ mb.dot }}"></i>{{ mb.st }}</span></button>
+</sc-for>
+<span style="flex: 1"></span>
+<sc-if value="{{ isDok }}" hint-placeholder-val="{{ false }}"><button type="button" class="solid" style="min-height: 60px" onClick="{{ openDok }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.shield }}"></path></svg>Nadzór DOK</button></sc-if>
+<sc-if value="{{ notDok }}" hint-placeholder-val="{{ true }}"><button type="button" class="ol" style="min-height: 60px" aria-pressed="{{ askedP }}" onClick="{{ askDok }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.shield }}"></path></svg>{{ askLabel }}</button></sc-if>
+</div>
+<div class="card" style="flex: 1; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div class="hd"><h3 style="font-size: 26px; font-weight: 600">{{ memName }}</h3><span style="display: flex; gap: 10px"><button type="button" class="ol" aria-pressed="{{ icP }}" onClick="{{ intercom }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.headset }}"></path></svg>Interkom</button><button type="button" class="ol" disabled="{{ noActive }}" onClick="{{ toMember }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.fwd }}"></path></svg>Przekaż</button><button type="button" class="ol" disabled="{{ noActive }}" onClick="{{ inviteMember }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.uplus }}"></path></svg>Dołącz</button></span></div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; overflow: hidden; border-top: 1px solid var(--line); padding-top: 16px">
+<sc-for list="{{ chat }}" as="c" hint-placeholder-count="2"><div class="bub {{ c.cls }}"><p style="font-size: 16px">{{ c.text }}</p><p class="m t" style="font-size: 13px; margin-top: 4px">{{ c.meta }}</p></div></sc-for>
+</div>
+<div style="display: flex; gap: 10px; flex: none"><label class="field" style="flex: 1"><input value="{{ chatDraft }}" onChange="{{ onChat }}" placeholder="Wiadomość" maxlength="160" aria-label="Wiadomość"></label><button type="button" class="solid" style="width: 64px; padding: 0" aria-label="Wyślij" disabled="{{ chatNo }}" onClick="{{ sendChat }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.send }}"></path></svg></button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.dok }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="vh"><h2>Nadzór DOK</h2><button type="button" class="ol" onClick="{{ back }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć</button></div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<div style="width: 500px; flex: none">
+<sc-for list="{{ dkRows }}" as="d" hint-placeholder-count="2">
+<button type="button" class="li {{ d.cls }}" style="height: 84px" onClick="{{ d.go }}"><span style="flex: 1; min-width: 0"><span class="nm" style="display: block; font-size: 19px">{{ d.station }}</span><span class="m nm" style="display: block; font-size: 15px; font-weight: 400">{{ d.caller }}</span></span><span class="t" style="font-size: 18px; font-weight: 600">{{ d.time }}</span></button>
+</sc-for>
+</div>
+<div class="card" style="flex: 1; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div><p class="src">{{ dkd.station }}</p><p class="nm" style="font-size: 32px; margin-top: 6px">{{ dkd.caller }}</p><p class="m t" style="font-size: 16px; margin-top: 2px">{{ dkd.meta }}</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ dkActs }}" as="a" hint-placeholder-count="3"><button type="button" class="ol" style="min-height: 72px; font-size: 16px" aria-pressed="{{ a.on }}" onClick="{{ a.go }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ a.icon }}"></path></svg>{{ a.label }}</button></sc-for>
+</div>
+<p style="font-size: 17px; font-weight: 600">{{ dkd.status }}</p>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.komunikaty }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{ fail }}" hint-placeholder-val="{{ false }}">
+<div class="alarm" role="alert">
+<svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.alert }}"></path></svg>
+<p style="flex: 1; min-width: 0; font-size: 20px; font-weight: 600">Rejestrator nie zapisuje rozmów · od 09:43</p>
+<sc-if value="{{ ackNo }}" hint-placeholder-val="{{ true }}"><button type="button" class="wbtn" onClick="{{ ackFail }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.check }}"></path></svg>Przyjąłem</button></sc-if>
+<sc-if value="{{ ackYes }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; font-weight: 600">Przyjęto</span></sc-if>
+</div>
+</sc-if>
+<div style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<div style="width: 500px; flex: none">
+<sc-for list="{{ msgs }}" as="n" hint-placeholder-count="4">
+<button type="button" class="li {{ n.cls }}" style="height: 76px" onClick="{{ n.go }}"><span style="flex: 1; min-width: 0"><span class="nm" style="display: block; font-size: 18px; color: {{ n.color }}">{{ n.title }}</span><span class="m t" style="display: block; font-size: 14px">{{ n.meta }}</span></span><sc-if value="{{ n.isNew }}" hint-placeholder-val="{{ false }}"><i class="dot" style="width: 10px; height: 10px; background: {{ n.color }}"></i></sc-if></button>
+</sc-for>
+</div>
+<div class="card" style="flex: 1; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="font-size: 30px; font-weight: 600; color: {{ msg.color }}">{{ msg.title }}</h3>
+<p class="m t" style="font-size: 15px">{{ msg.meta }}</p>
+<p style="font-size: 19px; line-height: 1.5; max-width: 60ch">{{ msg.body }}</p>
+<span style="flex: 1"></span>
+<sc-if value="{{ msg.canAck }}" hint-placeholder-val="{{ true }}"><button type="button" class="solid" style="align-self: flex-start; min-height: 56px; min-width: 220px" onClick="{{ ackMsg }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.check }}"></path></svg>Potwierdź</button></sc-if>
+<sc-if value="{{ msg.acked }}" hint-placeholder-val="{{ false }}"><p style="font-size: 16px; font-weight: 600">Potwierdzono</p></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.przekaz }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="vh"><h2>{{ tr.title }}</h2><button type="button" class="ol" onClick="{{ back }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć</button></div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<sc-if value="{{ tr.pick }}" hint-placeholder-val="{{ true }}">
+<label class="field"><svg class="ico m" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.search }}"></path></svg><input value="{{ tq }}" onChange="{{ onTq }}" placeholder="Szukaj" aria-label="Szukaj odbiorcy"></label>
+<div style="margin-top: 8px">
+<sc-for list="{{ dests }}" as="d" hint-placeholder-count="9">
+<button type="button" class="li {{ d.cls }}" style="height: 64px" onClick="{{ d.go }}"><span class="nm" style="flex: 1; min-width: 0; font-size: 18px">{{ d.name }}</span><span class="t m" style="font-size: 15px">{{ d.num }}</span></button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ tr.consult }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ tr.log }}" as="l" hint-placeholder-count="3"><div class="row" style="height: 60px"><span class="t m" style="width: 100px; flex: none; font-size: 16px">{{ l.t }}</span><span style="font-size: 17px">{{ l.text }}</span></div></sc-for>
+</sc-if>
+</div>
+<div class="card" style="width: 520px; flex: none; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{ tr.pick }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Tryb przekazania" style="display: flex"><button type="button" class="seg" style="flex: 1; min-height: 52px" aria-pressed="{{ tmCP }}" onClick="{{ setTmC }}">Z konsultacją</button><button type="button" class="seg" style="flex: 1; min-height: 52px" aria-pressed="{{ tmBP }}" onClick="{{ setTmB }}">Od razu</button></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p class="src">{{ tr.fromSt }}</p>
+<p class="nm" style="font-size: 26px">{{ tr.from }}</p>
+<svg class="ico m" style="margin: 6px 0" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.down }}"></path></svg>
+<p class="src">{{ tr.toSt }}</p>
+<p class="nm" style="font-size: 26px">{{ tr.to }}</p>
+</div>
+<span style="flex: 1"></span>
+<sc-if value="{{ tr.pick }}" hint-placeholder-val="{{ true }}"><button type="button" class="solid" style="min-height: 64px; font-size: 17px" disabled="{{ noActive }}" onClick="{{ tr.go }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ tr.icon }}"></path></svg>{{ tr.goLabel }}</button></sc-if>
+<sc-if value="{{ tr.consult }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><button type="button" class="ol" style="min-height: 64px" onClick="{{ backToCaller }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć do rozmówcy</button><button type="button" class="solid" style="min-height: 64px" onClick="{{ completeTr }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.fwd }}"></path></svg>Przekaż</button></div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.konf }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="vh"><h2>Konferencja</h2><button type="button" class="ol" onClick="{{ back }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć</button></div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<div class="card" style="flex: 1; min-width: 0; padding: 22px 24px; display: flex; flex-direction: column">
+<div class="row" style="height: 68px; border-top: 0"><span class="nm" style="flex: 1; font-size: 18px">Stanowisko 02</span><span class="chip">Ty</span></div>
+<sc-for list="{{ confRows }}" as="p" hint-placeholder-count="2">
+<div class="row" style="height: 68px"><span class="nm" style="flex: 1; min-width: 0; font-size: 18px">{{ p.name }}</span><button type="button" class="ol sm" onClick="{{ p.drop }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.uminus }}"></path></svg>Odłącz</button></div>
+</sc-for>
+<span style="flex: 1"></span>
+<button type="button" class="ol" style="min-height: 56px" disabled="{{ noActive }}" onClick="{{ leaveConf }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.out }}"></path></svg>Opuść konferencję</button>
+</div>
+<div style="width: 520px; flex: none; display: flex; flex-direction: column">
+<label class="field"><svg class="ico m" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.search }}"></path></svg><input value="{{ tq }}" onChange="{{ onTq }}" placeholder="Dodaj uczestnika" aria-label="Dodaj uczestnika"></label>
+<div style="margin-top: 8px">
+<sc-for list="{{ confAdd }}" as="d" hint-placeholder-count="8">
+<button type="button" class="li" style="height: 62px" disabled="{{ noActive }}" onClick="{{ d.go }}"><span class="nm" style="flex: 1; min-width: 0; font-size: 18px">{{ d.name }}</span><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.plus }}"></path></svg></button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ show.notatka }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px">
+<div class="vh"><h2>{{ nt.title }} <span class="m" style="font-weight: 400">· {{ nt.who }}</span></h2><button type="button" class="ol" onClick="{{ back }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.back }}"></path></svg>Wróć</button></div>
+<div role="group" aria-label="Etykieta" style="display: flex; flex: none"><sc-for list="{{ tags }}" as="g" hint-placeholder-count="4"><button type="button" class="seg" style="flex: 1; min-height: 56px; font-size: 15px" aria-pressed="{{ g.on }}" onClick="{{ g.go }}">{{ g.label }}</button></sc-for></div>
+<sc-if value="{{ customTag }}" hint-placeholder-val="{{ false }}"><label class="field" style="max-width: 560px"><input value="{{ custom }}" onChange="{{ onCustom }}" placeholder="Nazwa etykiety" maxlength="32" aria-label="Nazwa etykiety"></label></sc-if>
+<textarea class="ta" style="flex: 1" value="{{ note }}" onChange="{{ onNote }}" maxlength="500" placeholder="Notatka" aria-label="Notatka"></textarea>
+<div style="display: flex; gap: 12px; flex: none">
+<button type="button" class="ol" style="min-height: 60px" aria-pressed="{{ linkedP }}" onClick="{{ toggleLink }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.link }}"></path></svg>{{ linkLabel }}</button>
+<span style="flex: 1"></span>
+<button type="button" class="ol" style="min-width: 160px; min-height: 60px" onClick="{{ back }}">Anuluj</button>
+<button type="button" class="solid" style="min-width: 220px; min-height: 60px" onClick="{{ saveNote }}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.check }}"></path></svg>Zapisz</button>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+
+<footer aria-label="Sterowanie rozmową" style="height: 112px; flex: none; display: flex; border-top: 1px solid var(--line); background: var(--card)">
+<div style="width: 440px; flex: none; padding: 14px 24px 14px 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0">
+<sc-if value="{{ hasActive }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: baseline; gap: 12px"><p class="nm" style="flex: 1; min-width: 0; font-size: 22px">{{ bar.name }}</p><span class="t" style="font-size: 22px; font-weight: 600">{{ bar.time }}</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-width: 0">
+<sc-if value="{{ bar.rec }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--warn)"><i class="dot bad blink"></i>REC</span></sc-if>
+<sc-if value="{{ bar.noRec }}" hint-placeholder-val="{{ false }}"><span style="font-weight: 700; color: var(--warn)">Brak zapisu</span></sc-if>
+<span class="m nm" style="min-width: 0; font-weight: 400">{{ bar.sub }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ noActive }}" hint-placeholder-val="{{ false }}"><p class="m" style="font-size: 17px">Brak rozmowy</p></sc-if>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; gap: 12px; padding: 14px 28px 14px 20px">
+<sc-for list="{{ acts }}" as="a" hint-placeholder-count="5">
+<button type="button" class="act" aria-pressed="{{ a.on }}" disabled="{{ a.off }}" onClick="{{ a.go }}"><svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ a.icon }}"></path></svg><span>{{ a.label }}</span></button>
+</sc-for>
+<button type="button" class="act end" disabled="{{ noActive }}" onClick="{{ endCall }}"><svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ I.hang }}"></path></svg><span>{{ endLabel }}</span></button>
+</div>
+</footer>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{ toast }}</div></sc-if>
+</div>
+</template>
+<script>
+let schedule = () => {};
+class DCLogic { constructor() { this.state = {}; this.props = {}; } setState(u) { Object.assign(this.state, typeof u === 'function' ? u(this.state) : u); schedule(); } }
+
+const BASE = 35112;
+const pad = (n) => String(n).padStart(2, '0');
+const mmss = (t) => { t = Math.max(0, Math.round(t)); return pad(Math.floor(t / 60)) + ':' + pad(t % 60); };
+const hms = (t) => { t = ((Math.round(t) % 86400) + 86400) % 86400; return pad(Math.floor(t / 3600)) + ':' + pad(Math.floor(t / 60) % 60) + ':' + pad(t % 60); };
+const norm = (x) => String(x).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '');
+const plural = (n, a, b, c) => (n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c);
+
+const PH = 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2';
+const I = {
+  phone: PH,
+  phIn: PH + 'M16 3v5h5M21 3l-5 5',
+  phOut: PH + 'M16 3h5v5M16 8l5-5',
+  fwd: PH + 'M15 6h6M18 3l3 3-3 3',
+  pause: 'M8 5v14M16 5v14',
+  mic: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 10v1a7 7 0 0 0 14 0v-1M12 18v3',
+  micOff: 'M12 18v3M15 9.3V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 5 2.2M5 10v1a7 7 0 0 0 11.5 5.4M19 10v1c0 .8-.1 1.5-.4 2.2M3 3l18 18',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  note: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z',
+  hang: 'M2.5 14.5c5.3-5 13.7-5 19 0l-2.6 2.6-3.6-1.6v-3.2a12.5 12.5 0 0 0-6.6 0v3.2l-3.6 1.6Z',
+  moon: 'M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5Z',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  headset: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1ZM20 15h-3v5h2a1 1 0 0 0 1-1ZM18 20c0 1.5-1.8 2-4 2h-1',
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-4.2-4.2',
+  bksp: 'M21 5H8l-6 7 6 7h13ZM16.5 9l-6 6M10.5 9l6 6',
+  play: 'M7 4.5v15l12.5-7.5Z',
+  pauseF: 'M7 5h3v14H7ZM14 5h3v14h-3Z',
+  rew: 'M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5',
+  ff: 'M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5',
+  vol: 'M11 5 6 9H3v6h3l5 4ZM15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12',
+  volX: 'M11 5 6 9H3v6h3l5 4ZM16 10l5 5M21 10l-5 5',
+  radio: 'M4.9 19.1a10 10 0 0 1 0-14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M19.1 4.9a10 10 0 0 1 0 14.2M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2',
+  chev: 'M9 6l6 6-6 6',
+  down: 'M12 4v16M6 14l6 6 6-6',
+  plus: 'M12 5v14M5 12h14',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  list: 'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01',
+  grid: 'M5 4h3v3H5ZM10.5 4h3v3h-3ZM16 4h3v3h-3ZM5 10.5h3v3H5ZM10.5 10.5h3v3h-3ZM16 10.5h3v3h-3ZM5 17h3v3H5ZM10.5 17h3v3h-3ZM16 17h3v3h-3Z',
+  book: 'M5 19V5a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12',
+  mega: 'M3 10v4h4l7 4V6l-7 4ZM18 9a4 4 0 0 1 0 6',
+  alert: 'M12 3 2 20h20ZM12 9.5v4.5M12 17v.01',
+  send: 'M21 3 10 14M21 3l-7 18-4-7-7-4Z',
+  shield: 'M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6Z',
+  mail: 'M3 5h18v14H3ZM3 6l9 7 9-7',
+  act: 'M3 12h4l3-8 4 16 3-8h4',
+  link: 'M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2',
+  uplus: 'M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M16 11h6',
+  uminus: 'M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M16 11h6',
+  out: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+  filter: 'M3 5h18M6 12h12M10 19h4',
+  focus: 'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
+  x: 'M6 6l12 12M18 6 6 18'
+};
+
+const SRC = { KG: 'KG PSP', KW: 'SK KW', ZG: 'Zagranica', IN: 'Inne' };
+const SRC_ORDER = ['KG', 'KW', 'ZG', 'IN'];
+const CITIES = ['Białystok', 'Bydgoszcz', 'Gdańsk', 'Gorzów Wlkp.', 'Katowice', 'Kielce', 'Kraków', 'Lublin', 'Łódź', 'Olsztyn', 'Opole', 'Poznań', 'Rzeszów', 'Szczecin', 'Warszawa', 'Wrocław'];
+const REGIONS = ['podlaskie', 'kujawsko-pomorskie', 'pomorskie', 'lubuskie', 'śląskie', 'świętokrzyskie', 'małopolskie', 'lubelskie', 'łódzkie', 'warmińsko-mazurskie', 'opolskie', 'wielkopolskie', 'podkarpackie', 'zachodniopomorskie', 'mazowieckie', 'dolnośląskie'];
+const GROUPS = ['SK KW', 'KG PSP', 'Instytucje', 'Służby', 'Specjalistyczne', 'Zagranica', 'Pozostałe'];
+const GDESC = ['Stanowisko kierowania', 'Wewnętrzny', 'Dyżurny', 'Współdziałanie', 'Specjalizacja', 'Międzynarodowy', 'Pozostałe'];
+const NAMES = [
+  CITIES.map((c) => 'SK KW ' + c),
+  ['DOK', 'Zastępca DOK', 'Stanowisko 01', 'Stanowisko 03', 'BIŁ', 'Sekretariat', 'Logistyka', 'Zespół prasowy', 'Stanowisko 04', 'Stanowisko 05', 'Stanowisko 06', 'Stanowisko 07', 'Komendant główny', 'Zastępca KG 1', 'Zastępca KG 2', 'Zastępca KG 3', 'Gabinet KG', 'Sztab KG', 'Oficer prasowy', 'Dyżurny techniczny', 'Centrala KG', 'Sekretariat KG', 'Wsparcie SWD', 'Radiokomunikacja', 'Łączność', 'Transport', 'Kwatermistrz', 'Kadry', 'Szkolenie', 'Prewencja', 'Sala odpraw', 'Punkt zapasowy'],
+  ['RCB', 'MSWiA', 'KPRM', 'MON', 'MSZ', 'Ministerstwo Zdrowia', 'Ministerstwo Klimatu', 'Kancelaria RP', 'BBN', 'RARS', 'IMGW', 'Wody Polskie', 'GDDKiA', 'PKP PLK', 'PSE', 'GAZ-SYSTEM', 'PERN', 'GIS', 'GIOŚ', 'PAA', 'ULC', 'PAŻP', 'UKE', 'UDT', 'GUNB', 'GITD', 'NASK', 'Poczta Polska', 'RZGW', 'Centrum kryzysowe', 'Dyżurny resortu', 'Punkt informacyjny'],
+  ['Dyżurny KGP', 'Dyżurny SG', 'Dyżurny LPR', 'Dyżurny GOPR', 'Dyżurny TOPR', 'Dyżurny WOPR', 'Dyżurny SAR', 'Dyżurny SOP', 'Policja drogowa', 'Policja wodna', 'Straż miejska', 'Straż leśna', 'SOK', 'Służba więzienna', 'Żandarmeria', 'PCK', 'CPR Białystok', 'CPR Bydgoszcz', 'CPR Gdańsk', 'CPR Gorzów Wlkp.', 'CPR Katowice', 'CPR Kielce', 'CPR Kraków', 'CPR Lublin', 'CPR Łódź', 'CPR Olsztyn', 'CPR Opole', 'CPR Poznań', 'CPR Rzeszów', 'CPR Szczecin', 'CPR Warszawa', 'CPR Wrocław'],
+  ['Grupa chemiczna 1', 'Grupa chemiczna 2', 'Grupa chemiczna 3', 'Grupa techniczna 1', 'Grupa techniczna 2', 'Grupa techniczna 3', 'Grupa wodna 1', 'Grupa wodna 2', 'Grupa wodna 3', 'Grupa wysokośc. 1', 'Grupa wysokośc. 2', 'Grupa wysokośc. 3', 'Grupa poszukiw. 1', 'Grupa poszukiw. 2', 'Grupa poszukiw. 3', 'USAR Poland', 'Moduł GFFFV', 'Moduł HCP', 'Grupa operacyjna', 'Grupa łączności', 'Grupa pomiarowa', 'Grupa medyczna', 'Grupa nurkowa', 'Grupa logistyczna', 'Psy ratownicze', 'Ekspert chemiczny', 'Ekspert budowlany', 'Ekspert radiacyjny', 'Koordynator KPP', 'Koordynator BSP', 'Koordynator USAR', 'Wsparcie lotnicze'],
+  ['ERCC', 'ONZ OCHA', 'NATO EADRCC', 'Punkt kontaktowy UE', 'Niemcy', 'Czechy', 'Słowacja', 'Litwa', 'Ukraina', 'Łotwa', 'Estonia', 'Szwecja', 'Finlandia', 'Dania', 'Norwegia', 'Austria', 'Węgry', 'Rumunia', 'Bułgaria', 'Francja', 'Belgia', 'Niderlandy', 'Hiszpania', 'Włochy'],
+  ['Serwis konsoli', 'Serwis telefonii', 'Serwis radiowy', 'Serwis IT', 'Serwis nagrań', 'Serwis SWD', 'Serwis zasilania', 'Serwis UPS', 'Klimatyzacja', 'Pomoc techniczna', 'Pogotowie gazowe', 'Energetyka', 'Wodociągi', 'Ciepłownictwo', 'Dyżurny budynku', 'Ochrona', 'Administracja', 'Portiernia', 'Brama wjazdowa', 'Garaż', 'Kierowca dyżurny', 'Magazyn', 'Sala konferencyjna', 'Sala szkoleniowa', 'Informacja', 'Telefon testowy 1', 'Telefon testowy 2', 'Konsola testowa', 'Linia zapasowa 1', 'Linia zapasowa 2', 'Recepcja', 'Obsługa obiektu']
+];
+const DIR = [];
+const BY = {};
+NAMES.forEach((list, g) => list.forEach((name, i) => { const d = { name, g, i, num: String(1001 + DIR.length) }; DIR.push(d); if (!BY[name]) BY[name] = d; }));
+
+const PEERS = {
+  'SK KW Warszawa': ['KW', 'L01', 'Stanowisko kierowania KW PSP', 'Warszawa · woj. mazowieckie'],
+  'SK KW Łódź': ['KW', 'L02', 'Stanowisko kierowania KW PSP', 'Łódź · woj. łódzkie'],
+  'RCB': ['IN', 'L03', 'Rządowe Centrum Bezpieczeństwa', 'Warszawa'],
+  'SK KW Lublin': ['KW', 'L04', 'Stanowisko kierowania KW PSP', 'Lublin · woj. lubelskie'],
+  'SK KW Kraków': ['KW', 'L05', 'Stanowisko kierowania KW PSP', 'Kraków · woj. małopolskie'],
+  'SK KW Gdańsk': ['KW', 'L06', 'Stanowisko kierowania KW PSP', 'Gdańsk · woj. pomorskie'],
+  'MSWiA': ['IN', 'L07', 'Ministerstwo Spraw Wewnętrznych i Administracji', 'Warszawa'],
+  'Stanowisko 03': ['KG', 'L08', 'Stanowisko dyżurnego 03', 'SK KG PSP · Warszawa'],
+  'BIŁ': ['KG', 'L10', 'Biuro Informatyki i Łączności', 'KG PSP · Warszawa'],
+  'ERCC': ['ZG', 'L11', 'Centrum Koordynacji Reagowania Kryzysowego', 'Bruksela · Belgia'],
+  'DOK': ['KG', 'L12', 'Dyżurny operacyjny kraju', 'KG PSP · Warszawa'],
+  'Numer zastrzeżony': ['IN', 'L13', 'Brak danych', '—', 'Ukryty']
+};
+const prof = (who) => {
+  const d = BY[who], p = PEERS[who], g = d ? d.g : -1;
+  const src = p ? p[0] : g === 0 ? 'KW' : g === 1 ? 'KG' : g === 5 ? 'ZG' : 'IN';
+  const loc = p ? p[3] : g === 0 ? CITIES[d.i] + ' · woj. ' + REGIONS[d.i] : g === 1 ? 'KG PSP · Warszawa' : '—';
+  const unit = p ? p[2] : g === 0 ? 'Stanowisko kierowania KW PSP' : g === 1 ? 'Komenda Główna PSP' : g > 1 ? GROUPS[g] : 'Numer spoza książki';
+  const num = p && p[4] ? p[4] : d ? d.num : who;
+  const line = p ? p[1] : 'L09';
+  const parts = loc.split(' · ');
+  return { who, name: who, src, srcLabel: SRC[src], num, line, unit, loc, place: parts[parts.length - 1], lineNum: line + ' · ' + num };
+};
+const descOf = (name) => { if (name === 'MSWiA') return 'Linia bezpośrednia'; const d = BY[name]; if (!d) return ''; return d.g === 0 ? 'woj. ' + REGIONS[d.i] : GDESC[d.g]; };
+
+const QUEUE0 = [['BIŁ', 18], ['DOK', 4], ['SK KW Lublin', 32], ['SK KW Kraków', 5], ['SK KW Gdańsk', 1], ['ERCC', 7], ['RCB', 12], ['Numer zastrzeżony', 3]];
+const initCalls = (v) => {
+  const sc = SCENES[v];
+  if (sc) return Object.assign({ active: null, held: [], queue: [], consult: null, conf: null, mute: false }, sc.calls());
+  const c = { active: { who: 'SK KW Warszawa', since: -134 }, held: [{ who: 'SK KW Łódź', since: -46, talk: -260 }], queue: QUEUE0.map((q) => ({ who: q[0], since: -q[1] })), consult: null, conf: null, mute: false };
+  if (v === 'Konsultacja') { c.consult = { orig: 'SK KW Warszawa', origSince: -134, to: 'Stanowisko 03', at: -9 }; c.active = { who: 'Stanowisko 03', since: -9, out: true }; }
+  if (v === 'Konferencja') c.conf = ['SK KW Warszawa', 'RCB'];
+  return c;
+};
+const RECENT0 = [['09:39:20', 'SK KW Poznań', '1012', 'Przychodzące', '02:16', 'tel', 'Zapisano'], ['09:36:34', 'Grupa krajowa', 'T-014', 'Radio · odbiór', '00:28', 'radio', 'Zapisano'], ['09:31:06', 'MSWiA', '1050', 'Wychodzące', '01:52', 'tel', 'Zapisano']];
+const RECS = [
+  { n: 'SK KW Poznań', t: '09:39:20', d: 136, dir: 'Przychodzące', kind: 'tel', tag: 'Sztab', note: 'Uzgodniono godzinę kolejnej odprawy.', num: '1012', g: -1 },
+  { n: 'Grupa krajowa', t: '09:36:34', d: 28, dir: 'Odbiór', kind: 'radio', tag: '', note: '', num: 'T-014', g: 0 },
+  { n: 'MSWiA', t: '09:31:06', d: 112, dir: 'Wychodzące', kind: 'tel', tag: '', note: '', num: '1050', g: -1 },
+  { n: 'SK KW Lublin', t: '09:27:55', d: 220, dir: 'Przychodzące', kind: 'tel', tag: 'Grupa operacyjna', note: 'Potwierdzono gotowość grupy operacyjnej.', num: '1008', g: -1 },
+  { n: 'Grupa szkoleniowa', t: '09:24:50', d: 32, dir: 'Odbiór', kind: 'radio', tag: '', note: '', num: 'T-037', g: 5 },
+  { n: 'RCB', t: '09:18:00', d: 46, dir: 'Wychodzące', kind: 'tel', tag: '', note: '', num: '1049', g: -1 }
+];
+const RADIO = [['Grupa krajowa', 'Krajowa', 'Krajowa', 'T-014'], ['Grupa wojewódzka A', 'Wojewódzka A', 'Wojewódzka', 'T-022'], ['Grupa wojewódzka B', 'Wojewódzka B', 'Wojewódzka', 'T-023'], ['Grupa specjalistyczna', 'Specjalistyczna', 'Specjalistyczna', 'T-031'], ['Grupa międzynarodowa', 'Międzynarodowa', 'Międzynarodowa', 'T-041'], ['Grupa szkoleniowa', 'Szkoleniowa', 'Ćwiczenia', 'T-037']];
+const MEMBERS = [['Stanowisko 01', 'Rozmowa · SK KW Kraków', 'Rozmowa', 'busy', 190], ['Stanowisko 03', 'Dostępny', 'Wolny', 'ok', 0], ['DOK', 'Dostępny', 'Wolny', 'ok', 0], ['Zastępca DOK', 'Poza stanowiskiem', 'Nieobecny', 'off', 0]];
+const CHAT0 = { 0: [['in', 'Proszę o potwierdzenie godziny odprawy.', 'Stanowisko 01 · 09:38'], ['me', 'Odprawa o 10:00.', 'Ty · 09:40 · dostarczono']] };
+const DOKCALLS = [['Stanowisko 01', 'SK KW Kraków', 190, '1007 · L05'], ['Stanowisko 03', 'SK KW Kielce', 105, '1006 · L06']];
+const NEWS = [
+  { title: 'Odprawa zmiany', meta: '09:44 · DOK', kind: 'Wewnętrzny', body: 'Odprawa rozpocznie się o 10:00. Proszę potwierdzić odbiór wiadomości.', first: true },
+  { title: 'Test interkomu zakończony', meta: '09:05 · Stanowisko 01', kind: 'Wewnętrzny', body: 'Test połączenia między stanowiskami zakończony.' },
+  { title: 'Synchronizacja kontaktów', meta: '08:45 · Książka PSP', kind: 'Systemowy', body: 'Baza kontaktów została zaktualizowana.' },
+  { title: 'Przejęcie stanowiska', meta: '08:00 · System', kind: 'Systemowy', body: 'Po zalogowaniu do SWD wczytano profil operatora OP-02.' }
+];
+const ALARM = { title: 'Rejestrator niedostępny', meta: '09:43 · System', kind: 'Alarm techniczny', body: 'Nowe rozmowy nie są zapisywane. Telefon i radio działają. Zgłoś awarię zgodnie z procedurą SK.', alarm: true };
+const DESTS = ['Stanowisko 03', 'Stanowisko 01', 'DOK', 'Zastępca DOK', 'RCB', 'MSWiA', 'SK KW Gdańsk', 'SK KW Poznań', 'SK KW Katowice', 'SK KW Warszawa'];
+const ALIASES = ['DOK', 'Zastępca DOK', 'RCB', 'MSWiA', 'Stanowisko 01', 'Stanowisko 03', 'Dyżurny KGP', 'Dyżurny SG', 'SK KW Gdańsk', 'SK KW Katowice', 'SK KW Poznań', 'SK KW Warszawa'];
+const TAGS = ['Grupa operacyjna', 'Sztab', 'Zdarzenie krytyczne', 'Własna etykieta'];
+const KEYS = [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['*', ''], ['0', '+'], ['#', '']];
+const VIEWS = {
+  'Główna': { tab: 'glowna' },
+  'Kolejka': { tab: 'glowna', over: 'kolejka' },
+  'Połączenie przychodzące': { tab: 'glowna', over: 'podglad', pick: 'ERCC' },
+  'Panel rozmowy': { tab: 'glowna', over: 'panel', dtmf: '12' },
+  'Kontakty': { tab: 'kontakty', grp: 1 },
+  'Kontakty SK KW': { tab: 'kontakty', grp: 0 },
+  'Wybierz numer': { tab: 'kontakty', over: 'wybierz', dial: '1049' },
+  'Radio': { tab: 'radio' },
+  'Radio indywidualne': { tab: 'radio', rmode: 1, rid: 'T-014' },
+  'Komunikat do wielu grup': { tab: 'radio', over: 'wielegrup' },
+  'Nagrania': { tab: 'nagrania' },
+  'Zespół': { tab: 'zespol' },
+  'Nadzór DOK': { tab: 'zespol', over: 'dok', role: 'DOK' },
+  'Komunikaty': { tab: 'komunikaty' },
+  'Awaria rejestratora': { tab: 'komunikaty', fail: true },
+  'Przekaż': { tab: 'glowna', over: 'przekaz' },
+  'Konsultacja': { tab: 'glowna', over: 'przekaz' },
+  'Konferencja': { tab: 'glowna', over: 'konf' },
+  'Notatka': { tab: 'glowna', over: 'notatka', tag: 1, note: 'Uzgodniono godzinę kolejnej odprawy. SK KW Warszawa przekaże meldunek do 10:30.' }
+};
+const hm = (h, m, sec) => h * 3600 + m * 60 + (sec || 0);
+const SC_RECS = [
+  { n: 'RCB', t: '09:50:23', d: 96, dir: 'Przychodzące', kind: 'tel', tag: 'Sztab', note: 'RCB prosi o meldunek o 10:30.', num: '1049', g: -1 },
+  { n: 'Grupa krajowa', t: '09:48:31', d: 41, dir: 'Nadanie', kind: 'radio', tag: '', note: '', num: 'T-014', g: 0 },
+  { n: 'DOK', t: '09:43:06', d: 52, dir: 'Wychodzące', kind: 'tel', tag: '', note: '', num: '1017', g: -1 },
+  { n: 'SK KW Łódź', t: '09:41:12', d: 158, dir: 'Przychodzące', kind: 'tel', tag: 'Zdarzenie krytyczne', note: 'Wyciek z cysterny kolejowej. Strefa 300 m, ewakuacja zabudowań.', num: '1009', g: -1 }
+];
+const CONF3 = () => ({ active: { who: 'SK KW Łódź', since: -293 }, conf: ['SK KW Łódź', 'DOK', 'Ekspert chemiczny'] });
+const SCENES = {
+  'Krok 1 · Zgłoszenie': { tab: 'glowna', base: hm(9, 41, 4), calls: () => ({ queue: [{ who: 'SK KW Łódź', since: -8 }, { who: 'Dyżurny KGP', since: -3 }] }) },
+  'Krok 2 · Konsultacja z DOK': { tab: 'glowna', over: 'przekaz', base: hm(9, 43, 20), calls: () => ({ consult: { orig: 'SK KW Łódź', origSince: -128, to: 'DOK', at: -14 }, active: { who: 'DOK', since: -14, out: true } }) },
+  'Krok 3 · Konferencja': { tab: 'glowna', over: 'konf', base: hm(9, 46, 5), calls: CONF3 },
+  'Krok 4 · Radio do wielu grup': { tab: 'radio', multi: [0, 1, 3], ptt: true, base: hm(9, 48, 31), calls: CONF3 },
+  'Krok 5 · RCB w trakcie konferencji': { tab: 'glowna', over: 'podglad', pick: 'RCB', base: hm(9, 50, 14), calls: () => Object.assign(CONF3(), { queue: [{ who: 'RCB', since: -9 }] }) },
+  'Krok 6 · Awaria rejestratora': { tab: 'komunikaty', fail: true, base: hm(9, 52, 40), calls: () => ({ active: { who: 'RCB', since: -138 }, held: [{ who: 'SK KW Łódź', since: -138, talk: -635 }] }) },
+  'Krok 7 · Notatka i SWD': { tab: 'glowna', over: 'notatka', tag: 2, linked: true, fail: true, note: 'Wyciek amoniaku z cysterny kolejowej. Strefa 300 m, ewakuacja zabudowań. Grupa chemiczna w drodze, RCB powiadomione.', base: hm(9, 58, 10), calls: () => ({ active: { who: 'SK KW Łódź', since: -1018 } }) },
+  'Krok 8 · Nadzór DOK': { tab: 'zespol', over: 'dok', role: 'DOK', dmode: 0, base: hm(10, 4, 30), dokcalls: [['Stanowisko 02', 'SK KW Łódź', 1398, '1009 · L02'], ['Stanowisko 01', 'SK KW Kraków', 190, '1007 · L05']], calls: () => ({}) },
+  'Krok 9 · Odsłuch zgłoszenia': { tab: 'nagrania', recs: SC_RECS, rec: 3, pos: 37, base: hm(10, 20, 0), calls: () => ({}) }
+};
+Object.assign(VIEWS, SCENES);
+const CALL_VIEWS = ['przekaz', 'konf', 'notatka'];
+
+class Component extends DCLogic {
+  state = { tick: 0 };
+
+  componentDidMount() {
+    this.iv = setInterval(() => {
+      const s = this.state, up = { tick: (s.tick || 0) + 1 };
+      if (s.play) {
+        const r = this.recs()[this.get('rec', 0)] || this.recs()[0];
+        const p = this.get('pos', 24) + 1;
+        if (p >= r.d) { up.play = false; up.pos = r.d; } else up.pos = p;
+      }
+      this.setState(up);
+    }, 1000);
+  }
+
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tt); }
+
+  vd() { return VIEWS[this.props.view] || VIEWS['Główna']; }
+  base() { return this.vd().base || BASE; }
+  recs() { return this.vd().recs || RECS; }
+  dokcalls() { return this.vd().dokcalls || DOKCALLS; }
+  get(k, d) { const s = this.state; if (s[k] !== undefined) return s[k]; const v = this.vd(); return v[k] !== undefined ? v[k] : d; }
+  calls() { return this.state.calls || initCalls(this.props.view); }
+  now() { return this.state.tick || 0; }
+  isFail() { return !!this.get('fail', false); }
+  say(msg) { clearTimeout(this.tt); this.setState({ toast: msg }); this.tt = setTimeout(() => this.setState({ toast: null }), 3200); }
+  put(c, extra) { this.setState(Object.assign({ calls: c }, extra || {})); }
+  closeViews() { return CALL_VIEWS.includes(this.get('over', null)) ? { over: null } : {}; }
+
+  logged(who, dur, dir) {
+    const p = prof(who), r = (this.state.recent || RECENT0).slice();
+    r.unshift([hms(this.base() + this.now()), who, p.num, dir, mmss(dur), 'tel', this.isFail() ? 'Niepotwierdzony' : 'Zapisano']);
+    return r.slice(0, 3);
+  }
+
+  answer(who) {
+    const c = this.calls(), t = this.now();
+    if (c.consult) { this.say('Najpierw zakończ konsultację'); return; }
+    const held = c.held.slice();
+    let msg = 'Odebrano: ' + who;
+    if (c.active) {
+      if (held.length >= 4) { this.say('Brak miejsca na zawieszenie rozmowy'); return; }
+      held.push({ who: c.active.who, since: t, talk: c.active.since });
+      msg += ' · zawieszono: ' + c.active.who;
+    }
+    this.put(Object.assign({}, c, { queue: c.queue.filter((x) => x.who !== who), held, active: { who, since: t }, conf: null, mute: false }), { over: null });
+    this.say(msg);
+  }
+
+  resume(i) {
+    const c = this.calls(), t = this.now(), h = c.held[i];
+    if (!h) return;
+    if (c.consult) { this.say('Najpierw zakończ konsultację'); return; }
+    const held = c.held.slice();
+    if (c.active) held[i] = { who: c.active.who, since: t, talk: c.active.since }; else held.splice(i, 1);
+    this.put(Object.assign({}, c, { held, active: { who: h.who, since: h.talk !== undefined ? h.talk : t }, conf: null, mute: false }), this.closeViews());
+    this.say('Wznowiono: ' + h.who);
+  }
+
+  hold() {
+    const c = this.calls(), t = this.now();
+    if (!c.active) return;
+    if (c.consult) { this.backToCaller(); return; }
+    if (c.held.length >= 4) { this.say('Brak miejsca na zawieszenie rozmowy'); return; }
+    this.put(Object.assign({}, c, { held: c.held.concat([{ who: c.active.who, since: t, talk: c.active.since }]), active: null, conf: null, mute: false }), this.closeViews());
+    this.say('Zawieszono: ' + c.active.who);
+  }
+
+  endCall() {
+    const c = this.calls(), t = this.now();
+    if (!c.active) return;
+    if (c.consult) { this.backToCaller(); return; }
+    const recent = this.logged(c.active.who, t - c.active.since, c.active.out ? 'Wychodzące' : 'Przychodzące');
+    this.put(Object.assign({}, c, { active: null, conf: null, mute: false }), Object.assign({ recent }, this.closeViews()));
+    this.say('Zakończono rozmowę: ' + c.active.who);
+  }
+
+  backToCaller() {
+    const c = this.calls(), cs = c.consult;
+    if (!cs) return;
+    this.put(Object.assign({}, c, { active: { who: cs.orig, since: cs.origSince }, consult: null }), { over: null });
+    this.say('Wrócono do rozmówcy: ' + cs.orig);
+  }
+
+  dial(who) {
+    if (!who) return;
+    const c = this.calls(), t = this.now();
+    if (c.queue.some((x) => x.who === who)) { this.answer(who); return; }
+    const hi = c.held.findIndex((x) => x.who === who);
+    if (hi >= 0) { this.resume(hi); return; }
+    if (c.active && c.active.who === who) { this.setState({ over: 'panel' }); return; }
+    if (c.consult) { this.say('Najpierw zakończ konsultację'); return; }
+    const held = c.held.slice();
+    if (c.active) {
+      if (held.length >= 4) { this.say('Brak miejsca na zawieszenie rozmowy'); return; }
+      held.push({ who: c.active.who, since: t, talk: c.active.since });
+    }
+    this.put(Object.assign({}, c, { held, active: { who, since: t, out: true }, conf: null, mute: false }), { over: null, dial: '' });
+    this.say('Połączono: ' + who + (c.active ? ' · zawieszono: ' + c.active.who : ''));
+  }
+
+  dialNumber() {
+    const n = String(this.get('dial', '')).trim();
+    if (!n) return;
+    const d = DIR.find((x) => x.num === n);
+    this.dial(d ? d.name : n);
+  }
+
+  startConsult() {
+    const c = this.calls(), t = this.now(), to = this.get('to', 'Stanowisko 03');
+    if (!c.active) return;
+    this.put(Object.assign({}, c, { consult: { orig: c.active.who, origSince: c.active.since, to, at: t }, active: { who: to, since: t, out: true }, conf: null }));
+    this.say('Konsultacja: ' + to + ' · rozmówca czeka');
+  }
+
+  blind() {
+    const c = this.calls(), to = this.get('to', 'Stanowisko 03');
+    if (!c.active) return;
+    const recent = this.logged(c.active.who, this.now() - c.active.since, 'Przekazane');
+    this.put(Object.assign({}, c, { active: null, conf: null, mute: false }), { recent, over: null });
+    this.say('Przekazano: ' + c.active.who + ' → ' + to);
+  }
+
+  completeTr() {
+    const c = this.calls(), cs = c.consult;
+    if (!cs) return;
+    const recent = this.logged(cs.orig, this.now() - cs.origSince, 'Przekazane');
+    this.put(Object.assign({}, c, { active: null, consult: null, mute: false }), { recent, over: null });
+    this.say('Przekazano: ' + cs.orig + ' → ' + cs.to);
+  }
+
+  openConf() {
+    const c = this.calls();
+    if (!c.active) return;
+    if (c.consult) { this.say('Najpierw zakończ konsultację'); return; }
+    this.put(c.conf ? c : Object.assign({}, c, { conf: [c.active.who] }), { over: 'konf' });
+  }
+
+  addConf(n) {
+    const c = this.calls();
+    if (!c.active) return;
+    const conf = c.conf || [c.active.who];
+    if (conf.includes(n)) return;
+    if (conf.length >= 6) { this.say('Konferencja ma już 7 uczestników'); return; }
+    this.put(Object.assign({}, c, { conf: conf.concat([n]) }), { tq: '' });
+    this.say('Dołączono: ' + n);
+  }
+
+  dropConf(i) {
+    const c = this.calls(), conf = (c.conf || []).slice(), n = conf.splice(i, 1)[0];
+    if (!conf.length) { this.put(Object.assign({}, c, { active: null, conf: null }), { over: null }); this.say('Odłączono: ' + n + ' · rozmowa zakończona'); return; }
+    this.put(Object.assign({}, c, { conf, active: c.active && c.active.who === n ? { who: conf[0], since: c.active.since } : c.active }));
+    this.say('Odłączono: ' + n);
+  }
+
+  leaveConf() {
+    const c = this.calls();
+    this.put(Object.assign({}, c, { active: null, conf: null, mute: false }), { over: null });
+    this.say('Opuszczono konferencję · pozostali rozmawiają dalej');
+  }
+
+  toggleRx(i) { const rx = this.get('rx', [0, 1, 2]); this.setState({ rx: rx.includes(i) ? rx.filter((x) => x !== i) : rx.concat([i]).sort() }); }
+  pickTx(i) { this.setState({ tx: i, multi: null }); this.say('Cel PTT: ' + RADIO[i][0]); }
+  playRec(i) { this.setState({ tab: 'nagrania', over: null, rec: i, pos: 0, play: true }); }
+
+  saveNote() {
+    const tag = this.get('tag', 0), label = tag === 3 ? (this.state.custom || 'Własna') : (TAGS[tag] || '');
+    if (this.state.noteRec) {
+      const i = this.get('rec', 0);
+      this.setState({ recNotes: Object.assign({}, this.state.recNotes, { [i]: { tag: label, note: this.get('note', '') } }), over: null, noteRec: false });
+      this.say('Zapisano etykietę nagrania');
+    } else {
+      this.setState({ over: null });
+      this.say('Zapisano notatkę do rozmowy' + (label ? ' · ' + label : ''));
+    }
+  }
+
+  renderVals() {
+    const s = this.state, t = this.now(), c = this.calls();
+    const tab = this.get('tab', 'glowna'), over = this.get('over', null);
+    const fail = this.isFail();
+    const dark = s.dark !== undefined ? s.dark : this.props.theme === 'ciemny';
+    const role = this.get('role', 'Dyżurny');
+    const A = c.active ? prof(c.active.who) : null;
+    const hasActive = !!A;
+    const show = {
+      home: tab === 'glowna' && !over, kontakty: tab === 'kontakty' && !over, radio: tab === 'radio' && !over, nagrania: tab === 'nagrania' && !over,
+      zespol: tab === 'zespol' && !over, komunikaty: tab === 'komunikaty' && !over,
+      kolejka: over === 'kolejka', podglad: over === 'podglad', panel: over === 'panel', przekaz: over === 'przekaz', konf: over === 'konf',
+      notatka: over === 'notatka', wielegrup: over === 'wielegrup', dok: over === 'dok', wybierz: over === 'wybierz'
+    };
+    const leftCall = tab === 'glowna' && (!over || over === 'kolejka');
+    const back = () => this.setState({ over: null, noteRec: false });
+
+    const qAll = c.queue.slice().sort((a, b) => a.since - b.since).map((x) => Object.assign(prof(x.who), {
+      wait: mmss(t - x.since), peek: () => this.setState({ over: 'podglad', pick: x.who }), answer: () => this.answer(x.who)
+    }));
+    const EMPTY = { name: '', lineNum: '', place: '', wait: '', unit: '', loc: '', srcLabel: '', peek: null, answer: null };
+    const cols = SRC_ORDER.map((k) => { const all = qAll.filter((x) => x.src === k); return { label: SRC[k], n: all.length, z: all.length ? '' : 'z', has: all.length > 0, none: all.length === 0, c: all[0] || EMPTY, all }; });
+
+    const heldRows = (n) => Array.from({ length: n }, (_, i) => {
+      const h = c.held[i];
+      if (!h) return { has: false, free: true, name: '', line: '', time: '', sub: '', resume: null };
+      const p = prof(h.who);
+      return { has: true, free: false, name: h.who, line: p.line, sub: p.srcLabel + ' · ' + p.num, time: mmss(t - h.since), resume: () => this.resume(i) };
+    });
+
+    const conf = c.conf;
+    const bar = A ? {
+      state: A.line + ' · ' + (c.consult ? 'Konsultacja' : conf ? 'Konferencja' : c.mute ? 'Mikrofon wyłączony' : 'Rozmowa'),
+      name: A.name,
+      sub: c.consult ? 'Rozmówca czeka: ' + c.consult.orig : conf && conf.length > 1 ? 'Uczestnicy: ' + conf.join(', ') : A.num,
+      time: mmss(t - c.active.since), rec: !fail, noRec: fail
+    } : { state: '', name: '', sub: '', time: '', rec: false, noRec: false };
+    const L = A ? {
+      title: c.consult ? 'Konsultacja' : conf ? 'Konferencja' : 'Rozmowa', time: bar.time,
+      srcLine: A.srcLabel + ' · ' + A.line + ' · ' + (c.active.out ? 'wychodzące' : 'przychodzące'),
+      name: A.name, num: A.num, loc: A.loc === '—' ? A.unit : A.loc
+    } : { title: 'Rozmowa', time: '', srcLine: '', name: '', num: '', loc: '' };
+
+    const stateOf = (name) => {
+      if (c.active && c.active.who === name) return { cls: 'on', badge: 'Rozmowa', ring: false, go: () => this.setState({ over: 'panel' }) };
+      if (c.queue.some((x) => x.who === name)) return { cls: 'ring', badge: 'Dzwoni', ring: true, go: () => this.answer(name) };
+      const hi = c.held.findIndex((x) => x.who === name);
+      if (hi >= 0) return { cls: '', badge: 'Zawieszone', ring: false, go: () => this.resume(hi) };
+      return { cls: '', badge: '', ring: false, go: () => this.dial(name) };
+    };
+    const speed = ALIASES.map((name) => Object.assign({ name, num: (BY[name] || {}).num || '', desc: descOf(name) }, stateOf(name)));
+
+    const recent = (s.recent || RECENT0).map((r) => {
+      const ri = this.recs().findIndex((x) => x.n === r[1]);
+      return {
+        time: r[0], name: r[1], num: r[2], dir: r[3], dur: r[4], saved: r[6] || 'Zapisano',
+        icon: r[5] === 'radio' ? I.radio : r[3] === 'Przychodzące' ? I.phIn : I.phOut, againIcon: r[5] === 'radio' ? I.radio : I.phone,
+        play: () => (ri >= 0 ? this.playRec(ri) : this.say('Nagranie pojawi się po zapisie w rejestratorze')),
+        againLabel: r[5] === 'radio' ? 'Radio' : 'Oddzwoń',
+        again: r[5] === 'radio' ? () => this.setState({ tab: 'radio', over: null }) : () => this.dial(r[1])
+      };
+    });
+
+    const dial = String(this.get('dial', ''));
+    const keys = KEYS.map((k) => ({ d: k[0], l: k[1], go: () => this.setState({ dial: (String(this.get('dial', '')) + k[0]).slice(0, 22) }) }));
+    const dtmf = this.get('dtmf', '');
+    const dtmfKeys = KEYS.map((k) => ({ d: k[0], l: k[1], go: () => this.setState({ dtmf: (String(this.get('dtmf', '')) + k[0]).slice(-24) }) }));
+
+    const grp = this.get('grp', 1), q = String(this.get('q', ''));
+    const FREE = { has: false, free: true, name: '', num: '', cls: '', badge: '', ring: false, go: null, lineLabel: '', grpName: '' };
+    const tileOf = (d, extra) => Object.assign({ has: true, free: false, name: d.name, num: d.num, lineLabel: '', grpName: '' }, stateOf(d.name), extra || {});
+    let cTiles = [], kwRows = [], results = [];
+    const hasQ = q.trim().length > 0;
+    if (hasQ) {
+      const n = norm(q.trim());
+      results = DIR.filter((d) => norm(d.name + ' ' + d.num + ' ' + (d.g === 0 ? REGIONS[d.i] : GROUPS[d.g])).includes(n)).slice(0, 36)
+        .map((d) => tileOf(d, { grpName: d.g === 0 ? 'SK KW · woj. ' + REGIONS[d.i] : GROUPS[d.g] }));
+    } else if (grp === 0) {
+      kwRows = CITIES.map((city, i) => ({ city, region: 'woj. ' + REGIONS[i], lines: [tileOf(BY['SK KW ' + city], { lineLabel: 'L1' }), Object.assign({}, FREE, { lineLabel: 'L2' }), Object.assign({}, FREE, { lineLabel: 'L3' })] }));
+    } else {
+      const list = DIR.filter((d) => d.g === grp);
+      cTiles = list.map((d) => tileOf(d));
+    }
+    const grps = GROUPS.map((label, i) => ({ label, on: String(!hasQ && grp === i), go: () => this.setState({ grp: i, q: '' }) }));
+
+    const rx = this.get('rx', [0, 1, 2]), tx = this.get('tx', 0), multi = this.get('multi', null), ptt = !!this.get('ptt', false);
+    const lvN = 8 + ((t * 7) % 6);
+    const lv = Array.from({ length: 16 }, (_, i) => (i < lvN ? 'f' : ''));
+    const rItem = (i) => {
+      const r = RADIO[i], listening = rx.includes(i), receiving = i === 0 && listening;
+      const isTx = multi ? multi.includes(i) : tx === i;
+      return {
+        name: r[0], short: r[1], kind: r[2], rid: r[3], listen: String(listening),
+        listenLabel: (listening ? 'Wyłącz nasłuch: ' : 'Włącz nasłuch: ') + r[1], listenText: listening ? 'Wyłącz nasłuch' : 'Włącz nasłuch',
+        spk: listening ? I.vol : I.volX, st: receiving ? 'RX' : listening ? 'Nasłuch' : 'Wył.', stLong: receiving ? 'Odbiór' : listening ? 'Nasłuch' : 'Dostępna',
+        stColor: listening ? 'var(--fg)' : 'var(--mut)', dotCls: receiving ? 'blink' : listening ? '' : 'x',
+        rxNow: receiving, idle: !receiving, isTx, notTx: !isTx, selCls: isTx ? 'sel' : '',
+        toggle: () => this.toggleRx(i), pick: () => this.pickTx(i)
+      };
+    };
+    const rLeft = [0, 1, 2].map(rItem), rAll = RADIO.map((_, i) => rItem(i));
+    const txTarget = multi ? 'Wiele grup · ' + multi.map((i) => RADIO[i][1]).join(', ') : RADIO[tx][0];
+    const rmode = this.get('rmode', 0), rid = String(this.get('rid', '')), dx = this.get('dx', 0);
+    const md = this.get('mdraft', [0, 1, 2]), temp = !!s.temp;
+    const mList = RADIO.map((r, i) => ({
+      name: r[0], kind: r[2] + ' · ' + r[3], on: String(md.includes(i)), cls: md.includes(i) ? 'sel' : '', chk: md.includes(i) ? 'y' : '',
+      go: () => { const cur = this.get('mdraft', [0, 1, 2]); this.setState({ mdraft: cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat([i]).sort() }); }
+    }));
+
+    const rf = this.get('rf', 0), rq = String(this.get('rq', '')), rec = this.get('rec', 0), pos = this.get('pos', 24), play = !!s.play;
+    const rfOpen = !!s.rfOpen, fDay = s.fDay || 0, fLen = s.fLen || 0;
+    const notes = s.recNotes || {};
+    const recTag = (i) => (notes[i] ? notes[i].tag : this.recs()[i].tag);
+    const recNote = (i) => (notes[i] ? notes[i].note : this.recs()[i].note);
+    const recIcon = (r) => (r.kind === 'radio' ? I.radio : r.dir === 'Przychodzące' ? I.phIn : I.phOut);
+    const recRows = this.recs().map((r, i) => ({ r, i }))
+      .filter((o) => (rf === 0 || (rf === 1 && o.r.kind === 'tel') || (rf === 2 && o.r.kind === 'radio') || (rf === 3 && !!recTag(o.i))) && (!fLen || o.r.d > 60)
+        && (!rq.trim() || norm(o.r.n + ' ' + o.r.num + ' op-02').includes(norm(rq.trim()))))
+      .map((o) => ({ time: o.r.t, name: o.r.n, meta: o.r.t + ' · ' + o.r.dir, dur: mmss(o.r.d), tag: recTag(o.i), hasTag: !!recTag(o.i), icon: recIcon(o.r), cls: o.i === rec ? 'sel' : '', go: () => this.setState({ rec: o.i, pos: 0, play: false }) }));
+    const R = this.recs()[rec] || this.recs()[0];
+    const bars = Array.from({ length: 110 }, (_, i) => ({ h: 12 + ((i * 37 + rec * 11) % 9) * 8 + ((i * 13) % 5) * 2, c: i / 110 < pos / R.d ? 'p' : '' }));
+    const pl = {
+      name: R.n, meta: R.t + ' · ' + (R.kind === 'radio' ? 'TETRA ' + R.num : R.num),
+      ids: (R.kind === 'radio' ? 'ID ' : 'Nr ') + R.num + ' · Stanowisko 02 · OP-02', icon: recIcon(R), bars, pos: mmss(pos), dur: mmss(R.d),
+      pIcon: play ? I.pauseF : I.play, pLabel: play ? 'Pauza' : 'Odtwórz', tag: recTag(rec), hasTag: !!recTag(rec),
+      note: recNote(rec) || 'Brak notatki', noteColor: recNote(rec) ? 'var(--fg)' : 'var(--mut)',
+      againLabel: R.kind === 'radio' ? 'Przejdź do grupy' : 'Oddzwoń', againIcon: R.kind === 'radio' ? I.radio : I.phone,
+      again: R.kind === 'radio' ? () => { this.setState({ tab: 'radio', over: null, tx: R.g, multi: null }); this.say('Cel PTT: ' + RADIO[R.g][0]); } : () => this.dial(R.n)
+    };
+
+    const mem = this.get('mem', 0);
+    const members = MEMBERS.map((m, i) => ({ name: m[0], sub: m[3] === 'busy' ? m[1] + ' · ' + mmss(m[4] + t) : m[1], st: m[2], dot: m[3] === 'busy' ? '' : m[3] === 'ok' ? 'o' : 'x', cls: i === mem ? 'sel' : '', go: () => this.setState({ mem: i }) }));
+    const chatAll = s.chat || CHAT0;
+    const chat = (chatAll[mem] || []).map((x) => ({ cls: x[0], text: x[1], meta: x[2] }));
+    const chatDraft = s.chatDraft || '';
+    const ic = s.ic === mem;
+
+    const dsel = this.get('dsel', 0), dmode = this.get('dmode', null), D = this.dokcalls()[dsel];
+    const dkRows = this.dokcalls().map((d, i) => ({ station: d[0], caller: d[1], time: mmss(d[2] + t), cls: i === dsel ? 'sel' : '', go: () => this.setState({ dsel: i, dmode: null }) }));
+    const dkActs = [['Słuchaj', I.headset], ['Dołącz', I.users], ['Przejmij', I.fwd]].map((a, i) => ({
+      label: a[0], icon: a[1], on: String(dmode === i),
+      go: () => { this.setState({ dmode: i }); this.say(['Słuchasz: ', 'Dołączono do rozmowy: ', 'Wysłano prośbę o przejęcie: '][i] + D[0]); }
+    }));
+
+    const read = !!s.read, ack = !!s.ack, svcOpen = !!s.svcOpen;
+    const msgsAll = (fail ? [ALARM] : []).concat(NEWS);
+    const msel = Math.min(this.get('msel', 0), msgsAll.length - 1);
+    const msgs = msgsAll.map((n, i) => ({
+      title: n.title, meta: n.meta, icon: n.alarm ? I.alert : n.kind === 'Wewnętrzny' ? I.mail : I.act,
+      isNew: (!!n.alarm && !ack) || (!!n.first && !read), cls: !svcOpen && i === msel ? 'sel' : '', color: n.alarm ? 'var(--warn)' : 'var(--fg)',
+      go: () => this.setState({ msel: i, svcOpen: false })
+    }));
+    const M = msgsAll[msel];
+    const unread = (read ? 0 : 1) + (fail && !ack ? 1 : 0);
+    const svcRows = [['Telefonia', true, 'Działa'], ['TETRA', true, 'Działa'], ['Rejestrator', !fail, fail ? 'Brak odpowiedzi od 09:43' : 'Działa · zapis potwierdzony'], ['SWD', true, 'Działa · zalogowano OP-02']]
+      .map((v) => ({ name: v[0], state: v[2], cls: v[1] ? '' : 'bad blink', color: v[1] ? 'var(--fg)' : 'var(--warn)' }));
+
+    const to = this.get('to', 'Stanowisko 03'), tmode = this.get('tmode', 0), tq = String(this.get('tq', ''));
+    const pool = tq.trim() ? DIR.filter((d) => norm(d.name + ' ' + d.num).includes(norm(tq.trim()))).map((d) => d.name) : DESTS;
+    const iconFor = (n) => (/^Stanowisko|DOK/.test(n) ? I.headset : I.phone);
+    const dests = pool.filter((n) => !A || n !== A.name).slice(0, 9).map((n) => { const p = prof(n); return { name: n, desc: p.unit, num: p.num, icon: iconFor(n), cls: n === to ? 'sel' : '', go: () => this.setState({ to: n }) }; });
+    const cs = c.consult;
+    const tr = cs ? {
+      title: 'Konsultacja', pick: false, consult: true, from: cs.orig, fromSt: 'Czeka na linii', to: cs.to, toSt: 'Konsultacja', info: '',
+      log: [[hms(this.base() + cs.origSince), 'Odebrano · ' + cs.orig], [hms(this.base() + cs.at), 'Zawieszono rozmówcę'], [hms(this.base() + cs.at), 'Konsultacja · ' + cs.to]].map((l) => ({ t: l[0], text: l[1] })),
+      goLabel: '', icon: I.fwd, go: null
+    } : {
+      title: 'Przekaż rozmowę', pick: true, consult: false, from: A ? A.name : '—', fromSt: 'Rozmówca', to, toSt: 'Do',
+      info: tmode === 0 ? 'Rozmówca czeka na linii i nie słyszy konsultacji.' : 'Rozmowa trafi od razu do odbiorcy.',
+      goLabel: tmode === 0 ? 'Zadzwoń do odbiorcy' : 'Przekaż', icon: tmode === 0 ? I.phone : I.fwd,
+      go: () => (this.get('tmode', 0) === 0 ? this.startConsult() : this.blind()), log: []
+    };
+
+    const confList = conf || (A ? [A.name] : []);
+    const confRows = confList.map((n, i) => { const p = prof(n); return { name: n, sub: p.srcLabel + ' · ' + p.num, drop: () => this.dropConf(i) }; });
+    const confAdd = pool.filter((n) => !confList.includes(n)).slice(0, 8).map((n) => ({ name: n, desc: prof(n).unit, icon: iconFor(n), go: () => this.addConf(n) }));
+
+    const noteRec = !!s.noteRec, tag = this.get('tag', 0), custom = s.custom || '', linked = !!this.get('linked', false);
+    const nt = noteRec
+      ? { title: 'Etykieta', who: R.n, meta: '15.12.2026 · ' + R.t + ' · ' + (R.kind === 'radio' ? 'TETRA' : 'Telefon') + ' · ' + mmss(R.d), kind: 'Nagranie', icon: recIcon(R), save: 'Zapisz etykietę' }
+      : { title: 'Notatka', who: A ? A.name : '—', meta: A ? A.srcLabel + ' · ' + A.num + ' · ' + bar.time : '', kind: fail ? 'Zapis niepotwierdzony' : 'Rozmowa', icon: I.phone, save: 'Zapisz notatkę' };
+    const tags = TAGS.map((label, i) => ({ label, on: String(tag === i), go: () => this.setState({ tag: this.get('tag', 0) === i ? -1 : i }) }));
+
+    const pick = this.get('pick', 'ERCC'), pq = c.queue.find((x) => x.who === pick);
+    const pk = pq ? Object.assign(prof(pick), {
+      has: true, gone: false, wait: mmss(t - pq.since), from: hms(this.base() + pq.since), answer: () => this.answer(pick),
+      answerLabel: hasActive && !cs ? 'Zawieś i odbierz' : 'Odbierz', holdNote: A ? 'Po odebraniu rozmowa z ' + A.name + ' zostanie zawieszona.' : ''
+    }) : { has: false, gone: true, name: '', srcLabel: '', num: '', place: '', unit: '', loc: '', line: '', wait: '', from: '', answer: null, answerLabel: '', holdNote: '' };
+    const P = A ? Object.assign({}, A, { from: hms(this.base() + c.active.since) }) : { name: '', srcLabel: '', num: '', unit: '', loc: '', line: '', from: '', place: '' };
+
+    const acts = [
+      { label: cs ? 'Wróć do rozmówcy' : 'Zawieś', sub: '', icon: cs ? I.back : I.pause, on: 'false', go: () => this.hold() },
+      { label: c.mute ? 'Mikrofon' : 'Wycisz', sub: '', icon: c.mute ? I.mic : I.micOff, on: String(!!c.mute), go: () => { const cc = this.calls(); this.put(Object.assign({}, cc, { mute: !cc.mute })); this.say(cc.mute ? 'Mikrofon włączony' : 'Mikrofon wyłączony'); } },
+      { label: 'Przekaż', sub: cs ? 'do: ' + cs.to : '', icon: I.fwd, on: String(over === 'przekaz'), go: () => (this.calls().consult ? this.completeTr() : this.setState({ over: 'przekaz' })) },
+      { label: 'Konferencja', sub: conf && conf.length > 1 ? 'Uczestnicy: ' + (conf.length + 1) : '', icon: I.users, on: String(over === 'konf' || !!conf), go: () => this.openConf() },
+      { label: 'Notatka', sub: '', icon: I.note, on: String(over === 'notatka'), go: () => this.setState({ over: 'notatka', noteRec: false }) }
+    ].map((a) => Object.assign(a, { off: !hasActive, hasSub: !!a.sub }));
+
+    const tabs = [['glowna', 'Główna'], ['kontakty', 'Kontakty'], ['radio', 'Radio'], ['nagrania', 'Nagrania'], ['zespol', 'Zespół'], ['komunikaty', 'Komunikaty']]
+      .map((x) => ({ label: x[1], cur: tab === x[0] ? 'page' : 'false', go: () => this.setState({ tab: x[0], over: null, noteRec: false }), hasN: x[0] === 'komunikaty' && unread > 0, n: unread }));
+    const svc = [['Telefonia', true], ['TETRA', true], ['Rejestrator', !fail], ['SWD', true]]
+      .map((v) => ({ label: v[1] ? v[0] : v[0] + ' · brak zapisu', cls: v[1] ? '' : 'bad blink', color: v[1] ? 'var(--mut)' : 'var(--warn)' }));
+    const dev = this.get('dev', 0), focus = !!s.focus;
+    const lastDialed = ['MSWiA', 'RCB', 'Stanowisko 03', 'SK KW Poznań'].map((n) => { const p = prof(n); return { name: n, unit: p.unit, num: p.num, go: () => this.setState({ dial: p.num }) }; });
+
+    return {
+      I, dk: dark ? 'dark' : '', clock: hms(this.base() + t), roleLabel: role, svc, tabs,
+      devLabel: dev ? 'Słuchawka' : 'Zestaw nagłowny', devSwitch: dev ? 'Użyj zestawu nagłownego' : 'Użyj słuchawki',
+      toggleDev: () => { const d = this.get('dev', 0) ? 0 : 1; this.setState({ dev: d }); this.say('Tor audio: ' + (d ? 'słuchawka' : 'zestaw nagłowny')); },
+      darkLabel: dark ? 'Tryb dzienny' : 'Tryb nocny', darkIcon: dark ? I.sun : I.moon, toggleDark: () => this.setState({ dark: !dark }),
+      focusP: String(focus), focusLabel: focus ? 'Koncentracja włączona' : 'Koncentracja',
+      toggleFocus: () => { this.setState({ focus: !focus }); this.say(focus ? 'Koncentracja wyłączona' : 'Koncentracja: wyciszono zwykłe powiadomienia'); },
+      show, leftCall, leftQueue: !leftCall, hasActive, noActive: !hasActive, L, bar, P, pk,
+      openPanel: () => this.setState({ over: 'panel' }), goContacts: () => this.setState({ tab: 'kontakty', over: null }),
+      openQueue: () => this.setState({ tab: 'glowna', over: 'kolejka' }), goRadio: () => this.setState({ tab: 'radio', over: null }),
+      goRec: () => this.setState({ tab: 'nagrania', over: null }), playLast: () => this.playRec(0), back,
+      qn: qAll.length, qz: qAll.length ? '' : 'z', qEmpty: qAll.length === 0, qTop: qAll.slice(0, 4), qAll, cols,
+      qBySrc: !this.get('qmode', 0), qByTime: !!this.get('qmode', 0), qBySrcP: String(!this.get('qmode', 0)), qByTimeP: String(!!this.get('qmode', 0)),
+      setQSrc: () => this.setState({ qmode: 0 }), setQTime: () => this.setState({ qmode: 1 }),
+      hn: c.held.length, hz: c.held.length ? '' : 'z', held2: heldRows(2), held4: heldRows(4),
+      speed, recent, keys, dial, dialEmpty: !dial.trim(), onDial: (e) => this.setState({ dial: e.target.value.replace(/[^0-9*#+]/g, '').slice(0, 22) }),
+      delDigit: () => this.setState({ dial: String(this.get('dial', '')).slice(0, -1) }), dialNow: () => this.dialNumber(),
+      openDial: () => this.setState({ over: 'wybierz' }), lastDialed,
+      dtmfShown: dtmf || '—', dtmfKeys, clrDtmf: () => this.setState({ dtmf: '' }),
+      vol: this.get('vol', 76), onVol: (e) => this.setState({ vol: Number(e.target.value) }),
+      q, hasQ, onQ: (e) => this.setState({ q: e.target.value }), clrQ: () => this.setState({ q: '' }), grps,
+      showGrid: !hasQ && grp !== 0, showKW: !hasQ && grp === 0, showRes: hasQ, noRes: hasQ && results.length === 0, cTiles, kwRows, results,
+      rLeft, rAll, lv, pttCls: ptt ? 'tx' : '', pttTarget: multi ? 'Wiele grup (' + multi.length + ')' : RADIO[tx][0], pttHint: ptt ? 'Nadajesz' : 'Przytrzymaj, aby mówić',
+      pttDown: () => this.setState({ ptt: true }), pttUp: () => { if (this.get('ptt', false)) this.setState({ ptt: false }); },
+      txName: txTarget, txState: ptt ? 'Nadajesz' : 'Gotowy · PTT zwolniony', rxOn: rx.includes(0), rxNow: rx.includes(0) ? 'Grupa krajowa · ID T-014' : 'Brak transmisji',
+      rxSummary: rx.length ? 'Nasłuch: ' + rx.length + ' ' + plural(rx.length, 'grupa', 'grupy', 'grup') : 'Nasłuch wyłączony',
+      rmG: rmode === 0, rmI: rmode === 1, rmGP: String(rmode === 0), rmIP: String(rmode === 1), setRG: () => this.setState({ rmode: 0 }), setRI: () => this.setState({ rmode: 1 }),
+      rid, ridEmpty: !rid.trim(), onRid: (e) => this.setState({ rid: e.target.value.toUpperCase() }),
+      dxSP: String(dx === 0), dxDP: String(dx === 1), setS: () => this.setState({ dx: 0 }), setD: () => this.setState({ dx: 1 }),
+      radioCall: () => this.say('Wywołanie ' + rid + ' · ' + (dx ? 'dupleks' : 'simpleks')),
+      rids: [['T-014', 'Grupa krajowa'], ['T-022', 'Grupa wojewódzka A'], ['T-037', 'Grupa szkoleniowa']].map((x) => ({ id: x[0], g: x[1], cls: rid === x[0] ? 'sel' : '', go: () => this.setState({ rid: x[0] }) })),
+      multiOn: !!multi, multiOff: !multi, unMulti: () => { this.setState({ multi: null }); this.say('Cel PTT: ' + RADIO[tx][0]); },
+      openMulti: () => this.setState({ over: 'wielegrup', temp: false }), tempGroup: () => this.setState({ over: 'wielegrup', temp: true }),
+      multiTitle: temp ? 'Grupa tymczasowa' : 'Komunikat do wielu grup', temp, tempName: s.tempName || '', onTemp: (e) => this.setState({ tempName: e.target.value }),
+      mList, mCount: md.length, mZero: md.length === 0,
+      mAll: () => this.setState({ mdraft: [0, 1, 2, 3, 4, 5] }), mNone: () => this.setState({ mdraft: [] }),
+      mConfirmLabel: 'Ustaw cel PTT',
+      mConfirm: () => { const m = this.get('mdraft', [0, 1, 2]).slice(); this.setState({ multi: m, over: null, tab: 'radio' }); this.say('Cel PTT: wiele grup (' + m.length + ')'); },
+      rFilters: ['Wszystkie', 'Telefon', 'Radio', 'Z etykietą'].map((label, i) => ({ label, on: String(rf === i), go: () => this.setState({ rf: i }) })),
+      rfOpen, rfOpenP: String(rfOpen), toggleRf: () => this.setState({ rfOpen: !rfOpen }),
+      fDay0: String(fDay === 0), fDay1: String(fDay === 1), setDay0: () => this.setState({ fDay: 0 }), setDay1: () => this.setState({ fDay: 1 }),
+      fLen0: String(fLen === 0), fLen1: String(fLen === 1), setLen0: () => this.setState({ fLen: 0 }), setLen1: () => this.setState({ fLen: 1 }),
+      rq, onRq: (e) => this.setState({ rq: e.target.value }), recRows, recNone: recRows.length === 0, pl,
+      togglePlay: () => { if (play) { this.setState({ play: false }); return; } this.setState({ play: true, pos: pos >= R.d ? 0 : pos }); },
+      rew: () => this.setState({ pos: Math.max(0, pos - 10) }), ff: () => this.setState({ pos: Math.min(R.d, pos + 10) }),
+      rvol: this.get('rvol', 60), onRvol: (e) => this.setState({ rvol: Number(e.target.value) }),
+      editRecNote: () => { const tg = recTag(rec), ti = TAGS.indexOf(tg); this.setState({ over: 'notatka', noteRec: true, note: recNote(rec) || '', tag: tg ? (ti >= 0 ? ti : 3) : -1, custom: ti < 0 && tg ? tg : '' }); },
+      isDok: role === 'DOK', notDok: role !== 'DOK', openDok: () => this.setState({ over: 'dok' }),
+      askedP: String(!!s.asked), askLabel: s.asked ? 'Wysłano do DOK' : 'Wsparcie DOK',
+      askDok: () => { this.setState({ asked: !s.asked }); if (!s.asked) this.say('Wysłano prośbę o wsparcie do DOK'); },
+      members, memName: MEMBERS[mem][0], icP: String(ic), icLabel: ic ? 'Zakończ interkom' : 'Interkom',
+      intercom: () => { this.setState({ ic: ic ? null : mem }); this.say(ic ? 'Interkom zakończony' : 'Interkom: ' + MEMBERS[mem][0]); },
+      toMember: () => this.setState({ to: MEMBERS[mem][0], over: 'przekaz', tmode: 0 }),
+      inviteMember: () => this.say('Poproszono o dołączenie: ' + MEMBERS[mem][0]),
+      chat, chatEmpty: chat.length === 0, chatDraft, chatNo: !chatDraft.trim(), onChat: (e) => this.setState({ chatDraft: e.target.value }),
+      sendChat: () => {
+        const text = (this.state.chatDraft || '').trim(); if (!text) return;
+        const all = Object.assign({}, this.state.chat || CHAT0);
+        all[mem] = (all[mem] || []).concat([['me', text, 'Ty · ' + hms(this.base() + this.now()).slice(0, 5) + ' · dostarczono']]);
+        this.setState({ chat: all, chatDraft: '' });
+      },
+      dkRows, dkActs, dkd: { station: D[0], caller: D[1], meta: D[3] + ' · ' + mmss(D[2] + t), status: dmode === null ? '' : ['Słuchasz', 'W rozmowie', 'Czeka na zgodę stanowiska'][dmode] },
+      fail, ackNo: !ack, ackYes: ack, ackFail: () => this.setState({ ack: true }),
+      msgs, svcOpen, svcClosed: !svcOpen, svcOpenP: String(svcOpen), toggleSvc: () => this.setState({ svcOpen: !svcOpen }), svcRows,
+      msg: { kind: M.kind, title: M.title, meta: M.meta, body: M.body, color: M.alarm ? 'var(--warn)' : 'var(--fg)', canAck: (!!M.first && !read) || (!!M.alarm && !ack), acked: (!!M.first && read) || (!!M.alarm && ack) },
+      ackMsg: () => this.setState(M.alarm ? { ack: true } : { read: true }), newMsg: () => this.setState({ tab: 'zespol', over: null }),
+      tq, onTq: (e) => this.setState({ tq: e.target.value }), dests, tr, tmCP: String(tmode === 0), tmBP: String(tmode === 1),
+      setTmC: () => this.setState({ tmode: 0 }), setTmB: () => this.setState({ tmode: 1 }),
+      backToCaller: () => this.backToCaller(), completeTr: () => this.completeTr(),
+      confRows, confAdd, leaveConf: () => this.leaveConf(),
+      nt, tags, customTag: tag === 3, custom, onCustom: (e) => this.setState({ custom: e.target.value }),
+      note: String(this.get('note', '')), onNote: (e) => this.setState({ note: e.target.value }),
+      linkedP: String(linked), linkLabel: linked ? 'SWD · TEST-01' : 'Powiąż ze zdarzeniem SWD', toggleLink: () => this.setState({ linked: !linked }),
+      saveNote: () => this.saveNote(),
+      acts, endLabel: cs ? 'Zakończ konsultację' : 'Zakończ', endCall: () => this.endCall(),
+      hasToast: !!s.toast, toast: s.toast || ''
+    };
+  }
+}
+
+(() => {
+  const SVG = 'http://www.w3.org/2000/svg';
+  const EV = { onclick: 'click', onchange: 'input', onpointerdown: 'pointerdown', onpointerup: 'pointerup', onpointerleave: 'pointerleave' };
+  const TPL = document.getElementById('tpl').content;
+  const stage = document.getElementById('stage');
+  const wrap = document.getElementById('wrap');
+  const sel = document.getElementById('view');
+  function dispatch(e) { const f = this.__h && this.__h[e.type]; if (f) f(e); }
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    let v = scope;
+    for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; }
+    return v;
+  }
+  const fill = (s, scope) => s.replace(/\{\{([^}]*)\}\}/g, (m, p) => { const v = look(p, scope); return v == null ? '' : v; });
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'sc-if') { if (look(node.getAttribute('value').replace(/[{}]/g, ''), scope)) for (const c of node.childNodes) build(c, scope, out); return; }
+    if (tag === 'sc-for') {
+      const list = look(node.getAttribute('list').replace(/[{}]/g, ''), scope) || [];
+      const as = node.getAttribute('as');
+      list.forEach((it, i) => { const s = Object.create(scope); s[as] = it; s.$index = i; for (const c of node.childNodes) build(c, s, out); });
+      return;
+    }
+    const svg = node.namespaceURI === SVG || tag === 'svg' || tag === 'path' || tag === 'circle' || tag === 'rect' || tag === 'line' || tag === 'polyline' || tag === 'polygon';
+    const el = svg ? document.createElementNS(SVG, tag) : document.createElement(tag);
+    for (const a of node.attributes) {
+      const full = a.value.match(/^\s*\{\{([^}]*)\}\}\s*$/);
+      const ev = EV[a.name.toLowerCase()];
+      if (ev) {
+        const fn = full ? look(full[1], scope) : null;
+        if (typeof fn === 'function') { (el.__h || (el.__h = {}))[ev] = fn; el.addEventListener(ev, dispatch); }
+        continue;
+      }
+      if (a.name.startsWith('hint-')) continue;
+      const v = full ? look(full[1], scope) : fill(a.value, scope);
+      if (a.name === 'disabled') { if (v === true || v === 'true') el.setAttribute('disabled', ''); continue; }
+      if (a.name === 'value' && (tag === 'input' || tag === 'textarea')) { el.__v = v == null ? '' : String(v); continue; }
+      el.setAttribute(a.name, v == null ? '' : v);
+    }
+    for (const c of node.childNodes) build(c, scope, el);
+    if (el.__v !== undefined) el.value = el.__v;
+    out.appendChild(el);
+  }
+  function morph(o, n) {
+    if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { o.replaceWith(n); return; }
+    if (o.nodeType === 3) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
+    for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
+    for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+    const had = o.__h || {};
+    for (const t in (n.__h || {})) if (!had[t]) o.addEventListener(t, dispatch);
+    o.__h = n.__h;
+    if (n.__v !== undefined && o.value !== n.__v) o.value = n.__v;
+    morphKids(o, n);
+  }
+  function morphKids(o, n) {
+    const ok = [...o.childNodes], nk = [...n.childNodes];
+    for (let i = 0; i < nk.length; i++) { if (i < ok.length) morph(ok[i], nk[i]); else o.appendChild(nk[i]); }
+    for (let i = nk.length; i < ok.length; i++) ok[i].remove();
+  }
+  let comp = null, pending = false;
+  function render() {
+    const box = document.createElement('div');
+    const vals = comp.renderVals();
+    for (const c of TPL.childNodes) build(c, vals, box);
+    morphKids(stage, box);
+  }
+  schedule = () => { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; if (comp) render(); }); };
+  function start() {
+    if (comp && comp.componentWillUnmount) comp.componentWillUnmount();
+    comp = new Component();
+    comp.props = { view: sel.options[sel.selectedIndex].text, theme: 'jasny' };
+    stage.replaceChildren();
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  }
+  function fit() {
+    const k = Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080);
+    stage.style.transform = 'translate(' + Math.max(0, (wrap.clientWidth - 1920 * k) / 2) + 'px,' + Math.max(0, (wrap.clientHeight - 1080 * k) / 2) + 'px) scale(' + k + ')';
+  }
+  const fromHash = () => { const v = location.hash.slice(1); return [...sel.options].some((o) => o.value === v) ? v : sel.options[0].value; };
+  sel.addEventListener('change', () => { location.hash = sel.value; });
+  window.addEventListener('hashchange', () => { sel.value = fromHash(); start(); });
+  window.addEventListener('resize', fit);
+  sel.value = fromHash();
+  fit();
+  start();
+})();
+</script>
+</body>
+</html>
