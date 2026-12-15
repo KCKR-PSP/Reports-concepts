@@ -1,6 +1,21 @@
 {
   "concepts": [
     {
+      "id": "konsola-sk",
+      "title": "Konsola SK KG PSP",
+      "section": "Stanowisko kierowania",
+      "updated": "15 grudnia 2026 r.",
+      "new": true,
+      "static": true,
+      "description": "Działający prototyp konsoli dyspozytorskiej SK KG PSP na ekran dotykowy 1920×1080: połączenia przychodzące z czterech źródeł, rozmowa, zawieszanie, przekazywanie z konsultacją, konferencja, kontakty, radio z PTT i komunikat do wielu grup, nagrania z notatką, zespół i nadzór DOK, komunikaty, tryb nocny. Lista „Widok” otwiera każdy ekran i 9 kroków scenariusza zdarzenia. Dane przykładowe.",
+      "boards": [
+        {
+          "page": "index.html",
+          "title": "Prototyp"
+        }
+      ]
+    },
+    {
       "id": "mapy",
       "title": "Mapy",
       "section": "Planowanie operacyjne",
