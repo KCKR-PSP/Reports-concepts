@@ -16,6 +16,21 @@
       ]
     },
     {
+      "id": "procedury",
+      "title": "Procedury",
+      "section": "Organizacja",
+      "updated": "16 grudnia 2026 r.",
+      "new": true,
+      "static": true,
+      "description": "Działający prototyp repozytorium procedur ze Spotlight (⌘K): wyszukiwanie po sytuacji, kodzie i treści kroków, wynik otwiera właściwy krok; lista obowiązujących, do zapoznania, w opracowaniu i uchylonych; karta procedury z przebiegiem krok po kroku, schematem BPMN generowanym z kroków, kartą działań do wydruku, metryką z pismami źródłowymi, zapoznaniem i historią wersji; edytor bloków z uzgodnieniami i publikacją; rejestr pism źródłowych do przypisania. Widok KG, KW (uzupełnienie lokalne) i KP. Dane przykładowe.",
+      "boards": [
+        {
+          "page": "index.html",
+          "title": "Prototyp"
+        }
+      ]
+    },
+    {
       "id": "mapy",
       "title": "Mapy",
       "section": "Planowanie operacyjne",
