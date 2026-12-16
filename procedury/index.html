@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Procedury · Reports (koncepcja)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Tokeny powłoki z resources/css/app.css (motyw jasny) i paleta .cz z resources/css/casualties.css */
+:root{
+  --background:200 11% 93%;--foreground:200 16% 13%;--border:200 12% 86%;--muted-foreground:201 9% 36%;
+  --sidebar-foreground:200 12% 24%;--sidebar-primary:200 16% 13%;--sidebar-primary-foreground:0 0% 100%;--sidebar-accent:200 12% 94%;
+  --glass-surface:0 0% 100%;--glass-alpha:.56;--glass-strong-alpha:.9;--glass-pill-alpha:.32;--glass-edge-alpha:.75;
+  --glass-blur:22px;--glass-saturate:150%;--shadow-color:200 35% 12%;--mist-from:200 11% 92%;--mist-to:202 10% 79%;
+  --ink:#141719;--ink-2:#2a3034;
+  --bg:#ebeef0;--fg:#1c2427;--mut:#535f65;--line:#d3dadd;--soft:#e1e6e9;--warn:#b3261e;
+  --left:calc(1rem + 3.75rem + 2px + 1rem);
+}
+*{box-sizing:border-box}
+html{min-height:100%}
+body{margin:0;min-height:100vh;font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif;color:var(--fg);background:linear-gradient(160deg,hsl(var(--mist-from)),hsl(var(--mist-to))) fixed,hsl(var(--background));font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--fg);text-underline-offset:4px}
+.app-glass,.app-glass-strong{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));border:1px solid hsl(var(--glass-surface)/var(--glass-edge-alpha));box-shadow:inset 0 1px 0 hsl(var(--glass-surface)/.5),0 18px 40px -22px hsl(var(--shadow-color)/.45)}
+.app-glass{background:hsl(var(--glass-surface)/var(--glass-alpha))}
+.app-glass-strong{background:hsl(var(--glass-surface)/var(--glass-strong-alpha))}
+
+/* Pigułka */
+.shell-pill{position:fixed;z-index:30;display:flex;align-items:center;gap:.25rem;padding:.5rem;border-radius:9999px;--glass-alpha:var(--glass-pill-alpha);--glass-blur:20px;--glass-saturate:180%;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+@media (min-width:768px){.shell-pill{top:50%;bottom:auto;left:1rem;flex-direction:column;transform:translateY(-50%)}}
+.shell-pill-item{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;border:0;background:none;color:hsl(var(--sidebar-foreground))}
+.shell-pill-item:hover{background:hsl(var(--sidebar-accent))}
+.shell-pill-item[aria-current=page]{background:hsl(var(--sidebar-primary));color:hsl(var(--sidebar-primary-foreground))}
+.shell-pill-item svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.r-mark{width:2.75rem;height:2.75rem;border-radius:9999px;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.avatar{width:2.25rem;height:2.25rem;border-radius:9999px;background:hsl(200 12% 80%);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin:.25rem}
+
+/* Strona (.cz) */
+.cz-wrap{max-width:1360px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 96px;display:flex;flex-direction:column;gap:28px}
+@media (min-width:768px){.cz-wrap{padding-left:max(var(--left),clamp(16px,4vw,40px))}}
+.cz-eyebrow{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+h1{margin:0;font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+@media (max-width:640px){h1{font-size:26px}}
+.sub{margin:8px 0 0;font-size:15px;color:var(--mut)}
+.cz-h2{margin:0;font-size:18px;font-weight:600}
+.cz-note{margin:0;font-size:13px;color:var(--mut)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.cz-tab{background:none;border:0;border-bottom:2px solid transparent;margin:0 32px -1px 0;padding:12px 0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cz-tab:hover{color:var(--fg)}
+.cz-tab[aria-current=page]{color:var(--fg);border-bottom-color:var(--fg)}
+.cz-lnk{background:none;border:0;padding:6px 0;font-size:13px;color:var(--mut);text-underline-offset:6px;margin-right:18px}
+.cz-lnk:hover{color:var(--fg)}
+.cz-lnk[aria-pressed=true]{color:var(--fg);text-decoration:underline;text-decoration-thickness:2px}
+.cz-back{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:4px 10px 4px 0;font-size:13px;font-weight:500;align-self:flex-start}
+.cz-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.cz-tag{display:inline-block;padding:2px 7px;border:1px solid var(--fg);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.cz-tag[data-solid=true]{background:var(--fg);color:var(--bg)}
+.cz-tag[data-warn=true]{border-color:var(--warn);color:var(--warn)}
+.cz-outline{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;padding:9px 14px;min-height:40px;font-size:13px;font-weight:500}
+.cz-outline:hover{border-color:var(--fg)}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+.btn:hover{background:var(--ink-2)}
+.btn:disabled{opacity:.35;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.search{height:40px;width:min(420px,100%);border:1px solid var(--line);background:hsl(0 0% 100%/.7);padding:0 12px;outline:none}
+.search:focus{border-color:var(--fg)}
+
+/* Tabela */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:8px 16px 8px 0;border-bottom:1px solid var(--fg);white-space:nowrap}
+td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--soft)}
+td.id{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dim{color:var(--mut)}
+tr.gone td{color:var(--mut)}
+.empty{padding:16px 0;color:var(--mut)}
+
+/* Przebieg */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:44px 140px 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.step{grid-template-columns:36px 1fr}.step .role{grid-column:2}.step .what{grid-column:2}}
+.step .n{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
+.step .role{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding-top:2px}
+.step .what{font-size:15px;line-height:1.45}
+.step .meta{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
+.step .kind{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.step.warn .what{color:var(--warn);font-weight:600}
+.step.local{background:hsl(0 0% 100%/.45)}
+.step.local .n{color:var(--mut)}
+.step ul{margin:6px 0 0;padding-left:18px}
+.localhead{padding:18px 0 6px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+
+/* Metryka */
+.kv{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:0;max-width:900px}
+.kv dt,.kv dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv dt{color:var(--mut);font-size:13px;padding-right:16px}
+.kv dd{font-size:14px}
+
+/* Schemat */
+.diagram{overflow-x:auto;background:hsl(0 0% 100%/.55);border:1px solid var(--line)}
+.diagram svg{display:block}
+.diagram text{font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif}
+
+/* Karta działań */
+.card{background:#fff;max-width:720px;padding:28px 32px;border:1px solid var(--line)}
+.card h2{margin:0;font-size:20px;font-weight:600}
+.card .cz-eyebrow{margin-bottom:6px}
+.chk{list-style:none;margin:18px 0 0;padding:0}
+.chk li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.chk li.done span{color:var(--mut);text-decoration:line-through}
+.chk .w{color:var(--warn);font-weight:600}
+.chk small{display:block;color:var(--mut);font-size:13px}
+
+/* Edytor */
+.ed{display:grid;grid-template-columns:minmax(380px,520px) 1fr;gap:28px;align-items:start}
+@media (max-width:1100px){.ed{grid-template-columns:1fr}}
+.blocks{display:flex;flex-direction:column}
+.blk{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.blk .n{font-weight:600;font-variant-numeric:tabular-nums;padding-top:8px}
+.blk .f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.blk .line{display:flex;gap:6px;flex-wrap:wrap}
+.blk select,.blk input,.blk textarea,.fld input,.fld select{height:34px;border:1px solid var(--line);background:#fff;padding:0 8px;outline:none;min-width:0}
+.blk textarea{height:auto;min-height:52px;padding:7px 8px;resize:vertical;width:100%}
+.blk select:focus,.blk input:focus,.blk textarea:focus,.fld input:focus,.fld select:focus{border-color:var(--fg)}
+.blk .ops{display:flex;flex-direction:column;gap:2px}
+.blk .ops button{width:30px;height:28px;border:0;background:none;color:var(--mut);font-size:15px}
+.blk .ops button:hover{color:var(--fg);background:var(--soft)}
+.blk .err{color:var(--warn);font-size:12px}
+.add{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px}
+.add button{border:1px solid var(--line);background:none;height:32px;padding:0 10px;font-size:12px;font-weight:600}
+.add button:hover{border-color:var(--fg)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11px;color:var(--mut)}
+.fld.wide{grid-column:1/-1}
+.flow{display:flex;flex-wrap:wrap;gap:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.flow span{padding:6px 12px;border:1px solid var(--line);margin-right:-1px;color:var(--mut)}
+.flow span[aria-current=step]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.flow span.done{color:var(--fg)}
+.sticky{position:sticky;top:16px}
+
+.toast{position:fixed;z-index:60;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;font-size:13px;display:none;max-width:86vw}
+@media (min-width:768px){.toast{bottom:24px}}
+
+/* Spotlight: GlobalSpotlight.vue, SpotlightResults.vue, wiersze i glass-overlay.css z main */
+.glass-overlay-backdrop{position:fixed;inset:0;z-index:70;background:rgb(0 0 0/.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity 220ms ease;pointer-events:none}
+.glass-overlay-backdrop.open{opacity:1;pointer-events:auto}
+.spotlight{position:fixed;z-index:71;left:0;right:0;top:12vh;margin:0 auto;width:min(46rem,calc(100vw - 2rem));opacity:0;transform:translateY(-12px) scale(.96);filter:blur(6px);transition:opacity 200ms cubic-bezier(.4,0,1,1),transform 200ms cubic-bezier(.4,0,1,1),filter 200ms cubic-bezier(.4,0,1,1);pointer-events:none}
+.spotlight.open{opacity:1;transform:none;filter:none;transition-timing-function:cubic-bezier(.22,1,.36,1);transition-duration:280ms;pointer-events:auto}
+.spotlight-glass{background:hsl(var(--background)/.72);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:0 0 0 1px hsl(var(--foreground)/.08),0 18px 50px -12px rgb(0 0 0/.35)}
+.sp-top{display:flex;align-items:center;gap:12px}
+.sp-field{display:flex;align-items:center;gap:12px;height:56px;min-width:0;flex:1;border-radius:9999px;padding:0 20px}
+.sp-field svg{width:20px;height:20px;flex:none;color:hsl(var(--muted-foreground));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp-field input{height:100%;min-width:0;flex:1;border:0;background:transparent;font-size:18px;color:hsl(var(--foreground));outline:none}
+.sp-field input::placeholder{color:hsl(var(--muted-foreground))}
+.sp-filter{position:relative;display:none;width:56px;height:56px;flex:none;align-items:center;justify-content:center;border-radius:9999px;border:0;color:hsl(var(--foreground)/.8);animation:sp-in 240ms var(--d) cubic-bezier(.22,1,.36,1) both;transition:transform 160ms ease,background-color 160ms ease,color 160ms ease,opacity 160ms ease}
+@media (min-width:640px){.sp-filter{display:flex}}
+.sp-filter svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp-filter:not(:disabled):hover{transform:scale(1.06);background:rgb(255 255 255/.82)}
+.sp-filter:disabled{opacity:.45;cursor:default}
+.sp-filter[aria-pressed=true]{background:hsl(var(--foreground));color:hsl(var(--background))}
+.sp-filter .cnt{position:absolute;top:-4px;right:-4px;display:flex;height:20px;min-width:20px;align-items:center;justify-content:center;border-radius:9999px;background:hsl(var(--background));padding:0 4px;font-size:11px;font-weight:500;color:hsl(var(--foreground));box-shadow:0 0 0 1px hsl(var(--foreground)/.1)}
+@keyframes sp-in{from{opacity:0;transform:translateX(-10px) scale(.9)}}
+.sp-results{margin-top:12px;overflow:hidden;border-radius:4px}
+.sp-list{max-height:460px;overflow-y:auto;padding:6px;scrollbar-width:thin;scrollbar-color:hsl(var(--foreground)/.22) transparent}
+.sp-list hr{margin:6px 8px;border:0;border-top:1px solid hsl(var(--foreground)/.1)}
+.sp-row{display:flex;cursor:pointer;align-items:center;gap:12px;border-radius:3px;padding:8px 12px}
+.sp-row[aria-selected=true]{background:hsl(var(--foreground)/.07)}
+.sp-ico{display:flex;width:32px;height:32px;flex:none;align-items:center;justify-content:center;border-radius:3px;background:hsl(var(--foreground)/.06);color:hsl(var(--foreground)/.8)}
+.sp-ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp-txt{min-width:0;flex:1}
+.sp-txt b,.sp-txt i{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400;font-style:normal}
+.sp-txt b{font-size:14px;color:hsl(var(--foreground))}
+.sp-txt i{font-size:12px;color:hsl(var(--muted-foreground))}
+.sp-txt mark{background:none;color:hsl(var(--foreground));font-weight:600}
+.sp-src{display:flex;flex:none;align-items:center;gap:6px;font-size:11px;color:hsl(var(--muted-foreground))}
+.sp-src .sq{width:8px;height:8px;border-radius:1px}
+.sp-src .due{color:hsl(var(--destructive,0 68% 42%));color:#b3261e;font-weight:600}
+.sp-row.gone .sp-txt b,.sp-row.gone .sp-ico{opacity:.55}
+.sp-tiles{display:flex;flex-wrap:wrap;gap:4px;padding:4px}
+.sp-tile{display:flex;width:5.5rem;cursor:pointer;flex-direction:column;align-items:center;gap:6px;border-radius:3px;padding:8px 4px}
+.sp-tile[aria-selected=true]{background:hsl(var(--foreground)/.07)}
+.sp-tile span:first-child{display:flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:4px;font-size:13px;font-weight:600;color:#fff}
+.sp-tile span:first-child svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp-tile span:last-child{text-align:center;font-size:12px;line-height:1.2}
+.sp-note{padding:24px 16px;text-align:center;font-size:14px;color:hsl(var(--muted-foreground));margin:0}
+.step.hit{animation:hit 2.4s ease-out}
+@keyframes hit{0%,30%{background:hsl(var(--foreground)/.09)}100%{background:transparent}}
+.step{scroll-margin-top:120px}
+.concept .try{display:flex;gap:2px;align-items:center;border-left:1px solid var(--line);padding-left:10px}
+@media (max-width:900px){.concept .try{display:none}}
+@media (max-width:639px){.sp-row.proc .sp-src .lab,.sp-row.proc .sp-src .sq{display:none}.sp-row.proc .sp-src .due{font-size:0;width:8px;height:8px;border-radius:50%;background:#b3261e}}
+
+/* Panel koncepcji */
+.concept{position:fixed;z-index:40;right:12px;top:12px;padding:8px 10px;display:flex;align-items:center;gap:10px;font-size:12px}
+.concept b{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.concept button{border:0;background:none;padding:4px 6px;font-size:12px;color:var(--mut)}
+.concept button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+@media print{
+  body{background:#fff}
+  .shell-pill,.concept,.noprint,.tabs,.cz-back,.toast{display:none!important}
+  .cz-wrap{padding:0}
+  .card{border:0;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="shell-pill app-glass" aria-label="Nawigacja główna">
+  <span class="r-mark" title="Zasoby">R</span>
+  <button class="shell-pill-item" aria-label="Szukaj" onclick="openSpot()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="shell-pill-item" aria-label="Powiadomienia"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button>
+  <button class="shell-pill-item" aria-label="Procedury" aria-current="page" onclick="go('#/')"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></button>
+  <button class="shell-pill-item" aria-label="Użytkownicy"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></button>
+  <span class="avatar">JN</span>
+</nav>
+
+<div class="concept app-glass-strong noprint" aria-label="Przełączniki koncepcji">
+  <b>Widok</b>
+  <span id="levels"></span>
+  <span class="try"><b>⌘K</b><span id="tries"></span></span>
+</div>
+
+<main class="cz-wrap" id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="glass-overlay-backdrop" id="spBack" onclick="closeSpot()"></div>
+<div class="spotlight" id="spot" role="dialog" aria-modal="true" aria-label="Wyszukiwarka Reports">
+  <div class="sp-top">
+    <div class="spotlight-glass sp-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="spq" type="text" role="combobox" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Szukaj w Reports" aria-label="Szukaj zasobów, procedur, użytkowników i elementów" aria-controls="spres">
+    </div>
+    <span id="spf" style="display:contents"></span>
+  </div>
+  <div class="spotlight-glass sp-results" id="spbox" hidden><div class="sp-list" id="spres" role="listbox" aria-label="Wyniki wyszukiwania"></div></div>
+</div>
+
+<script>
+'use strict';
+/* ---------- Dane przykładowe ---------- */
+const ROLES = {skp:'SK KP/KM', skw:'SK KW', kckr:'KCKR', kdr:'KDR', rzecz:'Rzecznik', kier:'Kierownik jednostki', adm:'Administrator Reports', kom:'Komendant', wczk:'WCZK'};
+const TYPES = {krok:'Krok', decyzja:'Decyzja', lista:'Lista kontrolna', powiadom:'Powiadomienie', termin:'Termin', procedura:'Podprocedura', uwaga:'Uwaga'};
+const AREAS = ['Stanowiska kierowania','Działania ratownicze','Logistyka','Kadry i BHP','Systemy teleinformatyczne'];
+const LEVELS = {kg:'KG PSP', kw:'KW PSP w Poznaniu', kp:'KP PSP w Chodzieży'};
+let level = 'kg';
+
+const P = [
+ {id:'OPS-012', title:'Powiadamianie o zdarzeniu z ofiarą śmiertelną lub wieloma poszkodowanymi', area:0, owner:'KG PSP · KCKR', version:'1.2', from:'2026-12-01', review:'2027-12-01', status:'obowiazuje', ack:false, scope:'KG, KW, KP/KM',
+  sources:['L1','L2','L3'], related:['OPS-031','KAD-003'],
+  history:[['1.2','2026-12-01','Termin powiadomienia SK KW skrócony do 15 min; zakaz danych osobowych w powiadomieniu.'],['1.1','2026-06-15','Dodany meldunek uzupełniający do 2 h.'],['1.0','2026-02-01','Pierwsza wersja; zastąpiła pisma L1 i L2.']],
+  blocks:[
+   {id:'a',t:'krok',r:'skp',x:'Przyjmij meldunek KDR o ofierze śmiertelnej albo osobach poszkodowanych.'},
+   {id:'b',t:'decyzja',r:'skp',x:'Ofiara śmiertelna albo co najmniej 3 poszkodowanych?',yes:'c',no:'j'},
+   {id:'c',t:'uwaga',r:'skp',x:'Nie podawaj w powiadomieniu danych osobowych poszkodowanych.'},
+   {id:'d',t:'powiadom',r:'skp',x:'Powiadom SK KW w Reports (Poszkodowani).',to:'skw',due:'15 min'},
+   {id:'e',t:'krok',r:'skw',x:'Zweryfikuj dane i uzupełnij kartę zdarzenia.'},
+   {id:'f',t:'powiadom',r:'skw',x:'Powiadom dyżurnego KCKR telefonicznie i w Reports.',to:'kckr',due:'30 min'},
+   {id:'g',t:'lista',r:'kckr',x:'Sprawdź komplet informacji.',items:['rodzaj i miejsce zdarzenia','liczba ofiar i poszkodowanych','zadysponowane siły','KDR i kontakt']},
+   {id:'h',t:'procedura',r:'kckr',x:'Informacja dla mediów',ref:'OPS-031'},
+   {id:'i',t:'termin',r:'skp',x:'Meldunek uzupełniający',due:'2 h od zdarzenia'},
+   {id:'j',t:'krok',r:'skp',x:'Wpisz zdarzenie do informacji ze zmiany służby.',end:true}
+  ],
+  local:{kw:{unit:'KW PSP w Poznaniu', after:'f', steps:[{t:'powiadom',r:'skw',x:'Powiadom także Wojewódzkie Centrum Zarządzania Kryzysowego.',to:'wczk',due:'30 min'}]}}
+ },
+ {id:'OPS-031', title:'Informacja dla mediów o zdarzeniu', area:0, owner:'KG PSP · Biuro Komendanta', version:'1.0', from:'2026-03-01', review:'2027-03-01', status:'obowiazuje', ack:true, scope:'KG, KW, KP/KM', sources:['L4'], related:['OPS-012'],
+  history:[['1.0','2026-03-01','Pierwsza wersja.']],
+  blocks:[
+   {id:'a',t:'krok',r:'kckr',x:'Przekaż rzecznikowi zweryfikowane dane o zdarzeniu.'},
+   {id:'b',t:'uwaga',r:'rzecz',x:'Nie podawaj przyczyn zdarzenia przed ustaleniami.'},
+   {id:'c',t:'krok',r:'rzecz',x:'Przygotuj komunikat i uzgodnij go z komendantem.'},
+   {id:'d',t:'decyzja',r:'kom',x:'Komunikat zatwierdzony?',yes:'e',no:'c'},
+   {id:'e',t:'krok',r:'rzecz',x:'Opublikuj komunikat.',end:true}
+  ]},
+ {id:'SK-004', title:'Przekazanie zmiany służby na stanowisku kierowania', area:0, owner:'KG PSP · KCKR', version:'1.1', from:'2026-09-01', review:'2027-09-01', status:'obowiazuje', ack:true, scope:'KW, KP/KM', sources:['L5'], related:[],
+  history:[['1.1','2026-09-01','Lista kontrolna przekazania.'],['1.0','2025-11-01','Pierwsza wersja.']],
+  blocks:[
+   {id:'a',t:'lista',r:'skp',x:'Przekaż zmianę.',items:['zdarzenia w toku','siły poza jednostką','awarie łączności','sprawy do przekazania']},
+   {id:'b',t:'krok',r:'skp',x:'Potwierdź przejęcie w Reports.',end:true}
+  ]},
+ {id:'LOG-007', title:'Zgłoszenie awarii pojazdu w czasie działań', area:2, owner:'KG PSP · Biuro Logistyki', version:'1.0', from:'2026-05-01', review:'2027-05-01', status:'obowiazuje', ack:true, scope:'KP/KM', sources:['L6'], related:[],
+  history:[['1.0','2026-05-01','Pierwsza wersja.']],
+  blocks:[
+   {id:'a',t:'krok',r:'kdr',x:'Wycofaj pojazd z działań i zabezpiecz miejsce.'},
+   {id:'b',t:'powiadom',r:'kdr',x:'Zgłoś awarię SK KP/KM.',to:'skp',due:'niezwłocznie'},
+   {id:'c',t:'krok',r:'skp',x:'Zmień status pojazdu w SWD-PSP i zadysponuj zastępstwo.',end:true}
+  ]},
+ {id:'IT-002', title:'Utrata dostępu do SWD-PSP na stanowisku kierowania', area:4, owner:'KG PSP · Biuro Informatyki', version:'1.0', from:'2026-11-20', review:'2027-11-20', status:'obowiazuje', ack:false, scope:'KW, KP/KM', sources:['L7'], related:['SK-004'],
+  history:[['1.0','2026-11-20','Pierwsza wersja.']],
+  blocks:[
+   {id:'a',t:'krok',r:'skp',x:'Przejdź na rejestrację papierową zdarzeń.'},
+   {id:'b',t:'powiadom',r:'skp',x:'Powiadom SK KW i helpdesk.',to:'skw',due:'15 min'},
+   {id:'c',t:'termin',r:'skp',x:'Przywrócenie dostępu',due:'do 4 h'},
+   {id:'d',t:'krok',r:'skp',x:'Wprowadź zdarzenia z rejestru papierowego do SWD-PSP.',end:true}
+  ]},
+ {id:'KAD-003', title:'Zgłoszenie wypadku ratownika w czasie działań', area:3, owner:'KG PSP · Biuro Kadr', version:'1.0', from:'2026-04-01', review:'2027-04-01', status:'obowiazuje', ack:true, scope:'KG, KW, KP/KM', sources:['L8'], related:['OPS-012'],
+  history:[['1.0','2026-04-01','Pierwsza wersja.']],
+  blocks:[
+   {id:'a',t:'krok',r:'kdr',x:'Udziel pomocy i zabezpiecz miejsce wypadku.'},
+   {id:'b',t:'powiadom',r:'kdr',x:'Zgłoś wypadek SK KP/KM.',to:'skp',due:'niezwłocznie'},
+   {id:'c',t:'krok',r:'skp',x:'Zarejestruj wypadek w Reports (Wypadki ratowników).',end:true}
+  ]},
+ {id:'OPS-040', title:'Działania przy pożarze pojazdu elektrycznego', area:1, owner:'KG PSP · BOR', version:'0.3', from:'', review:'', status:'projekt', stage:1, ack:false, scope:'KP/KM', sources:['L9'], related:[],
+  history:[['0.3','2026-11-28','Projekt po uwagach KW.']],
+  blocks:[
+   {id:'a',t:'uwaga',r:'kdr',x:'Ryzyko ponownego zapłonu baterii do 72 h.'},
+   {id:'b',t:'krok',r:'kdr',x:'Rozpoznaj typ pojazdu i stan baterii.'},
+   {id:'c',t:'decyzja',r:'kdr',x:'Bateria objęta pożarem?',yes:'d',no:'e'},
+   {id:'d',t:'krok',r:'kdr',x:'Chłodź baterię i zadysponuj kontener do zatopienia.'},
+   {id:'e',t:'krok',r:'kdr',x:'Ugaś pożar i monitoruj temperaturę baterii.',end:true}
+  ]},
+ {id:'OPS-009', title:'Meldowanie o zdarzeniach z ofiarami śmiertelnymi', area:0, owner:'KG PSP · KCKR', version:'2.0', from:'2024-01-01', review:'', status:'uchylona', replacedBy:'OPS-012', ack:true, scope:'KG, KW, KP/KM', sources:['L1'], related:[],
+  history:[['2.0','2024-01-01','Uchylona 2026-02-01, zastąpiona przez OPS-012.']], blocks:[{id:'a',t:'krok',r:'skp',x:'Treść archiwalna.',end:true}]}
+];
+
+const L = [
+ {id:'L1', sign:'KCKR-I.0000.1.2024', date:'2024-01-03', title:'Meldowanie o zdarzeniach z ofiarami śmiertelnymi', from:'KG PSP', triage:'procedura', proc:'OPS-012', state:'zastąpione'},
+ {id:'L2', sign:'KCKR-I.0000.7.2025', date:'2025-05-19', title:'Zmiana terminów meldowania do KCKR', from:'KG PSP', triage:'fragment', proc:'OPS-012', state:'zastąpione'},
+ {id:'L3', sign:'KCKR-I.0000.3.2026', date:'2026-11-12', title:'Wprowadzenie procedury OPS-012 w wersji 1.2', from:'KG PSP', triage:'wprowadza', proc:'OPS-012', state:'obowiązuje'},
+ {id:'L4', sign:'BK-II.0000.2.2026', date:'2026-02-20', title:'Zasady informowania mediów', from:'KG PSP', triage:'procedura', proc:'OPS-031', state:'zastąpione'},
+ {id:'L5', sign:'KCKR-I.0000.9.2025', date:'2025-10-02', title:'Przekazywanie służby dyżurnej', from:'KG PSP', triage:'procedura', proc:'SK-004', state:'zastąpione'},
+ {id:'L6', sign:'BL-III.0000.4.2026', date:'2026-04-10', title:'Awarie sprzętu w czasie działań', from:'KG PSP', triage:'procedura', proc:'LOG-007', state:'zastąpione'},
+ {id:'L7', sign:'BI-I.0000.11.2026', date:'2026-11-05', title:'Postępowanie w razie awarii SWD-PSP', from:'KG PSP', triage:'procedura', proc:'IT-002', state:'zastąpione'},
+ {id:'L8', sign:'BKA-V.0000.1.2026', date:'2026-03-11', title:'Wypadki ratowników – zgłaszanie', from:'KG PSP', triage:'procedura', proc:'KAD-003', state:'zastąpione'},
+ {id:'L9', sign:'BOR-I.0000.6.2026', date:'2026-10-21', title:'Pożary pojazdów z napędem elektrycznym', from:'KG PSP', triage:'procedura', proc:'OPS-040', state:'obowiązuje'},
+ {id:'L10', sign:'KCKR-I.0000.12.2025', date:'2025-12-01', title:'Plan dyżurów świątecznych', from:'KG PSP', triage:'nie', proc:'', state:'obowiązuje'},
+ {id:'L11', sign:'BOR-I.0000.2.2025', date:'2025-02-14', title:'Wytyczne do ćwiczeń na obiektach wysokich', from:'KG PSP', triage:'decyzja', proc:'', state:'obowiązuje'},
+ {id:'L12', sign:'KCKR-I.0000.4.2026', date:'2026-06-08', title:'Uzupełnienie zasad meldowania o zdarzeniach masowych', from:'KG PSP', triage:'decyzja', proc:'', state:'obowiązuje'}
+];
+const TRIAGE = {procedura:'Procedura', fragment:'Fragment procedury', wprowadza:'Wprowadza wersję', nie:'Nie procedura', decyzja:'Do decyzji'};
+
+const ACK = {
+ kg:{head:'Jednostka',rows:[['KW PSP w Poznaniu',412,398],['KW PSP w Warszawie',655,640],['KW PSP w Krakowie',540,377],['KW PSP w Gdańsku',388,388],['KW PSP we Wrocławiu',470,301]]},
+ kw:{head:'Jednostka',rows:[['KP PSP w Chodzieży',21,21],['KM PSP w Poznaniu',64,58],['KP PSP w Pile',27,14],['KM PSP w Kaliszu',38,38]]},
+ kp:{head:'Osoba',rows:[['mł. kpt. J. Nowak (SK)',1,1],['st. sekc. A. Kowalska (SK)',1,0],['asp. P. Wiśniewski (SK)',1,1],['kpt. M. Zieliński (Kierownik)',1,1]]}
+};
+
+/* ---------- Narzędzia ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const fmt = d => { if(!d) return '–'; const [y,m,dd] = d.split('-'); return `${+dd} ${MONTHS[+m-1]} ${y} r.`; };
+const byId = id => P.find(p => p.id === id);
+const go = h => { location.hash = h; };
+function toast(t){ const el=$('#toast'); el.textContent=t; el.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.display='none',3200); }
+const back = (h,t) => `<button class="cz-back noprint" onclick="go('${h}')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>${esc(t)}</button>`;
+function tabs(items, cur, base){ return `<nav class="tabs" aria-label="Widoki">${items.map(([k,t])=>`<button class="cz-tab" ${k===cur?'aria-current="page"':''} onclick="go('${base}${k}')">${t}</button>`).join('')}</nav>`; }
+function visibleTo(p){ return level==='kg' || p.scope.includes(level==='kw'?'KW':'KP'); }
+function statusTag(p){
+  if(p.status==='uchylona') return `<span class="cz-tag">Uchylona</span>`;
+  if(p.status==='projekt') return `<span class="cz-tag">${['Szkic','Uzgodnienia','Zatwierdzona'][p.stage||0]}</span>`;
+  return p.ack ? `<span class="dim">Zapoznano</span>` : `<span class="cz-tag" data-warn="true">Do zapoznania</span>`;
+}
+
+/* ---------- Lista ---------- */
+let listState = {tab:'obowiazujace', area:-1, q:''};
+function renderList(tab){
+  listState.tab = tab || 'obowiazujace';
+  const pending = P.filter(p => p.status==='obowiazuje' && !p.ack && visibleTo(p)).length;
+  const canEdit = level==='kg';
+  $('#app').innerHTML = `
+   <header class="head">
+     <div><h1>Procedury</h1><p class="sub">${esc(LEVELS[level])}</p></div>
+     ${canEdit?`<div class="actions"><button class="btn" onclick="newProc()">Nowa procedura</button></div>`:''}
+   </header>
+   ${tabs([['obowiazujace','Obowiązujące'],['zapoznanie',`Do zapoznania${pending?` (${pending})`:''}`],['projekty','W opracowaniu'],['uchylone','Uchylone'],['pisma','Pisma źródłowe']], listState.tab, '#/lista/')}
+   <div id="body"></div>`;
+  if(listState.tab==='pisma') return renderLetters();
+  $('#body').innerHTML = `
+   <div class="toolbar" style="margin-bottom:12px">
+     <div>${['Wszystkie',...AREAS].map((a,i)=>`<button class="cz-lnk" aria-pressed="${listState.area===i-1}" onclick="listState.area=${i-1};renderList(listState.tab)">${a}</button>`).join('')}</div>
+     <input class="search" id="q" type="search" placeholder="Szukaj w tytułach i treści kroków" value="${esc(listState.q)}">
+   </div>
+   <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Tytuł</th><th>Obszar</th><th>Właściciel</th><th>Wersja</th><th>Obowiązuje od</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>`;
+  $('#q').addEventListener('input', e => { listState.q = e.target.value; rows(); });
+  rows();
+}
+function rows(){
+  const q = listState.q.trim().toLowerCase();
+  const set = P.filter(p => visibleTo(p)).filter(p => ({obowiazujace:p.status==='obowiazuje', zapoznanie:p.status==='obowiazuje'&&!p.ack, projekty:p.status==='projekt', uchylone:p.status==='uchylona'})[listState.tab])
+    .filter(p => listState.area<0 || p.area===listState.area)
+    .filter(p => !q || (p.id+' '+p.title+' '+p.blocks.map(b=>b.x+' '+(b.items||[]).join(' ')).join(' ')).toLowerCase().includes(q));
+  $('#rows').innerHTML = set.length ? set.map(p => `
+    <tr class="row ${p.status==='uchylona'?'gone':''}" onclick="go('#/p/${p.id}/przebieg')">
+      <td class="id">${p.id}</td><td>${esc(p.title)}${p.replacedBy?`<div class="dim" style="font-size:13px">zastąpiona przez ${p.replacedBy}</div>`:''}</td>
+      <td class="dim">${AREAS[p.area]}</td><td class="dim">${esc(p.owner)}</td><td class="num">${p.version}</td><td class="num">${fmt(p.from)}</td><td>${statusTag(p)}</td>
+    </tr>`).join('') : `<tr><td colspan="7" class="empty">Brak procedur</td></tr>`;
+}
+
+/* ---------- Pisma źródłowe ---------- */
+let letterFilter = 'all';
+function renderLetters(){
+  const f = [['all','Wszystkie'],['decyzja','Do decyzji'],['procedura','Procedury'],['fragment','Fragmenty'],['nie','Nie procedury']];
+  const set = L.filter(l => letterFilter==='all' || l.triage===letterFilter);
+  const canEdit = level==='kg';
+  $('#body').innerHTML = `
+   <div class="toolbar" style="margin-bottom:12px"><div>${f.map(([k,t])=>`<button class="cz-lnk" aria-pressed="${letterFilter===k}" onclick="letterFilter='${k}';renderLetters()">${t}</button>`).join('')}</div>
+   ${canEdit?`<button class="cz-outline" onclick="toast('Import: PDF albo eksport z EZD RP; tekst trafia do kolejki „Do decyzji”')">Dodaj pisma</button>`:''}</div>
+   <div class="tbl-wrap"><table><thead><tr><th>Znak</th><th>Data</th><th>Tytuł</th><th>Ocena</th><th>Procedura</th><th>Stan pisma</th></tr></thead><tbody>
+   ${set.map(l => `<tr>
+     <td class="num">${l.sign}</td><td class="num">${fmt(l.date)}</td><td>${esc(l.title)}</td>
+     <td>${canEdit?`<select onchange="setTriage('${l.id}',this.value)" style="height:32px;border:1px solid var(--line);background:#fff">${Object.entries(TRIAGE).map(([k,t])=>`<option value="${k}" ${k===l.triage?'selected':''}>${t}</option>`).join('')}</select>`:TRIAGE[l.triage]}</td>
+     <td>${l.proc?`<a href="#/p/${l.proc}/metryka">${l.proc}</a>`:(l.triage==='nie'?'<span class="dim">–</span>':(canEdit?`<select onchange="linkLetter('${l.id}',this.value)" style="height:32px;border:1px solid var(--line);background:#fff"><option value="">Przypisz…</option>${P.filter(p=>p.status!=='uchylona').map(p=>`<option>${p.id}</option>`).join('')}<option value="+">Nowa procedura</option></select>`:''))}</td>
+     <td class="${l.state==='zastąpione'?'dim':''}">${l.state==='zastąpione'?`zastąpione przez ${l.proc}`:'obowiązuje'}</td></tr>`).join('') || `<tr><td colspan="6" class="empty">Brak pism</td></tr>`}
+   </tbody></table></div>`;
+}
+function setTriage(id,v){ const l=L.find(x=>x.id===id); l.triage=v; if(v==='nie'){l.proc='';} renderLetters(); toast(`${l.sign}: ${TRIAGE[v].toLowerCase()}`); }
+function linkLetter(id,v){ if(v==='+'){ newProc(); return; } const l=L.find(x=>x.id===id); l.proc=v; l.triage = l.triage==='decyzja'?'fragment':l.triage; byId(v).sources.push(id); renderLetters(); toast(`${l.sign} przypisane do ${v}; po publikacji nowej wersji pismo zostanie oznaczone jako zastąpione`); }
+
+/* ---------- Karta procedury ---------- */
+function stepsWithLocal(p){
+  const out=[]; const loc = level!=='kg' && p.local && p.local.kw ? p.local.kw : null;
+  p.blocks.forEach(b => { out.push(b); if(loc && b.id===loc.after){ loc.steps.forEach((s,i)=>out.push({...s,id:'L'+i,local:loc.unit})); } });
+  return out;
+}
+function renderProc(id, tab, step){
+  const p = byId(id); if(!p) return go('#/');
+  tab = tab || 'przebieg';
+  const canEdit = level==='kg' && p.status!=='uchylona';
+  const meta = p.status==='projekt' ? `projekt ${p.version}` : `wersja ${p.version} · obowiązuje od ${fmt(p.from)}`;
+  $('#app').innerHTML = `
+   ${back('#/lista/'+(p.status==='projekt'?'projekty':p.status==='uchylona'?'uchylone':'obowiazujace'),'Procedury')}
+   <header class="head">
+     <div><p class="cz-eyebrow">${p.id} · ${meta}</p><h1 style="margin-top:6px">${esc(p.title)}</h1><p class="sub">${esc(p.owner)} · ${AREAS[p.area]}</p></div>
+     <div class="actions noprint">
+       ${p.status==='obowiazuje'&&!p.ack?`<button class="btn" onclick="ack('${p.id}')">Potwierdzam zapoznanie się</button>`:''}
+       ${p.status==='obowiazuje'&&p.ack?`<span class="dim">Zapoznano z wersją ${p.version}</span>`:''}
+       ${p.status==='uchylona'?`<a href="#/p/${p.replacedBy}/przebieg">Obowiązuje ${p.replacedBy}</a>`:''}
+       ${canEdit?`<button class="cz-outline" onclick="go('#/edytor/${p.id}')">${p.status==='projekt'?'Edytuj projekt':'Nowa wersja'}</button>`:''}
+       ${level==='kw'&&p.local?`<button class="cz-outline" onclick="toast('Uzupełnienie KW: kroki dodane po wskazanym kroku krajowym, z własnym zatwierdzeniem')">Edytuj uzupełnienie KW</button>`:''}
+     </div>
+   </header>
+   ${tabs([['przebieg','Przebieg'],['schemat','Schemat'],['karta','Karta działań'],['metryka','Metryka'],['zapoznanie','Zapoznanie'],['historia','Historia']], tab, `#/p/${p.id}/`)}
+   <div id="body"></div>`;
+  ({przebieg:viewSteps, schemat:viewDiagram, karta:viewCard, metryka:viewMeta, zapoznanie:viewAck, historia:viewHistory})[tab](p);
+  if(tab==='przebieg' && step){ const el=document.getElementById('krok-'+step); if(el){ el.classList.add('hit'); setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),60); } }
+}
+function ack(id){ const p=byId(id); p.ack=true; renderProc(id, currentTab()); toast(`Potwierdzono zapoznanie się z ${id} w wersji ${p.version}`); }
+function currentTab(){ return location.hash.split('/')[3]; }
+
+/* Uwaga nie jest krokiem: odwołanie do niej wskazuje najbliższy krok po niej. */
+function stepAt(list, id){ const i=list.findIndex(b=>b.id===id); if(i<0) return null; const s=list.slice(i).find(b=>b.t!=='uwaga'); return s?s.id:null; }
+function numbering(list){ const map={}; let n=0; list.forEach(b=>{ if(b.t!=='uwaga'){ n++; map[b.id]=n; } }); list.forEach(b=>{ if(b.t==='uwaga'){ const s=stepAt(list,b.id); if(s) map[b.id]=map[s]; } }); return map; }
+function viewSteps(p){
+  const list = stepsWithLocal(p); const num = numbering(list); let localOpen=false;
+  $('#body').innerHTML = `<ol class="steps">${list.map(b => {
+    let pre=''; if(b.local && !localOpen){ localOpen=true; pre=`<li class="localhead">Uzupełnienie: ${esc(b.local)}</li>`; }
+    if(!b.local && localOpen){ localOpen=false; pre=`<li class="localhead">Dalej według procedury krajowej</li>`; }
+    if(b.t==='uwaga') return pre+`<li class="step warn"><span class="n">!</span><span class="role">${ROLES[b.r]}</span><span class="what"><span class="kind" style="color:var(--warn)">Uwaga</span>${esc(b.x)}</span></li>`;
+    let extra='';
+    if(b.t==='decyzja') extra=`<span class="meta">Tak → krok ${num[b.yes]} · Nie → krok ${num[b.no]}</span>`;
+    if(b.t==='powiadom') extra=`<span class="meta">Do: ${ROLES[b.to]} · termin ${esc(b.due)}</span>`;
+    if(b.t==='termin') extra=`<span class="meta">${esc(b.due)}</span>`;
+    if(b.t==='procedura') extra=`<span class="meta"><a href="#/p/${b.ref}/przebieg">${b.ref} · ${esc(byId(b.ref)?.title||'')}</a></span>`;
+    if(b.t==='lista') extra=`<ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+    if(b.end) extra+=`<span class="meta">Koniec procedury</span>`;
+    const kind = b.t==='krok'?'':`<span class="kind">${TYPES[b.t]}</span>`;
+    return pre+`<li class="step ${b.local?'local':''}" id="krok-${num[b.id]}"><span class="n">${num[b.id]}</span><span class="role">${ROLES[b.r]}</span><span class="what">${kind}${esc(b.x)}${extra}</span></li>`;
+  }).join('')}</ol>`;
+}
+
+/* ---------- Schemat (generowany z bloków, notacja BPMN) ---------- */
+function wrap(text, max, lines){ const w=String(text).split(' '); const out=[]; let cur=''; for(const x of w){ if((cur+' '+x).trim().length>max){ out.push(cur.trim()); cur=x; } else cur+=' '+x; } if(cur.trim()) out.push(cur.trim()); if(out.length>lines){ out.length=lines; out[lines-1]=out[lines-1].replace(/.{0,2}$/,'…'); } return out; }
+function diagramSvg(list){
+  const nodes = list.filter(b=>b.t!=='uwaga');
+  const warnFor = {}; list.forEach((b,i)=>{ if(b.t==='uwaga'){ const nx=list.slice(i+1).find(x=>x.t!=='uwaga'); if(nx) warnFor[nx.id]=b.x; } });
+  const lanes = []; nodes.forEach(b=>{ if(!lanes.includes(b.r)) lanes.push(b.r); });
+  const HW=118, LH=118, CW=176, NW=142, NH=58, X0=HW+64;
+  const pos = {}; nodes.forEach((b,i)=>{ const lane=lanes.indexOf(b.r); pos[b.id]={col:i, lane, cx:X0+i*CW+NW/2, cy:lane*LH+LH/2+8, b}; });
+  const endCol = nodes.length; const lastLane = pos[nodes[nodes.length-1].id].lane;
+  const W = X0+endCol*CW+60, H = lanes.length*LH;
+  const box = id => { const p=pos[id]; const b=p.b;
+    if(b.t==='decyzja') return {l:p.cx-22,r:p.cx+22,t:p.cy-22,bt:p.cy+22,cx:p.cx,cy:p.cy};
+    if(b.t==='termin') return {l:p.cx-18,r:p.cx+18,t:p.cy-18,bt:p.cy+18,cx:p.cx,cy:p.cy};
+    return {l:p.cx-NW/2,r:p.cx+NW/2,t:p.cy-NH/2,bt:p.cy+NH/2,cx:p.cx,cy:p.cy}; };
+  const endBox = {l:X0+endCol*CW-16, r:X0+endCol*CW+12, cx:X0+endCol*CW-2, cy:lastLane*LH+LH/2+8, t:0,bt:0, col:endCol, lane:lastLane};
+  const startBox = {r:HW+38, cx:HW+24, cy:pos[nodes[0].id].cy};
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Schemat procedury">
+   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1c2427"/></marker></defs>`;
+  lanes.forEach((r,i)=>{ s+=`<rect x="0" y="${i*LH}" width="${W}" height="${LH}" fill="${i%2?'#f3f5f6':'#ffffff'}"/><line x1="0" x2="${W}" y1="${(i+1)*LH}" y2="${(i+1)*LH}" stroke="#d3dadd"/>
+     <text x="14" y="${i*LH+LH/2+4}" font-size="11" font-weight="600" letter-spacing=".06em" fill="#535f65">${esc(ROLES[r].toUpperCase())}</text>`; });
+  s+=`<line x1="${HW}" x2="${HW}" y1="0" y2="${H}" stroke="#d3dadd"/>`;
+  const edges=[];
+  const line = (pts, label) => { s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#1c2427" stroke-width="1.2" marker-end="url(#ar)"/>`; if(label){ const [x,y]=pts[0]; s+=`<text x="${x+5}" y="${y-5}" font-size="11" fill="#535f65">${label}</text>`; } };
+  const route = (a, bId, label) => {
+    const A = a, B = bId==='END'?endBox:box(bId); const ac = a.col, bc = bId==='END'?endCol:pos[bId].col; const al=a.lane, bl = bId==='END'?endBox.lane:pos[bId].lane;
+    if(bc===ac+1 || (bc>ac && al===bl && bc===ac+1)){ const mx=(A.r+B.l)/2; line([[A.r,A.cy],[mx,A.cy],[mx,B.cy],[B.l,B.cy]],label); return; }
+    if(bc>ac){ const gy = al*LH+LH-10; const gx=B.l-14; line([[A.cx,A.bt],[A.cx,gy],[gx,gy],[gx,B.cy],[B.l,B.cy]],label); return; }
+    const gy = Math.min(al,bl)*LH+12; line([[A.cx,A.t],[A.cx,gy],[B.cx,gy],[B.cx,B.t]],label);
+  };
+  // start
+  s+=`<circle cx="${startBox.cx}" cy="${startBox.cy}" r="13" fill="#fff" stroke="#1c2427" stroke-width="1.4"/>`;
+  line([[startBox.cx+13,startBox.cy],[box(nodes[0].id).l,startBox.cy]]);
+  nodes.forEach((b,i)=>{ const A={...box(b.id),col:pos[b.id].col,lane:pos[b.id].lane};
+    if(b.t==='decyzja'){ route(A,stepAt(list,b.yes),'tak'); route(A,stepAt(list,b.no),'nie'); }
+    else if(b.end || i===nodes.length-1) route(A,'END');
+    else route(A,nodes[i+1].id);
+  });
+  // end
+  s+=`<circle cx="${endBox.cx}" cy="${endBox.cy}" r="13" fill="#fff" stroke="#1c2427" stroke-width="3.2"/>`;
+  // nodes
+  nodes.forEach(b=>{ const B=box(b.id); const local=!!b.local;
+    if(b.t==='decyzja'){ s+=`<path d="M${B.cx} ${B.t}L${B.r} ${B.cy}L${B.cx} ${B.bt}L${B.l} ${B.cy}z" fill="#fff" stroke="#1c2427" stroke-width="1.4"/><path d="M${B.cx-8} ${B.cy-8}l16 16M${B.cx+8} ${B.cy-8}l-16 16" stroke="#1c2427" stroke-width="1.6"/>`;
+      wrap(b.x,26,3).forEach((t,k,arr)=>{ s+=`<text x="${B.cx}" y="${B.t-10-(arr.length-1)*13+k*13}" text-anchor="middle" font-size="11" fill="#1c2427">${esc(t)}</text>`; }); }
+    else if(b.t==='termin'){ s+=`<circle cx="${B.cx}" cy="${B.cy}" r="18" fill="#fff" stroke="#1c2427" stroke-width="1.2"/><circle cx="${B.cx}" cy="${B.cy}" r="14.5" fill="none" stroke="#1c2427" stroke-width="1.2"/><circle cx="${B.cx}" cy="${B.cy}" r="9" fill="none" stroke="#1c2427"/><path d="M${B.cx} ${B.cy-6}V${B.cy}h5" fill="none" stroke="#1c2427"/>`;
+      wrap(b.x+' · '+b.due,26,3).forEach((t,k,arr)=>{ s+=`<text x="${B.cx}" y="${B.t-10-(arr.length-1)*13+k*13}" text-anchor="middle" font-size="11" fill="#1c2427">${esc(t)}</text>`; }); }
+    else { const thick=b.t==='procedura'?3:1.2;
+      s+=`<rect x="${B.l}" y="${B.t}" width="${NW}" height="${NH}" rx="4" fill="${local?'#f3f5f6':'#fff'}" stroke="#1c2427" stroke-width="${thick}" ${local?'stroke-dasharray="4 3"':''}/>`;
+      const label = b.t==='procedura' ? `${b.ref} ${byId(b.ref)?.title||b.x}` : b.x;
+      const ic=['powiadom','lista'].includes(b.t)?5:0; wrap(label,ic?21:23,3).forEach((t,k,arr)=>{ s+=`<text x="${B.cx+ic}" y="${B.cy-(arr.length-1)*6.5+4+ic+k*13}" text-anchor="middle" font-size="11" fill="#1c2427">${esc(t)}</text>`; });
+      if(b.t==='powiadom') s+=`<rect x="${B.l+6}" y="${B.t+6}" width="14" height="10" fill="#1c2427"/><path d="M${B.l+6} ${B.t+6}l7 5 7-5" fill="none" stroke="#fff" stroke-width="1"/>`;
+      if(b.t==='lista') s+=`<path d="M${B.l+7} ${B.t+8}h10M${B.l+7} ${B.t+12}h10M${B.l+7} ${B.t+16}h10" stroke="#1c2427"/>`;
+      if(b.t==='procedura') s+=`<rect x="${B.cx-6}" y="${B.bt-14}" width="12" height="12" fill="#fff" stroke="#1c2427"/><path d="M${B.cx-3} ${B.bt-8}h6M${B.cx} ${B.bt-11}v6" stroke="#1c2427"/>`;
+    }
+    if(warnFor[b.id]) s+=`<g><title>${esc(warnFor[b.id])}</title><path d="M${B.r-2} ${B.t-16}l9 15h-18z" fill="#b3261e"/><text x="${B.r-2}" y="${B.t-4}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">!</text></g>`;
+  });
+  return s+'</svg>';
+}
+function viewDiagram(p){
+  const list = stepsWithLocal(p);
+  $('#body').innerHTML = `
+   <div class="toolbar noprint" style="margin-bottom:12px"><p class="cz-note">Schemat powstaje z kroków procedury · BPMN 2.0</p>
+   <div class="actions"><button class="cz-outline" onclick="toast('Pobrano ${p.id}-${p.version}.bpmn (BPMN 2.0 XML)')">Pobierz BPMN</button><button class="cz-outline" onclick="window.print()">Drukuj</button></div></div>
+   <div class="diagram">${diagramSvg(list)}</div>`;
+}
+
+/* ---------- Karta działań ---------- */
+let cardRole = null;
+function viewCard(p){
+  const list = stepsWithLocal(p); const num=numbering(list);
+  const roles=[...new Set(list.map(b=>b.r))]; if(!roles.includes(cardRole)) cardRole=roles[0];
+  const mine = list.filter(b=>b.r===cardRole);
+  $('#body').innerHTML = `
+   <div class="toolbar noprint" style="margin-bottom:12px"><div>${roles.map(r=>`<button class="cz-lnk" aria-pressed="${r===cardRole}" onclick="cardRole='${r}';viewCard(byId('${p.id}'))">${ROLES[r]}</button>`).join('')}</div>
+   <div class="actions"><button class="cz-outline" onclick="window.print()">Drukuj kartę</button><button class="cz-outline" onclick="toast('Karta zapisana do pracy offline na telefonie')">Offline</button></div></div>
+   <article class="card"><p class="cz-eyebrow">${p.id} · wersja ${p.version} · ${ROLES[cardRole]}</p><h2>${esc(p.title)}</h2>
+   <ul class="chk">${mine.map(b=>{
+     if(b.t==='uwaga') return `<li><span class="w">Uwaga: ${esc(b.x)}</span></li>`;
+     const d = b.t==='decyzja'?`<small>Tak → krok ${num[b.yes]} · Nie → krok ${num[b.no]}</small>`:b.t==='powiadom'?`<small>${ROLES[b.to]} · ${esc(b.due)}</small>`:b.t==='termin'?`<small>${esc(b.due)}</small>`:b.t==='lista'?`<small>${b.items.map(esc).join(' · ')}</small>`:b.t==='procedura'?`<small>${b.ref}</small>`:'';
+     return `<li><input type="checkbox" onchange="this.parentNode.classList.toggle('done',this.checked)"><span>${num[b.id]}. ${esc(b.x)}${d}</span></li>`; }).join('')}</ul></article>`;
+}
+
+/* ---------- Metryka, zapoznanie, historia ---------- */
+function viewMeta(p){
+  const src = p.sources.map(id=>L.find(l=>l.id===id)).filter(Boolean);
+  const replaced = P.filter(x=>x.replacedBy===p.id);
+  $('#body').innerHTML = `<dl class="kv">
+   <dt>Identyfikator</dt><dd>${p.id}</dd>
+   <dt>Wersja</dt><dd>${p.version}${p.status==='projekt'?' (projekt)':''}</dd>
+   <dt>Właściciel</dt><dd>${esc(p.owner)}</dd>
+   <dt>Obowiązuje</dt><dd>${p.status==='uchylona'?'uchylona':p.from?`od ${fmt(p.from)}`:'–'}</dd>
+   <dt>Przegląd do</dt><dd>${fmt(p.review)}</dd>
+   <dt>Adresaci</dt><dd>${esc(p.scope)}</dd>
+   <dt>Pisma</dt><dd>${src.map(l=>`<div>${l.sign} · ${esc(l.title)} <span class="dim">· ${TRIAGE[l.triage].toLowerCase()}${l.state==='zastąpione'?', zastąpione':''}</span></div>`).join('')||'–'}</dd>
+   <dt>Zastępuje</dt><dd>${replaced.map(x=>`<a href="#/p/${x.id}/metryka">${x.id}</a> ${esc(x.title)}`).join('<br>')||'–'}</dd>
+   <dt>Powiązane</dt><dd>${p.related.map(r=>`<a href="#/p/${r}/przebieg">${r}</a> ${esc(byId(r)?.title||'')}`).join('<br>')||'–'}</dd>
+   <dt>Klasyfikacja</dt><dd>wewnętrzna</dd>
+  </dl>`;
+}
+function viewAck(p){
+  const d = ACK[level];
+  $('#body').innerHTML = `<div class="tbl-wrap"><table style="max-width:900px"><thead><tr><th>${d.head}</th><th>Adresaci</th><th>Zapoznani</th><th>Brak</th></tr></thead><tbody>
+   ${d.rows.map(([n,a,z])=>`<tr><td>${esc(n)}</td><td class="num">${a}</td><td class="num">${z}</td><td class="num" style="${a-z?'color:var(--warn);font-weight:600':''}">${a-z||'–'}</td></tr>`).join('')}
+   </tbody></table></div>
+   ${level!=='kp'?`<div class="actions"><button class="cz-outline" onclick="toast('Przypomnienie wysłane do osób bez potwierdzenia')">Przypomnij</button></div>`:''}`;
+}
+function viewHistory(p){
+  $('#body').innerHTML = `<div class="tbl-wrap"><table style="max-width:900px"><thead><tr><th>Wersja</th><th>Od</th><th>Zmiana</th><th></th></tr></thead><tbody>
+   ${p.history.map(([v,d,t],i)=>`<tr class="${i?'gone':''}"><td class="num">${v}</td><td class="num">${fmt(d)}</td><td>${esc(t)}</td><td>${i?`<button class="cz-lnk" onclick="toast('Porównanie ${v} → ${p.history[i-1][0]}: zmienione kroki podświetlone')">Porównaj</button>`:''}</td></tr>`).join('')}
+   </tbody></table></div>`;
+}
+
+/* ---------- Edytor ---------- */
+let draft=null;
+function newProc(){
+  const id='OPS-0'+(41+P.filter(p=>p.status==='projekt').length);
+  P.push({id, title:'Nowa procedura', area:1, owner:'KG PSP · BOR', version:'0.1', from:'', review:'', status:'projekt', stage:0, ack:false, scope:'KP/KM', sources:[], related:[], history:[['0.1','2026-12-03','Szkic.']],
+    blocks:[{id:'a',t:'krok',r:'kdr',x:'Pierwszy krok.',end:true}]});
+  go('#/edytor/'+id);
+}
+function bump(v){ const [a,b]=v.split('.').map(Number); return `${a}.${b+1}`; }
+function renderEditor(id){
+  const p = byId(id); if(!p) return go('#/');
+  if(!draft || draft.src!==id) draft = {src:id, stage:p.status==='projekt'?(p.stage||0):0, version:p.status==='projekt'?p.version:bump(p.version), p:JSON.parse(JSON.stringify(p))};
+  const d = draft.p;
+  $('#app').innerHTML = `
+   ${back(`#/p/${id}/przebieg`, id)}
+   <header class="head">
+     <div><p class="cz-eyebrow">${d.id} · ${draft.stage<3?'projekt':'wersja'} ${draft.version}</p><h1 style="margin-top:6px">${esc(d.title)}</h1></div>
+     <div class="flow" aria-label="Etap">${['Szkic','Uzgodnienia','Zatwierdzona','Obowiązuje'].map((t,i)=>`<span class="${i<draft.stage?'done':''}" ${i===draft.stage?'aria-current="step"':''}>${t}</span>`).join('')}</div>
+   </header>
+   <div class="ed">
+     <section>
+       <div class="fields" style="margin-bottom:20px">
+         <div class="fld wide"><label>Tytuł</label><input value="${esc(d.title)}" oninput="draft.p.title=this.value"></div>
+         <div class="fld"><label>Obszar</label><select onchange="draft.p.area=+this.value">${AREAS.map((a,i)=>`<option value="${i}" ${i===d.area?'selected':''}>${a}</option>`).join('')}</select></div>
+         <div class="fld"><label>Adresaci</label><select onchange="draft.p.scope=this.value">${['KG, KW, KP/KM','KW, KP/KM','KP/KM'].map(s=>`<option ${s===d.scope?'selected':''}>${s}</option>`).join('')}</select></div>
+         <div class="fld"><label>Obowiązuje od</label><input type="date" value="2027-01-01"></div>
+         <div class="fld"><label>Przegląd do</label><input type="date" value="2028-01-01"></div>
+       </div>
+       <h2 class="cz-h2" style="margin-bottom:4px">Kroki</h2>
+       <div class="blocks" id="blocks"></div>
+       <div class="add">${Object.entries(TYPES).map(([k,t])=>`<button onclick="addBlock('${k}')">+ ${t}</button>`).join('')}</div>
+       <div class="fld wide" style="margin-top:20px"><label>Opis zmiany w wersji ${draft.version}</label><input placeholder="np. skrócony termin powiadomienia" id="chg"></div>
+       <div class="actions" style="margin-top:20px" id="edActions"></div>
+     </section>
+     <section class="sticky"><div class="diagram" id="preview"></div></section>
+   </div>`;
+  drawBlocks();
+}
+function validate(){
+  const ids = draft.p.blocks.map(b=>b.id); const errs={};
+  draft.p.blocks.forEach(b=>{
+    if(!b.x.trim()) errs[b.id]='Wpisz treść kroku';
+    if(b.t==='decyzja' && (!ids.includes(b.yes)||!ids.includes(b.no))) errs[b.id]='Wskaż kroki dla „tak” i „nie”';
+    if(b.t==='decyzja' && (b.yes===b.id||b.no===b.id)) errs[b.id]='Decyzja nie może wskazywać samej siebie';
+    if(b.t==='procedura' && !byId(b.ref)) errs[b.id]='Wybierz procedurę';
+  });
+  if(!draft.p.blocks.some(b=>b.t!=='uwaga')) errs._='Dodaj co najmniej jeden krok';
+  const last = [...draft.p.blocks].reverse().find(b=>b.t==='uwaga'); if(last && draft.p.blocks[draft.p.blocks.length-1]===last) errs[last.id]='Uwaga musi stać przed krokiem';
+  return errs;
+}
+function drawBlocks(){
+  const d=draft.p; const errs=validate(); const num=numbering(d.blocks);
+  const opt = (sel, cur, skip) => d.blocks.filter(x=>x.t!=='uwaga' && x.id!==skip).map(x=>`<option value="${x.id}" ${x.id===cur?'selected':''}>krok ${num[x.id]}</option>`).join('');
+  $('#blocks').innerHTML = d.blocks.map((b,i)=>`
+   <div class="blk">
+     <span class="n">${b.t==='uwaga'?'!':num[b.id]}</span>
+     <div class="f">
+       <div class="line">
+         <select onchange="setB(${i},'t',this.value)">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${k===b.t?'selected':''}>${t}</option>`).join('')}</select>
+         <select onchange="setB(${i},'r',this.value)">${Object.entries(ROLES).map(([k,t])=>`<option value="${k}" ${k===b.r?'selected':''}>${t}</option>`).join('')}</select>
+         ${b.t!=='decyzja'&&b.t!=='uwaga'?`<label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)"><input type="checkbox" style="height:auto" ${b.end?'checked':''} onchange="setB(${i},'end',this.checked)">koniec</label>`:''}
+       </div>
+       ${b.t==='procedura'?`<select onchange="setB(${i},'ref',this.value)"><option value="">Wybierz procedurę…</option>${P.filter(x=>x.status==='obowiazuje'&&x.id!==d.id).map(x=>`<option value="${x.id}" ${x.id===b.ref?'selected':''}>${x.id} ${esc(x.title)}</option>`).join('')}</select>`:`<textarea oninput="setB(${i},'x',this.value,true)" placeholder="${b.t==='decyzja'?'Pytanie, na które odpowiedź to tak albo nie':'Czynność w trybie rozkazującym'}">${esc(b.x)}</textarea>`}
+       ${b.t==='decyzja'?`<div class="line"><span style="padding-top:8px">Tak →</span><select onchange="setB(${i},'yes',this.value)"><option value="">…</option>${opt('yes',b.yes,b.id)}</select><span style="padding-top:8px">Nie →</span><select onchange="setB(${i},'no',this.value)"><option value="">…</option>${opt('no',b.no,b.id)}</select></div>`:''}
+       ${b.t==='powiadom'?`<div class="line"><select onchange="setB(${i},'to',this.value)">${Object.entries(ROLES).map(([k,t])=>`<option value="${k}" ${k===b.to?'selected':''}>do: ${t}</option>`).join('')}</select><input value="${esc(b.due||'')}" placeholder="termin, np. 15 min" oninput="setB(${i},'due',this.value,true)"></div>`:''}
+       ${b.t==='termin'?`<input value="${esc(b.due||'')}" placeholder="np. 2 h od zdarzenia" oninput="setB(${i},'due',this.value,true)">`:''}
+       ${b.t==='lista'?`<textarea placeholder="Jedna pozycja w wierszu" oninput="setB(${i},'items',this.value.split('\\n').filter(Boolean),true)">${esc((b.items||[]).join('\n'))}</textarea>`:''}
+       ${errs[b.id]?`<span class="err">${errs[b.id]}</span>`:''}
+     </div>
+     <div class="ops"><button title="W górę" onclick="moveB(${i},-1)">↑</button><button title="W dół" onclick="moveB(${i},1)">↓</button><button title="Usuń" onclick="delB(${i})">×</button></div>
+   </div>`).join('') + (errs._?`<p class="err" style="color:var(--warn)">${errs._}</p>`:'');
+  preview(); edActions(errs);
+}
+function preview(){ const ok = draft.p.blocks.some(b=>b.t!=='uwaga'); try { $('#preview').innerHTML = ok?diagramSvg(draft.p.blocks.filter(b=>b.t!=='decyzja'||(b.yes&&b.no))):'<p class="empty" style="padding:16px">Brak kroków</p>'; } catch(e){ $('#preview').innerHTML='<p class="empty" style="padding:16px">Uzupełnij decyzje, aby zobaczyć schemat</p>'; } }
+function edActions(errs){
+  const bad = Object.keys(errs).length>0; const s=draft.stage;
+  $('#edActions').innerHTML = `
+   <button class="cz-outline" onclick="toast('Zapisano szkic ${draft.version}')">Zapisz szkic</button>
+   ${s===0?`<button class="btn" ${bad?'disabled':''} onclick="draft.stage=1;renderEditor(draft.src);toast('Wysłano do uzgodnień: KW PSP, Biuro Prawne; termin uwag 14 dni')">Wyślij do uzgodnień</button>`:''}
+   ${s===1?`<button class="btn" ${bad?'disabled':''} onclick="draft.stage=2;renderEditor(draft.src);toast('Uwagi z uzgodnień rozpatrzone; zatwierdzono')">Zatwierdź</button>`:''}
+   ${s===2?`<button class="btn" ${bad?'disabled':''} onclick="publish()">Opublikuj wersję ${draft.version}</button>`:''}`;
+}
+function setB(i,k,v,soft){ const b=draft.p.blocks[i]; b[k]=v; if(k==='t'){ if(v==='decyzja'){ delete b.end; } if(v==='lista'&&!b.items) b.items=[]; if(v==='powiadom'&&!b.to){ b.to='skw'; b.due='15 min'; } }
+  if(soft){ const errs=validate(); preview(); edActions(errs); const el=$('#blocks').children[i].querySelector('.err'); if(el && !errs[b.id]) el.remove(); return; } drawBlocks(); }
+function moveB(i,dir){ const a=draft.p.blocks; const j=i+dir; if(j<0||j>=a.length) return; [a[i],a[j]]=[a[j],a[i]]; drawBlocks(); }
+function delB(i){ const a=draft.p.blocks; const id=a[i].id; a.splice(i,1); a.forEach(b=>{ if(b.yes===id) b.yes=''; if(b.no===id) b.no=''; }); drawBlocks(); }
+let seq=0; function addBlock(t){ const b={id:'n'+(++seq), t, r:draft.p.blocks.at(-1)?.r||'skp', x:''}; if(t==='lista') b.items=[]; if(t==='powiadom'){ b.to='skw'; b.due='15 min'; } if(t==='termin') b.due=''; const last=draft.p.blocks.at(-1); if(last) delete last.end; draft.p.blocks.push(b); drawBlocks(); }
+function publish(){
+  const p=byId(draft.src); const chg=$('#chg')?.value||'Zmiany w krokach.';
+  Object.assign(p, draft.p, {version:draft.version, status:'obowiazuje', stage:undefined, from:'2027-01-01', review:'2028-01-01', ack:false});
+  p.history.unshift([draft.version,'2027-01-01',chg]);
+  L.filter(l=>p.sources.includes(l.id) && l.triage!=='wprowadza').forEach(l=>l.state='zastąpione');
+  draft=null; go(`#/p/${p.id}/przebieg`); toast(`Opublikowano ${p.id} ${p.version}; rozesłano do adresatów z prośbą o zapoznanie się`);
+}
+
+/* ---------- Spotlight (nowe źródło: procedury) ---------- */
+const ICONS = {
+  grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  text:'<path d="M21 6H3M10 12H3M10 18H3"/><circle cx="17" cy="15" r="3"/><path d="m21 19-1.9-1.9"/>',
+  proc:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  form:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+  arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+};
+const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+const TONE = {orange:'hsl(22 78% 36%)', red:'hsl(0 62% 42%)', blue:'hsl(214 58% 40%)', green:'hsl(150 45% 28%)', ink:'hsl(200 16% 13%)'};
+const KEYS = {
+  'OPS-012':['zgon','ofiara śmiertelna','wielu poszkodowanych','zdarzenie masowe','meldunek do KCKR','powiadomienie przełożonych'],
+  'OPS-031':['media','dziennikarze','prasa','komunikat','rzecznik prasowy'],
+  'SK-004':['przekazanie służby','zmiana dyżuru','zdanie zmiany'],
+  'LOG-007':['awaria pojazdu','uszkodzenie samochodu','wycofanie pojazdu'],
+  'IT-002':['awaria SWD','brak systemu','SWD nie działa','rejestracja papierowa','helpdesk'],
+  'KAD-003':['wypadek ratownika','uraz strażaka','poszkodowany ratownik'],
+  'OPS-040':['pojazd elektryczny','EV','bateria trakcyjna','samochód elektryczny'],
+  'OPS-009':['meldowanie o ofiarach']
+};
+P.forEach(p => p.keys = KEYS[p.id] || []);
+const TILES = [{t:'SK PSP',s:'SK',c:'orange',k:'sk psp stanowiska kierowania'},{t:'Ratownictwo medyczne',s:'MED',c:'red',k:'med ratownictwo medyczne'},{t:'Grupy międzynarodowe',s:'GM',c:'blue',k:'grupy międzynarodowe gm'},{t:'Planowanie operacyjne',s:'PLAN',c:'green',k:'planowanie operacyjne'},{t:'Procedury',i:'proc',c:'ink',k:'procedury procedura',href:'#/'}];
+const PARTS = [
+  {l:'Do zapoznania',g:'Procedury',sp:'Procedury',c:'ink',href:'#/lista/zapoznanie',k:'do zapoznania potwierdzenie procedury'},
+  {l:'Pisma źródłowe',g:'Procedury',sp:'Procedury',c:'ink',href:'#/lista/pisma',k:'pisma źródłowe rejestr pism procedury'},
+  {l:'Poszkodowani',g:'Zdarzenia',sp:'SK PSP',c:'orange',k:'poszkodowani ofiary śmiertelne ranni'},
+  {l:'Wypadki ratowników',g:'Bezpieczeństwo',sp:'SK PSP',c:'orange',k:'wypadki ratowników'},
+  {l:'Informacja ze zmiany służby',g:'Służba',sp:'SK PSP',c:'orange',k:'informacja ze zmiany służby'},
+  {l:'Pożary pojazdów elektrycznych',g:'Zdarzenia',sp:'SK PSP',c:'orange',k:'pożary pojazdów elektrycznych ev'}
+];
+const USERS = [{r:'mł. kpt.',n:'Jan Nowak',u:'KP PSP w Chodzieży',ok:true},{r:'st. sekc.',n:'Anna Kowalska',u:'KP PSP w Chodzieży',ok:true},{r:'kpt.',n:'Marek Zieliński',u:'KW PSP w Poznaniu',ok:false},{r:'bryg.',n:'Piotr Wiśniewski',u:'KG PSP',ok:false}];
+const ELEMS = [
+  {t:'Ćwiczenie: meldowanie o ofiarach śmiertelnych',s:'15 grudnia 2026 r. · KW PSP w Poznaniu',src:'cal',lab:'Kalendarz',c:null},
+  {t:'Meldunek o wypadku ratownika',s:'Formularz · wersja 3',src:'form',lab:'Formularze',c:'orange'},
+  {t:'Zgłoszenie awarii łączności',s:'Formularz · wersja 1',src:'form',lab:'Formularze',c:'orange'}
+];
+const TRIES = ['zgon','awaria swd','ops12','dziennikarze','co gdy bateria się pali','sk kw'];
+
+/* Zwijanie jak PolishFold: małe litery, bez polskich znaków; długość tekstu się nie zmienia, więc pozycje trafień pasują do oryginału. */
+const fold = s => String(s ?? '').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const STOP = new Set('co jak gdy kiedy w we na z ze do i a o u sie przy po za od dla czy jest sa robic zrobic mam mamy trzeba nalezy postepowac postepowanie procedura procedury mi nie'.split(' '));
+const SYN = {zgon:['smiertel','ofiar'], zginal:['smiertel'], zginela:['smiertel'], smierc:['smiertel'], media:['medi','komunikat','rzeczni'], dziennikarz:['medi','komunikat'], dziennikarze:['medi','komunikat'], prasa:['medi','komunikat','prasow'],
+  awaria:['awari','utrat'], padl:['awari','utrat'], pali:['pozar'], plonie:['pozar'], ev:['elektr'], elektryk:['elektr'], tesla:['elektr'], bateria:['bateri'], akumulator:['bateri'], ranny:['poszkod','wypad'], uraz:['wypad','uraz'], dyzur:['zmian','sluzb']};
+const stem = t => t.length <= 5 ? t : t.slice(0, Math.max(5, Math.min(6, t.length - 2)));
+function tokens(q){ const raw = fold(q).split(/[^a-z0-9]+/).filter(t => t.length >= 2); const kept = raw.filter(t => !STOP.has(t)); return (kept.length ? kept : raw).map(t => ({t, v:[stem(t), ...(SYN[t]||[])]})); }
+/* Dopasowanie od początku słowa: „nowak” nie trafia w „stanowiska”. */
+const atWord = (text, v, from = 0) => { let i = text.indexOf(v, from); while(i > 0 && /[a-z0-9]/.test(text[i-1])) i = text.indexOf(v, i + 1); return i; };
+const hitIn = (tok, text) => tok.v.find(v => atWord(text, v) >= 0);
+function marks(orig, toks){
+  const f = fold(orig); const spans = [];
+  toks.forEach(tok => tok.v.forEach(v => { let i = atWord(f, v); while(i >= 0){ let e = i + v.length; while(e < f.length && /[a-z0-9]/.test(f[e])) e++; spans.push([i, e]); i = atWord(f, v, i + 1); } }));
+  if(!spans.length) return esc(orig);
+  spans.sort((a,b) => a[0]-b[0]); const merged=[]; spans.forEach(s => { const l=merged.at(-1); if(l && s[0] <= l[1]) l[1]=Math.max(l[1],s[1]); else merged.push([...s]); });
+  let out='', at=0; merged.forEach(([a,b]) => { out += esc(orig.slice(at,a)) + '<mark>' + esc(orig.slice(a,b)) + '</mark>'; at=b; }); return out + esc(orig.slice(at));
+}
+function codeQuery(q){ const m = fold(q).replace(/\s+/g,'').match(/^([a-z]{2,3})-?0*(\d{1,3})$/); return m ? m[1] + '-' + +m[2] : null; }
+const codeKey = id => { const [a,b] = fold(id).split('-'); return a + '-' + +b; };
+
+function searchProcedures(q){
+  const code = codeQuery(q); const toks = tokens(q); const out = [];
+  P.filter(p => visibleTo(p) && (p.status !== 'projekt' || level === 'kg')).forEach(p => {
+    const list = stepsWithLocal(p); const num = numbering(list);
+    if(code){ if(codeKey(p.id) === code) out.push({p, score:1000, step:null, toks:[]}); return; }
+    if(!toks.length) return;
+    const title = fold(p.title), keys = fold(p.keys.join(' ')), idf = fold(p.id);
+    const stepTexts = list.map(b => fold([b.x, (b.items||[]).join(' '), b.due||'', ROLES[b.r], b.to?ROLES[b.to]:'', b.ref||''].join(' ')));
+    let score = 0; const stepHits = list.map(() => 0);
+    for(const tok of toks){
+      let found = false;
+      if(hitIn(tok, title) || hitIn(tok, idf)){ score += 30; found = true; }
+      if(hitIn(tok, keys)){ score += 20; found = true; }
+      stepTexts.forEach((s,i) => { if(hitIn(tok, s)){ stepHits[i]++; found = true; } });
+      if(!found) return;
+    }
+    const best = Math.max(...stepHits); score += best * 10;
+    const stepIdx = best > 0 && !toks.every(tok => hitIn(tok, title)) ? stepHits.indexOf(best) : -1;
+    if(p.status === 'uchylona') score -= 60; if(p.status === 'projekt') score -= 20;
+    out.push({p, score, step: stepIdx >= 0 ? list[stepIdx] : null, n: stepIdx >= 0 ? num[list[stepIdx].id] : null, toks});
+  });
+  return out.sort((a,b) => b.score - a.score).slice(0, 6);
+}
+function procEntry(r){
+  const p = r.p; let sub, href = `#/p/${p.id}/przebieg`;
+  const pre = p.status==='projekt' ? `Projekt ${p.version} · ` : '';
+  if(p.status === 'uchylona'){ sub = `Uchylona · obowiązuje ${p.replacedBy}`; href = `#/p/${p.replacedBy}/przebieg`; }
+  else if(r.step){ const b = r.step; sub = `${pre}${b.t==='uwaga'?'Uwaga':'Krok '+r.n} · ${esc(ROLES[b.r])} · ${marks(b.t==='procedura'?`${b.ref} ${byId(b.ref)?.title||''}`:b.x, r.toks)}`; href += '/' + r.n; }
+  else sub = `${esc(AREAS[p.area])} · ${p.status==='projekt'?'projekt '+p.version:'wersja '+p.version}`;
+  const tag = p.status==='obowiazuje' && !p.ack ? '<span class="due">Do zapoznania</span>' : '';
+  return {kind:'proc', href, gone:p.status==='uchylona', html:`<span class="sp-ico">${ico('proc')}</span><span class="sp-txt"><b>${esc(p.id)} · ${marks(p.title, r.toks)}</b><i>${sub}</i></span><span class="sp-src">${tag}<span class="sq" style="background:${TONE.ink}"></span><span class="lab">Procedury</span></span>`};
+}
+function spotSections(q){
+  const toks = tokens(q); const all = t => toks.length && toks.every(tok => hitIn(tok, fold(t)));
+  return {
+    resources:[...TILES.filter(t => all(t.t+' '+t.k)).map(t => ({kind:'tile', href:t.href||'', t})),
+               ...PARTS.filter(x => all(x.l+' '+x.k)).map(x => ({kind:'part', href:x.href||'', html:`<span class="sp-ico">${ico('grid')}</span><span class="sp-txt"><b>${marks(x.l,toks)}</b><i>${esc(x.g)}</i></span><span class="sp-src"><span class="sq" style="background:${TONE[x.c]}"></span>${esc(x.sp)}</span>`}))],
+    procedures: searchProcedures(q).map(procEntry),
+    users: USERS.filter(u => all(u.r+' '+u.n+' '+u.u)).map(u => ({kind:'user', href:u.ok?'#':null, html:`<span class="sp-ico" style="font-size:12px;color:hsl(var(--muted-foreground))">${u.n.split(' ').map(w=>w[0]).join('')}</span><span class="sp-txt"><b><span style="color:hsl(var(--muted-foreground))">${esc(u.r)}</span> ${marks(u.n,toks)} <span style="color:hsl(var(--muted-foreground)/.8)">· ${esc(u.u)}</span></b></span><span class="sp-src">${ico(u.ok?'arrow':'lock')}</span>`})),
+    elements: ELEMS.filter(e => all(e.t)).map(e => ({kind:'element', href:'#', html:`<span class="sp-ico">${ico(e.src)}</span><span class="sp-txt"><b>${marks(e.t,toks)}</b><i>${esc(e.s)}</i></span><span class="sp-src">${e.c?`<span class="sq" style="background:${TONE[e.c]}"></span>`:''}${esc(e.lab)}</span>`}))
+  };
+}
+const FILTERS = [['resources','Zasoby','grid'],['procedures','Procedury','proc'],['users','Użytkownicy','users'],['elements','Elementy zasobów','text']];
+let spFilter = null, spActive = 0, spEntries = [];
+function openSpot(){ $('#spBack').classList.add('open'); $('#spot').classList.add('open'); const i=$('#spq'); i.value=''; spFilter=null; renderSpot(); setTimeout(()=>i.focus(), 30); }
+function closeSpot(){ $('#spBack').classList.remove('open'); $('#spot').classList.remove('open'); }
+function trySpot(q){ openSpot(); $('#spq').value = q; renderSpot(); }
+function renderSpot(){
+  const q = $('#spq').value; const on = q.trim().length >= 2; const s = on ? spotSections(q) : null;
+  const counts = s ? Object.fromEntries(FILTERS.map(([k]) => [k, s[k].length])) : null;
+  if(spFilter && !counts?.[spFilter]) spFilter = null;
+  $('#spf').innerHTML = FILTERS.map(([k,l,i],o) => `<button type="button" class="spotlight-glass sp-filter" style="--d:${120+o*40}ms" title="${l}" aria-label="${l}: ${counts?.[k]??0}" aria-pressed="${spFilter===k}" ${counts?.[k]?'':'disabled'} onclick="spFilter=spFilter==='${k}'?null:'${k}';renderSpot();$('#spq').focus()">${ico(i)}${counts?.[k]?`<span class="cnt">${counts[k]}</span>`:''}</button>`).join('');
+  $('#spbox').hidden = !on; if(!on) return;
+  const order = ['resources','procedures','users','elements'].filter(k => !spFilter || k === spFilter).filter(k => s[k].length);
+  spEntries = order.flatMap(k => s[k]).filter(e => e.href !== null); if(spActive >= spEntries.length) spActive = 0;
+  let html = ''; order.forEach((k,i) => {
+    if(i) html += '<hr>';
+    const tiles = s[k].filter(e => e.kind==='tile'), rows = s[k].filter(e => e.kind!=='tile');
+    if(tiles.length) html += `<div class="sp-tiles">${tiles.map(e => `<div class="sp-tile" role="option" data-i="${spEntries.indexOf(e)}"><span style="background:${TONE[e.t.c]}">${e.t.s||ico(e.t.i)}</span><span>${esc(e.t.t)}</span></div>`).join('')}</div>`;
+    html += rows.map(e => `<div class="sp-row ${e.kind} ${e.gone?'gone':''}" role="option" data-i="${spEntries.indexOf(e)}">${e.html}</div>`).join('');
+  });
+  $('#spres').innerHTML = html || `<p class="sp-note">Brak wyników dla „${esc(q.trim())}”.</p>`;
+  $('#spres').querySelectorAll('[data-i]').forEach(el => { const i=+el.dataset.i; if(i<0) return; el.onmousemove = () => { if(spActive!==i){ spActive=i; paintActive(); } }; el.onclick = () => chooseSpot(i); });
+  paintActive();
+}
+function paintActive(){ $('#spres').querySelectorAll('[data-i]').forEach(el => { const on = +el.dataset.i === spActive; el.setAttribute('aria-selected', on); if(on) el.scrollIntoView({block:'nearest'}); }); }
+function chooseSpot(i){ const e = spEntries[i]; if(!e) return; if(!e.href || e.href==='#'){ toast('W prototypie otwierane są tylko procedury i części przestrzeni Procedury'); return; } closeSpot(); if(location.hash === e.href) route(); else go(e.href); }
+$('#spq').addEventListener('input', () => { spActive = 0; renderSpot(); });
+$('#spq').addEventListener('keydown', e => {
+  if(e.isComposing) return;
+  if(e.key==='ArrowDown'){ e.preventDefault(); spActive = (spActive+1) % Math.max(1,spEntries.length); paintActive(); }
+  if(e.key==='ArrowUp'){ e.preventDefault(); spActive = (spActive-1+spEntries.length) % Math.max(1,spEntries.length); paintActive(); }
+  if(e.key==='Enter'){ e.preventDefault(); chooseSpot(spActive); }
+});
+window.addEventListener('keydown', e => { if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openSpot(); } if(e.key==='Escape') closeSpot(); });
+$('#tries').innerHTML = TRIES.map(t => `<button onclick="trySpot('${t}')">${t}</button>`).join('');
+
+/* ---------- Routing ---------- */
+function route(){
+  const h = location.hash.replace(/^#\/?/,'').split('/');
+  window.scrollTo(0,0);
+  if(h[0]==='p') return renderProc(h[1], h[2], h[3]);
+  if(h[0]==='edytor') return level==='kg' ? renderEditor(h[1]) : go(`#/p/${h[1]}/przebieg`);
+  return renderList(h[0]==='lista'?h[1]:'obowiazujace');
+}
+function renderLevels(){ $('#levels').innerHTML = Object.entries(LEVELS).map(([k])=>`<button aria-pressed="${k===level}" onclick="level='${k}';renderLevels();route()">${k.toUpperCase()}</button>`).join(''); }
+window.addEventListener('hashchange', route);
+renderLevels(); route();
+</script>
+</body>
+</html>
